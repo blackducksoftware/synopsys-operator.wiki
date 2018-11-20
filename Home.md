@@ -1,6 +1,8 @@
 ## Introduction
 
 a cloud native administration utility for Synopsys ecosystem components:
+The Synopsys Operator assists in the deployment and management of Black Duck software in cloud-native environments
+
 
 - Perceptor
 - Perceivers (openshift, kube, ..., )
