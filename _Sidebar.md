@@ -1,7 +1,7 @@
 ## Getting Started
 
 - **[[Home]]**
-- [[Installation]]
+- [[Installation Guide]]
 
 ## Collaboration
 
