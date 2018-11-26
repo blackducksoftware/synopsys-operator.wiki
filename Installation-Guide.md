@@ -28,9 +28,9 @@ tar -xvf 2018.12.0.tar
 ```
 
 * If you would like to change the Black Duck passwords from their default values (optional), go into the secret.yaml file in the following directory:
-```
-cd 2018.12.0/synopsys-operator/install/common
-```
+  ```
+  cd 2018.12.0/synopsys-operator/install/common
+  ```
 and modify the values as you see fit, using base64 encoding.
 
 * Next, cd to the directory that corresponds to your cluster type:
