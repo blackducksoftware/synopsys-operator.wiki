@@ -24,7 +24,6 @@ git clone -b release-2.1.x --single-branch https://github.com/blackducksoftware/
 * Next, cd to the directory that corresponds to your cluster type:
 ```
 cd synopsys-operator/install/<kube|openshift>
-./install.sh blackduck-operator <my-blackduck-reg-key> 2.1.0
 ```
 
 * Run the installation script:
