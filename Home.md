@@ -16,8 +16,9 @@ Operators are designed to bring a cluster into a desired state; Synopsys Operato
 
 Because Synopsys Operator uses CRDs, it makes Synopsys objects "first-class citizens" in your cluster. After installing Synopsys Operator, you can access Synopsys objects in your cluster with the same commands you would to access other cluster primitives, for example:
 
-kubectl get blackducks
-kubectl get opssights
+```kubectl get blackducks```
+
+```kubectl get opssights```
 
 (Replace 'kubectl' with 'oc' if using OpenShift.)
 
