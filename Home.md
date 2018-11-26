@@ -24,7 +24,7 @@ Because Synopsys Operator uses CRDs, it makes Synopsys objects "first-class citi
 
 Synopsys Operator runs as a single container in your cluster.
 
-## Where to go Next
+## Where to Go Next
 
 Check out the topics in the sidebar on the right for more information. Specifically, to install Synopsys Operator, go to its [[Installation Guide]].
 
