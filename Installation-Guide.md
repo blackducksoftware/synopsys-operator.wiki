@@ -14,30 +14,21 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
 
 ## Installation Steps
 
- - Clone this repo
+* First, clone the repo:
 
 ```
 git clone git@github.com:blackducksoftware/synopsys-operator.git
-cd synopsys-operator
+git clone -b release-2.1.x --single-branch https://github.com/blackducksoftware/opssight-connector.git
 ```
 
+* Next, cd to the directory that corresponds to your cluster type:
 ```
-git clone -b release-2.1.x --single-branch https://github.com/blackducksoftware/opssight-connector.git
-cd opssight-connector/install/<kube or openshift>
+cd synopsys-operator/install/<kube|openshift>
 ./install.sh blackduck-operator <my-blackduck-reg-key> 2.1.0
 ```
 
-
-### Kubernetes
-
- - find the deploy script
+* Run the installation script:
 
 ```
-cd install/kube
-```
-
- - run the script
-
-```
-./install.sh my-favorite-namespace <your_favorite_hub_registration_key> master
+./install.sh <namespace name> <black_duck_registration_key> master
 ```
