@@ -1,17 +1,8 @@
 ## Introduction
 
-a cloud native administration utility for Synopsys ecosystem components:
-The Synopsys Operator assists in the deployment and management of Black Duck software in cloud-native environments
+Synopsys Operator is a cloud-native administration utility for Synopsys software. The Synopsys Operator assists in the deployment and management of Synopsys software in cloud-native environments (i.e., Kubernetes and OpenShift).
 
-
-- Perceptor
-- Perceivers (openshift, kube, ..., )
-- Perceptor image facade
-- Perceptor scanner
-- Black Duck
-- Black Duck alert
-
-# Quick start
+Once the Operator is installed, you can leverage it to easily deploy and manage Synopsys software like Black Duck, OpsSight Connector, and Black Duck Alert.
 
 ## Preconditions
 
