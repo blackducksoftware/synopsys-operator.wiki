@@ -14,20 +14,25 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
 
 ## Installation Steps
 
-* First, clone the repo:
-
+* Download the release artifacts:
 ```
-git clone git@github.com:blackducksoftware/synopsys-operator.git
-git clone -b release-2.1.x --single-branch https://github.com/blackducksoftware/opssight-connector.git
+wget https://github.com/blackducksoftware/synopsys-operator/archive/2018.12.0.tar.gz
+```
+If you would like to download a different version, substitute the appropriate version in the filename, above.
+
+* Uncompress and un-tar the downloaded file:
+```
+gunzip 2018.12.0.tar.gz
+ 
+tar -xvf 2018.12.0.tar
 ```
 
 * Next, cd to the directory that corresponds to your cluster type:
 ```
-cd synopsys-operator/install/<kube|openshift>
+cd 2018.12.0/synopsys-operator/install/<kube|openshift>
 ```
 
 * Run the installation script:
-
 ```
-./install.sh <namespace name> <black_duck_registration_key> master
+./install.sh <namespace name> <black_duck_registration_key>
 ```
