@@ -2,6 +2,7 @@
 
 - **[[Home]]**
 - [[Installation Guide]]
+- [[Usage Guide]]
 
 ## Collaboration
 
