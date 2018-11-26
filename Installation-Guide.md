@@ -18,7 +18,7 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
 ```
 wget https://github.com/blackducksoftware/synopsys-operator/archive/2018.12.0.tar.gz
 ```
-If you would like to download a different version, substitute the appropriate version in the filename, above.
+  If you would like to download a different version, substitute the appropriate version in the filename, above.
 
 * Uncompress and un-tar the downloaded file:
 ```
