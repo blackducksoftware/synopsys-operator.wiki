@@ -48,3 +48,10 @@ oc create -f ../../examples/opssight.yaml
 ```
 oc create -f ../../examples/alert.yaml
 ```
+
+# Other stuff
+
+Need to document:
+
+* blackduckctl
+* how if install multiple hubs, opssight will round-robin to them.
