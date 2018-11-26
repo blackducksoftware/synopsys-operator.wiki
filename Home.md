@@ -28,7 +28,7 @@ Synopsys Operator runs as a single container in your cluster.
 
 This wiki contains the latest technical information on Synopsys Operator, and may describe versions that are not yet released.
 
-Unless otherwise specified, this Developers' Guide describes version 2018.12.0 of Synopsys Operator, which is the latest stable and released version. See the [[Release Notes]] page for the latest information on Synopsys Operator releases.
+Unless otherwise specified, this Developers' Guide describes version **2018.12.0** of Synopsys Operator, which is the latest stable and released version. See the [[Release Notes]] page for the latest information on Synopsys Operator releases.
 
 ## Where to Go Next
 
