@@ -1,23 +1,18 @@
-## Preconditions
+## Introduction
 
- - have `kubectl` or `oc` set up and configured
+This document describes how to install the Synopsys Operator. Once installed in your Kubernetes or OpenShift cluster, it can be used to manage various Synopsys software offerings, including Black Duck, OpsSight Connector, and Black Duck Alert.
 
-# Tested Cluster Versions
+## Prerequisites
 
-Protoform has been run against the following clusters:
+Synopsys Operator supports Kubernetes and OpenShift. See the [[Release Notes]] for which versions are supported.
 
-- Kubernetes 1.9.1 and 1.10
-- Openshift Origin 3.6, 3.7, 3.9, 3.10
+It is required that either `kubectl` or `oc` be set up and configured properly.
 
-# Prerequisites
+The user running the installation must be able to create service accounts with in-cluster API RBAC capabilities, and launch pods within them.  Specifically, Synopsys Operator assumes access to OADM (for OpenShift users) or the ability to define RBAC objects (for Kubernetes users).  
 
-The user running the installation should be able to create service accounts with in-cluster API RBAC capabilities, and launch pods within them.  Specifically, protoform assumes access to oadm (for openshift users) or the ability to define RBAC objects (for kubernetes users).  
+Synopsys Operator will attempt to detect your cluster type and bootstrap all necessary components as needed.
 
-Protoform will attempt to detect your cluster type, and bootstrap all necessary components as needed.  This is done via environment variables, but the implementation is highly fluid right now, and we are leaning towards command line options once basic hardening of the core functionality is done.
-
-
-
-## Steps
+## Installation Steps
 
  - Clone this repo
 
@@ -25,10 +20,6 @@ Protoform will attempt to detect your cluster type, and bootstrap all necessary 
 git clone git@github.com:blackducksoftware/synopsys-operator.git
 cd synopsys-operator
 ```
-
-# Installing the Synopsys Operator
-
-The Synopsys Operator is part o
 
 ```
 git clone -b release-2.1.x --single-branch https://github.com/blackducksoftware/opssight-connector.git
