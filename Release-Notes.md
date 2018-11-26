@@ -2,4 +2,4 @@
 * Initial version of Synopsys Operator
 * Supports:
   * Kubernetes 1.9.1 - 1.10
-  * Openshift 3.6 - 3.10
+  * OpenShift 3.6 - 3.10
