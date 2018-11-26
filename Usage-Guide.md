@@ -55,3 +55,4 @@ Need to document:
 
 * blackduckctl
 * how if install multiple hubs, opssight will round-robin to them.
+* Synopsys Operator Console UI
