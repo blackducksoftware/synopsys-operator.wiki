@@ -15,30 +15,29 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
 ## Installation Steps
 
 * Download the release artifacts:
-```
-wget https://github.com/blackducksoftware/synopsys-operator/archive/2018.12.0.tar.gz
-```
-If you would like to download a different version, substitute the appropriate version in the filename, above.
+  ```
+  wget https://github.com/blackducksoftware/synopsys-operator/archive/2018.12.0.tar.gz
+  ```
+  If you would like to download a different version, substitute the appropriate version in the filename, above.
 
 * Uncompress and un-tar the downloaded file:
-```
-gunzip 2018.12.0.tar.gz
- 
-tar -xvf 2018.12.0.tar
-```
+  ```
+  gunzip 2018.12.0.tar.gz
+  tar -xvf 2018.12.0.tar
+  ```
 
 * If you would like to change the Black Duck passwords from their default values (optional), go into the secret.yaml file in the following directory:
   ```
   cd 2018.12.0/synopsys-operator/install/common
   ```
-and modify the values as you see fit, using base64 encoding.
+  and modify the values as you see fit, using base64 encoding.
 
 * Next, cd to the directory that corresponds to your cluster type:
-```
-cd 2018.12.0/synopsys-operator/install/<kube|openshift>
-```
+  ```
+  cd 2018.12.0/synopsys-operator/install/<kube|openshift>
+  ```
 
 * Run the installation script:
-```
-./install.sh <operator namespace name> <black_duck_registration_key>
-```
+  ```
+  ./install.sh <operator namespace name> <black_duck_registration_key>
+  ```
