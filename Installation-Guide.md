@@ -41,3 +41,5 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
   ```
   ./install.sh <operator namespace name> <black_duck_registration_key>
   ```
+
+At this point, Synopsys Operator should be installed and running.  See the [[Usage Guide]] to learn how to use Synopsys Operator.
