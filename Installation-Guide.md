@@ -1,6 +1,6 @@
 ## Introduction
 
-This document describes how to install the Synopsys Operator. Once installed in your Kubernetes or OpenShift cluster, it can be used to manage various Synopsys software offerings, including Black Duck, OpsSight Connector, and Black Duck Alert.
+This document describes how to install the Synopsys Operator. Once installed in your Kubernetes or OpenShift cluster, it can be used to deploy and manage various Synopsys software offerings, including Black Duck, OpsSight Connector, and Black Duck Alert.
 
 ## Prerequisites
 
