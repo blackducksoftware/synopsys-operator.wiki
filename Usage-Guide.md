@@ -16,20 +16,21 @@ Kubernetes and OpenShift provide utilities called kubectl and oc, respectively, 
 
 A number of uses cases are given, below.
 
+Note: In the examples, below, OpenShift users should replace "kubectl" with "oc".
+
 #### Installing Synopsys Software
 
 
 
-
+```
+kubectl create -f ./examples/hub.json
+kubectl create -f ./examples/opssight.yaml
+kubectl create -f ./examples/alert.yaml
 
 ```
-kubectl create -f ../../examples/hub.yaml
-kubectl create -f ../../examples/opssight.yaml
-kubectl create -f ../../examples/alert.yaml
-oc create -f ../../examples/hub.yaml
-oc create -f ../../examples/opssight.yaml
-oc create -f ../../examples/alert.yaml
-```
+
+#### Managing Synopsys Software
+
 
 ## Synopsys Operator Console UI
 
