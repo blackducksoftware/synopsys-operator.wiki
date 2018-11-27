@@ -2,10 +2,9 @@
 
 Synopsys Operator makes it easy to deploy and manage Synopsys software like Black Duck, OpsSight Connector, and Black Duck Alert.
 
-There are four major functions provided by Synopsys Operator:
+There are three major functions provided by Synopsys Operator:
 * Software deployment/management using kubectl/oc
 * Black Duck deployment/management using the Synopsys Operator Console UI
-* blackduckctl utility
 * Better OpsSight Connector / Black Duck Co-ordination
 
 Each is described, below.
@@ -31,10 +30,15 @@ kubectl create -f ./examples/alert.yaml
 
 #### Managing Synopsys Software
 
+kubectl get hubs
+get opssights
+get alerts
+
+kubectl delete hub <hub name>
+
 
 ## Synopsys Operator Console UI
 
-## blackduckctl utility
 
 ## Better OpsSight Connector / Black Duck Co-ordination
 
