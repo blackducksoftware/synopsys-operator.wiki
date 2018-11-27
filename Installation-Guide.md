@@ -15,6 +15,12 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
 ## Installation Steps
 
 * Download the release artifacts:
+  If using 2.1.0:
+  ```
+  wget https://github.com/blackducksoftware/synopsys-operator/archive/2.1.0.tar.gz
+  ```
+
+  If using the latest version (warning: may not work!):
   ```
   wget https://github.com/blackducksoftware/synopsys-operator/archive/2018.12.0.tar.gz
   ```
