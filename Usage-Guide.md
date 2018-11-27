@@ -19,18 +19,6 @@ kubectl create -f ../../examples/alert.yaml
 
  ### OpenShift
 
- - find the deploy script
-
-```
-cd install/openshift
-```
-
- - run the script
-
-```
-./install.sh my-favorite-namespace <your_favorite_hub_registration_key> master
-```
-
  - create a Hub
 
 ```
