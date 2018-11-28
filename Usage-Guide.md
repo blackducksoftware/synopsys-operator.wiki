@@ -45,6 +45,7 @@ Important note: The sample files may need customization to match your operationa
 Synopsys Operator allows you to view and delete software deployments that were made with Synopsys Operator.
 
 **Viewing**
+
 To view Black Duck installations, type:
 ``` 
 kubectl get hubs
@@ -59,6 +60,7 @@ kubectl get alerts
 ```
 
 **Deleting**
+
 To delete a Black Duck instance, type:
 ``` 
 kubectl get hubs <hub name>
