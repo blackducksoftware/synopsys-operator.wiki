@@ -42,12 +42,28 @@ Important note: The sample files may need customization to match your operationa
 
 #### Managing Synopsys Software
 
+Synopsys Operator allows you to view and delete software deployments that were made with Synopsys Operator.
+
+**Viewing**
+To view Black Duck installations, type:
+``` 
 kubectl get hubs
-get opssights
-get alerts
+```
+To view OpsSight Connector installations, type:
+``` 
+kubectl get opssights
+```
+To view Black Duck Alert installations, type:
+``` 
+kubectl get alerts
+```
 
-kubectl delete hub <hub name>
-
+**Deleting**
+To delete a Black Duck instance, type:
+``` 
+kubectl get hubs <hub name>
+```
+In the above command, "hub name" is the value for the "name" field specified in the YAML/JSON file you used to create the Black Duck instance initially.
 
 ## Synopsys Operator Console UI
 
