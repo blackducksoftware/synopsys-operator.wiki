@@ -88,6 +88,10 @@ The console UI's address will appear in the returned list.
 
 Note: The console UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. Contact your cluster administrator for guidance.
 
+TBD - Add an image here: of the form:
+
+https://github.com/blackducksoftware/opssight-connector/raw/master/docs/images/perceptor-opssight.png
+
 ## Better OpsSight Connector / Black Duck Co-ordination
 
 When software is deployed using Synopsys Operator, information about each deployment is stored in CRD metadata in the cluster. One advantage of this is that this data can be used to facilitate communication/co-operation across Synopsys products.
