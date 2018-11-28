@@ -69,11 +69,11 @@ In the above command, "hub name" is the value for the "name" field specified in 
 
 ## Synopsys Operator Console UI
 
+TBD 
+
 
 ## Better OpsSight Connector / Black Duck Co-ordination
 
-When software is deployed using Synopsys Operator, information about each deployment is stored in CRD metadata in the cluster. One advantage of this is that this data can be used to facilitate communication across Synopsys products.
+When software is deployed using Synopsys Operator, information about each deployment is stored in CRD metadata in the cluster. One advantage of this is that this data can be used to facilitate communication/co-operation across Synopsys products.
 
-For example, if you install both OpsSight Connector and Black Duck in the same cluster using the 
-OpsSight Connector auto-detection of Black Duck servers + Distributed processing
- how if install multiple hubs, opssight will round-robin to them.
+For example, if you install both OpsSight Connector and Black Duck in the same cluster using Synopsys Operator, then Connector will immediately discover the Black Duck instance and start communicating with it.  Furthermore, if you install multiple instances of Black Duck, Connector will distribute its scanning load across the multiple Black Duck instances.
