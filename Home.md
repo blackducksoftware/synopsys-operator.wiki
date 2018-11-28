@@ -4,6 +4,8 @@ Synopsys Operator is a cloud-native administration utility for Synopsys software
 
 Once the Operator is installed, you can leverage it to easily deploy and manage Synopsys software like **Black Duck**, **OpsSight Connector**, and **Black Duck Alert**.
 
+Synopsys Operator leverages [Custom Resource Definitions](https://kubernetes.io/docs/tasks/access-kubernetes-api/custom-resources/custom-resource-definitions/) (CRDs) to allow Black Duck-specific structured data to be stored and manipulated using Kubernetes and OpenShift primitives. Synopsys Operator is implemented as a [custom controller](https://blog.couchbase.com/kubernetes-operators-game-changer/) that attempts to keep your Black Duck / OpsSight deployment in the desired, healthy state. It schedules the above components, and organizes their volume mounts and their security context constraints.
+
 ## Overview
 
 Synopsys Operator was developed in conjunction with [OpsSight Connector](https://github.com/blackducksoftware/opssight-connector/wiki) v2.1.0 and released in December 2018.
