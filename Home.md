@@ -4,7 +4,7 @@ Synopsys Operator is a cloud-native administration utility for Synopsys software
 
 Once the Operator is installed, you can leverage it to easily deploy and manage Synopsys software like **Black Duck**, **OpsSight Connector**, and **Black Duck Alert**.
 
-Synopsys Operator leverages [Custom Resource Definitions](https://kubernetes.io/docs/tasks/access-kubernetes-api/custom-resources/custom-resource-definitions/) (CRDs) to allow Black Duck-specific structured data to be stored and manipulated using Kubernetes and OpenShift primitives. Synopsys Operator is implemented as a [custom controller](https://blog.couchbase.com/kubernetes-operators-game-changer/) that attempts to keep your Black Duck / OpsSight deployment in the desired, healthy state. It schedules the above components, and organizes their volume mounts and their security context constraints.
+Synopsys Operator leverages [Custom Resource Definitions](https://kubernetes.io/docs/tasks/access-kubernetes-api/custom-resources/custom-resource-definitions/) (CRDs) to allow Black Duck-specific structured data to be stored and manipulated using Kubernetes and OpenShift primitives. Synopsys Operator is implemented as a [custom controller](https://blog.couchbase.com/kubernetes-operators-game-changer/).
 
 ## Overview
 
@@ -14,7 +14,7 @@ Synopsys Operator is a [Kubernetes Operator](https://coreos.com/blog/introducing
 
 Synopsys Operator leverages CRDs, or [Custom Resource Definitions](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/). A CRD is an extension of the Kubernetes API, and defines a set of **custom objects** that allows you to access and manipulate structured data via the Kubernetes API. Synopsys Operator listens for events triggered by changes to these custom objects, and then modifies the cluster accordingly.
 
-Operators are designed to bring a cluster into a desired state; Synopsys Operator is designed to ensure that a deployment of Synopsys software in a cluster is healthy and operational.  Synopsys Operator can be used to deploy Black Duck servers, OpsSight Connector, and other components - like Black Duck Alert.
+Operators are designed to bring a cluster into a desired state; Synopsys Operator is designed to ensure that a deployment of Synopsys software in a cluster is healthy and operational.  Synopsys Operator can be used to deploy Black Duck servers, OpsSight Connector, and other components - like Black Duck Alert.  It schedules the above components, and organizes their volume mounts and their security context constraints.
 
 Because Synopsys Operator uses CRDs, it makes Synopsys objects "first-class citizens" in your cluster. After installing Synopsys Operator, you can access Synopsys objects in your cluster with the same commands you would to access other cluster primitives, for example:
 
