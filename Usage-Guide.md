@@ -19,14 +19,26 @@ Note: In the examples, below, OpenShift users should replace "kubectl" with "oc"
 
 #### Installing Synopsys Software
 
+You can deploy Synopsys software using kubectl/oc. Currently, the following products are supported:
+* Black Duck
+* OpsSight Connector
+* Black Duck Alert
 
+Support for other Synopsys products may be added in the future.
+
+To deploy Synopsys software, you call "kubectl create -f" and pass in a JSON or YAML file containing the initial configuration of the product you wish to install.  For example:
 
 ```
-kubectl create -f ./examples/hub.json
 kubectl create -f ./examples/opssight.yaml
-kubectl create -f ./examples/alert.yaml
-
 ```
+
+To see samples of initial configuration files, go into the Synopsys Operator installation bundle (see [[Installation Guide]] for details) and cd into the "examples" directory. For example, use a command of the form:
+```
+cd 2018.12.0/synopsys-operator/examples
+```
+You can also view these example files in Git Hub [here](https://github.com/blackducksoftware/synopsys-operator/tree/master/examples).  Note that you may wish to change the branch to match the version of Synopsys Operator that you installed.
+
+Important note: The sample files may need customization to match your operational environment and your particular needs. For a full discussion of all the possible initial configuration parameters for a particular product, please see that product's Installation Guide (e.g., [OpsSight Connector Installation Guide](https://github.com/blackducksoftware/opssight-connector/wiki/OpsSight-Connector-Installation-Guide), [Black Duck Installation Guide](https://github.com/blackducksoftware/opssight-connector/wiki/Black-Duck-Installation-Guide)).
 
 #### Managing Synopsys Software
 
