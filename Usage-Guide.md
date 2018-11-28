@@ -69,7 +69,19 @@ In the above command, "hub name" is the value for the "name" field specified in 
 
 ## Synopsys Operator Console UI
 
-TBD 
+As stated above, Synopsys Operator allows you to use the kubectl and oc commands to create Black Duck instances. Synopsys Operator also contains a web-based user interface that allows you to create and manage Black Duck instances with a few clicks of the mouse. This UI is called the Synopsys Operator console UI.
+
+With the Synopsys Operator console UI, you can:
+* create Black Duck instances
+* delete Black Duck instances
+* view status of your Black Duck instances
+
+The console UI eliminates the need to edit YAML or JSON files to create Black Duck instances.
+
+To launch the console UI, do the following:
+
+TBD
+
 
 
 ## Better OpsSight Connector / Black Duck Co-ordination
