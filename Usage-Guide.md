@@ -29,7 +29,7 @@ Support for other Synopsys products may be added in the future.
 To deploy Synopsys software, you call "kubectl create -f" and pass in a JSON or YAML file containing the initial configuration of the product you wish to install.  For example:
 
 ```
-kubectl create -f ./examples/opssight.yaml
+kubectl create -f ./examples/opssight.json
 ```
 
 To see samples of initial configuration files, go into the Synopsys Operator installation bundle (see [[Installation Guide]] for details) and cd into the "examples" directory.
