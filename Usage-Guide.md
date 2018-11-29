@@ -84,7 +84,7 @@ kubectl get routes -n <namespace_name>
 ```
 (OpenShift users should use "oc" rather than "kubectl".)
 
-The console UI's address will appear in the returned list. For example:
+The console UI's address will appear in the returned list. For example, see the **HOST/PORT** field in the following sample output:
 ```
 NAME                HOST/PORT                                      PATH      SERVICES            PORT                   TERMINATION   WILDCARD
 synopsys-operator   synopsys-operator-myns.192.168.99.100.nip.io             synopsys-operator   synopsys-operator-ui                 None
