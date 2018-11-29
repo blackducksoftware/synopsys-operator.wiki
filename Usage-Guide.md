@@ -88,9 +88,7 @@ The console UI's address will appear in the returned list.
 
 Note: The console UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. Contact your cluster administrator for guidance.
 
-TBD - Add an image here: of the form:
-
-https://github.com/blackducksoftware/opssight-connector/raw/master/docs/images/perceptor-opssight.png
+![Synopsys Operator Console UI Screenshot](https://github.com/blackducksoftware/synopsys-operator/raw/master/docs/images/operator_console_ui_screenshot.png)
 
 ## Better OpsSight Connector / Black Duck Co-ordination
 
