@@ -32,7 +32,7 @@ To deploy Synopsys software, you call "kubectl create -f" and pass in a JSON or 
 kubectl create -f ./examples/opssight.yaml
 ```
 
-To see samples of initial configuration files, go into the Synopsys Operator installation bundle (see [[Installation Guide]] for details) and cd into the "examples" directory. For example, use a command of the form:
+To see samples of initial configuration files, go into the Synopsys Operator installation bundle (see [[Installation Guide]] for details) and cd into the "examples" directory.
 ```
 cd 2018.12.0/synopsys-operator/examples
 ```
