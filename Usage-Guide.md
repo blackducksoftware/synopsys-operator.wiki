@@ -84,7 +84,11 @@ kubectl get routes -n <namespace_name>
 ```
 (OpenShift users should use "oc" rather than "kubectl".)
 
-The console UI's address will appear in the returned list.  
+The console UI's address will appear in the returned list. For example:
+```
+NAME                HOST/PORT                                      PATH      SERVICES            PORT                   TERMINATION   WILDCARD
+synopsys-operator   synopsys-operator-myns.192.168.99.100.nip.io             synopsys-operator   synopsys-operator-ui                 None
+```
 
 Note: The console UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. Contact your cluster administrator for guidance.
 
