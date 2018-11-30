@@ -20,7 +20,7 @@ The Red Hat Connect Partner Registry (registry.connect.redhat.com) does not acce
 
 - Docker login to the Red Hat Customer Portal (Container Registry)
   ```
-  docker login -u <<RED_HAT_CUSTOMER_PORTAL_USER_ID>> registry.connect.redhat.com
+  docker login -u <RED_HAT_CUSTOMER_PORTAL_USER_ID> registry.connect.redhat.com
   ```
 
 - The above command will prompt for the password. Provide the password and hit enter and make sure that a "Login Succeeded" message displays in the console.
