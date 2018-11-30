@@ -36,5 +36,5 @@ Unless otherwise specified, this Developers' Guide describes version **2018.12.0
 
 ## Where to Go Next
 
-Check out the topics in the sidebar on the right for more information. Specifically, to install Synopsys Operator, go to its [[Installation Guide]].
+Check out the topics in the sidebar on the right for more information. Specifically, to install Synopsys Operator, go to its [[Synopsys Operator Installation Guide]].
 
