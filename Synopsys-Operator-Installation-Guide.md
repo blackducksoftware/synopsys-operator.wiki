@@ -12,9 +12,9 @@ The user running the installation must be able to create service accounts with i
 
 Synopsys Operator will attempt to detect your cluster type and bootstrap all necessary components as needed.
 
-## Installation Steps
+If you wish to install from the Red Hat Container catalog rather than Docker Hub (the default is Docker Hub), please see the [[Red Hat Container Catalog Integration]] page for instructions on installing from secure registries. (Most users will not need to do this.)
 
-* If you wish to install from the Red Hat Container catalog rather than Docker Hub (the default is Docker Hub), execute the [[Red Hat Container Catalog Special Install Instructions]]. (Most users will not need to do this.)
+## Installation Steps
 
 * Download the release artifacts:
   ```
