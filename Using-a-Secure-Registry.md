@@ -21,5 +21,5 @@ download/operator/opssight-images
 In order to push the Operator images to private registry, need to run:
 ```
 cd download/operator
-./operator-images.sh --push -p <<DOCKER_PROJECT>> -u <<DOCKER_USER>>
+./operator-images.sh --push -p <DOCKER_PROJECT> -u <DOCKER_USER>
 ```
