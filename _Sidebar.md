@@ -7,5 +7,5 @@
 
 ## Advanced Topics
 
-- [[Red Hat Container Catalog Special Install Instructions]]
+- [[Red Hat Container Catalog Integration]]
 - [[Modifying CRDs]]
