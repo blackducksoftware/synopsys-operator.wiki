@@ -18,7 +18,7 @@ By default, the Synopsys Operator will attempt to pull installation images from 
 
 If you wish to install from the Red Hat Container catalog, please see the [[Red Hat Container Catalog Integration]] page for special considerations.
 
-If you wish to pull images from a secure registry of your choosing, then you must first download the images and push them into your registry. For help with this, see here.
+If you wish to pull images from a secure registry of your choosing, then you must first download the images and push them into your registry. For help with this, see [[Using a Secure Registry]].
 
 ## Installation Steps
 
