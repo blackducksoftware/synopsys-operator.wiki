@@ -1,4 +1,4 @@
-## Modifying CRDs
+## Introduction
 
 This section describes how to make changes to the Custom Resource Definitions that come standard with the Synopsys Operator.
 
