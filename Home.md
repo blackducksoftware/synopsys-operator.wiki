@@ -8,7 +8,7 @@ Synopsys Operator leverages [Custom Resource Definitions](https://kubernetes.io/
 
 ## Overview
 
-Synopsys Operator was developed in conjunction with [OpsSight Connector](https://github.com/blackducksoftware/opssight-connector/wiki) v2.1.0 and released in December 2018.
+Synopsys Operator was developed in conjunction with [OpsSight Connector](https://github.com/blackducksoftware/opssight-connector/wiki) v2.2.0 and released in December 2018.
 
 Synopsys Operator is a [Kubernetes Operator](https://coreos.com/blog/introducing-operators.html), which is an application-specific controller that extends the Kubernetes API to create, configure, and manage instances of complex stateful applications on behalf of a Kubernetes user.
 
