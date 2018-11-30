@@ -7,19 +7,13 @@ First, clone the synopsys-operator repo:
 git clone https://github.com/blackducksoftware/synopsys-operator
 ```
 
-Now, run these commands:
+In order to push the Operator images to your secure registry, you must run:
 ```
 cd download/operator
-./operator-images.sh
+./operator-images.sh --push -r <DOCKER_REGISTRY> -p <DOCKER_PROJECT> -u <DOCKER_USER>
 ```
 
 Now, the images will be in this directory:
 ```
 download/operator/operator-images
-```
-
-In order to push the Operator images to your secure registry, you must run:
-```
-cd download/operator
-./operator-images.sh --push -r <DOCKER_REGISTRY> -p <DOCKER_PROJECT> -u <DOCKER_USER>
 ```
