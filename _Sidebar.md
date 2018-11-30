@@ -8,4 +8,5 @@
 ## Advanced Topics
 
 - [[Red Hat Container Catalog Integration]]
+- [[Secure Registry Login]]
 - [[Modifying CRDs]]
