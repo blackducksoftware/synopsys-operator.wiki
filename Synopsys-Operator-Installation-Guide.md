@@ -41,7 +41,7 @@ If you wish to install from the Red Hat Container catalog rather than Docker Hub
 
   * If you intend to pull Synopsys images from a registry other than Docker Hub, you must edit the "Image" field in the default-values.json file. Replace the "docker.io" registry with appropriate name and location of the Synopsys Operator Image. For example, if you are installing from the Red Hat Container Catalog, replace "docker.io" with "registry.connect.redhat.com".
 
-  * If you pulling from a _secure_ registry, you must edit the "DockerConfigPath" to point to the configuration file that contains your Docker authentication configuration information.  If you followed the [[Red Hat Container Catalog Special Install Instructions]], then you must set the DockerConfigPath to be the path to the Docker config.json file.
+  * If you pulling from a _secure_ registry, you must edit the "DockerConfigPath" to point to the configuration file that contains your Docker authentication configuration information.  If you followed the [[Red Hat Container Catalog Integration]] steps, then you must set the DockerConfigPath to be the path to the Docker config.json file.
 
 laala
 
