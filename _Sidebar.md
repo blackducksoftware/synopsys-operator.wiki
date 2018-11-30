@@ -5,6 +5,7 @@
 - [[Usage Guide]]
 - [[Release Notes]]
 
-## Collaboration
+## Advanced Topics
 
+- [[Red Hat Container Catalog Special Install Instructions]]
 - [[Advanced Topics]]
