@@ -18,8 +18,8 @@ Now, the images will be in this directory:
 download/operator/operator-images
 ```
 
-In order to push the Operator images to private registry, need to run:
+In order to push the Operator images to your secure registry, you must run:
 ```
 cd download/operator
-./operator-images.sh --push -p <DOCKER_PROJECT> -u <DOCKER_USER>
+./operator-images.sh --push -r <DOCKER_REGISTRY> -p <DOCKER_PROJECT> -u <DOCKER_USER>
 ```
