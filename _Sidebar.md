@@ -9,4 +9,5 @@
 
 - [[Red Hat Container Catalog Integration]]
 - [[Secure Registry Login]]
+- [[Using a Secure Registry]]
 - [[Modifying CRDs]]
