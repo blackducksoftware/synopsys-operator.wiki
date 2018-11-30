@@ -14,6 +14,8 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
 
 ## Installation Steps
 
+* If you wish to install from the Red Hat Container catalog rather than Docker Hub (the default is Docker Hub), execute the [[Red Hat Container Catalog Special Install Instructions]]. (Most users will not need to do this.)
+
 * Download the release artifacts:
   ```
   wget https://github.com/blackducksoftware/synopsys-operator/archive/2018.12.0.tar.gz
@@ -31,8 +33,6 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
   cd 2018.12.0/synopsys-operator/install/common
   ```
   and modify the values as you see fit, using base64 encoding.
-
-* If you wish to install from the Red Hat Container catalog rather than Docker Hub (the default is Docker Hub), execute the [[Red Hat Container Catalog Special Install Instructions]]. (Most users will not need to do this.)
  
 * Next, cd to the directory that corresponds to your cluster type:
   ```
