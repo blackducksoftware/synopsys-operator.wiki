@@ -1,7 +1,7 @@
 ## Getting Started
 
 - **[[Home]]**
-- [[Installation Guide]]
+- [[Synopsys Operator Installation Guide]]
 - [[Usage Guide]]
 - [[Release Notes]]
 
