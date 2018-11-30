@@ -4,7 +4,7 @@ This page describes special steps required to install Synopsys software from the
 
 ## Background
 
-Synopsys images (Synopsys Operator and OpsSight Connector) are stored in docker.io ([Docker Hub](https://hub.docker.com/)), and by default, the Operator/OpsSight installation mechanisms will attempt to pull images from Docker Hub. 
+Synopsys images (Synopsys Operator and OpsSight Connector) are stored in docker.io ([Docker Hub](https://hub.docker.com/)). By default, the Operator/OpsSight installation mechanisms will attempt to pull images from Docker Hub. 
 
 These images are also stored in the [Red Hat Container Catalog](https://access.redhat.com/containers/), and you can optionally instruct the installation mechanism to pull from there.
 
