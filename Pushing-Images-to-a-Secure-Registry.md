@@ -15,7 +15,7 @@ cd download/operator
 
 Now, the images will be in this directory:
 ```
-download/operator/opssight-images
+download/operator/operator-images
 ```
 
 In order to push the Operator images to private registry, need to run:
