@@ -16,7 +16,7 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
 
 By default, the Synopsys Operator will attempt to pull installation images from docker.io ([Docker Hub](https://hub.docker.com/)). If you would like to pull from another location, follow these preliminary steps:
   * If you wish to install from the Red Hat Container catalog, please see the [[Red Hat Container Catalog Integration]] page for special considerations.
-  * If you wish to pull images from a secure registry of your choosing, then you must first download the images and push them into your registry. For help with this, see [[Using a Secure Registry]].
+  * If you wish to pull images from a secure registry of your choosing, then you must first download the images and push them into your registry. For help with this, see [[Pushing Images to a Secure Registry]].
   * If using a secure registry (either Red Hat or something else), log in using the [[Secure Registry Login]] instructions.
 
 ## Installation Steps
