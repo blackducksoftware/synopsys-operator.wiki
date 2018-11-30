@@ -50,9 +50,9 @@ By default, the Synopsys Operator will attempt to pull installation images from 
 
     **Note:** 
     During the Synopsys Operator installation: 
-    * A generic file-based secret will be created using the Docker configuration file (which contains the Red Hat Container registry credentials). 
-    * The above secret will be linked to the ```blackduck-operator``` and ```default``` service accounts. 
-    * The linking of secret to service accounts gives the pod the ability to download the RHCC images.
+    * A generic file-based secret will be created using the Docker configuration file (which contains the secure registry credentials). 
+    * The above secret will be linked to the ```synopsys-operator``` and ```default``` service accounts. 
+    * The linking of secret to service accounts gives the pod the ability to download the secure-registry images.
 
 * Now begin the installation:
 
