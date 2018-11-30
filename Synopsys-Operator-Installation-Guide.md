@@ -40,7 +40,7 @@ By default, the Synopsys Operator will attempt to pull installation images from 
   
   * If you would like to change the Black Duck passwords from their default values (optional), go into the `secret.json` file and modify the values as you see fit, using base64 encoding.
 
-  * Add your Black Duck registration key to the default-values.json file.
+  * Add your Black Duck registration key to the `default-values.json` file.
 
   * If you intend to pull Synopsys images from a registry other than Docker Hub:
     * Edit the "Image" field in the `default-values.json` file. Replace the "docker.io" registry with appropriate name and location of the Synopsys Operator Image. For example, if you are installing from the Red Hat Container Catalog, replace "docker.io" with "registry.connect.redhat.com".
