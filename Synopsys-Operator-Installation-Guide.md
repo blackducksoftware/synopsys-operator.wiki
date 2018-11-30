@@ -14,11 +14,10 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
 
 ## Pre-installation Steps
 
-By default, the Synopsys Operator will attempt to pull installation images from docker.io ([Docker Hub](https://hub.docker.com/)).
-
-If you wish to install from the Red Hat Container catalog, please see the [[Red Hat Container Catalog Integration]] page for special considerations.
-
-If you wish to pull images from a secure registry of your choosing, then you must first download the images and push them into your registry. For help with this, see [[Using a Secure Registry]].
+By default, the Synopsys Operator will attempt to pull installation images from docker.io ([Docker Hub](https://hub.docker.com/)). If you would like to pull from another location, follow these preliminary steps:
+  * If you wish to install from the Red Hat Container catalog, please see the [[Red Hat Container Catalog Integration]] page for special considerations.
+  * If you wish to pull images from a secure registry of your choosing, then you must first download the images and push them into your registry. For help with this, see [[Using a Secure Registry]].
+  * If using a secure registry (either Red Hat or something else), log in using the [[Secure Registry Login]] instructions.
 
 ## Installation Steps
 
@@ -45,11 +44,15 @@ If you wish to pull images from a secure registry of your choosing, then you mus
 
   * Add your Black Duck registration key to the default-values.json file.
 
-  * If you intend to pull Synopsys images from a registry other than Docker Hub, you must edit the "Image" field in the default-values.json file. Replace the "docker.io" registry with appropriate name and location of the Synopsys Operator Image. For example, if you are installing from the Red Hat Container Catalog, replace "docker.io" with "registry.connect.redhat.com".
+  * If you intend to pull Synopsys images from a registry other than Docker Hub:
+    * Edit the "Image" field in the default-values.json file. Replace the "docker.io" registry with appropriate name and location of the Synopsys Operator Image. For example, if you are installing from the Red Hat Container Catalog, replace "docker.io" with "registry.connect.redhat.com".
+    * Edit the "DockerConfigPath" to point to the configuration file that contains your Docker authentication configuration information.  If you followed the [[Red Hat Container Catalog Integration]] steps, then you must set the DockerConfigPath to be the path to the Docker config.json file.
 
-  * If you pulling from a _secure_ registry, you must edit the "DockerConfigPath" to point to the configuration file that contains your Docker authentication configuration information.  If you followed the [[Red Hat Container Catalog Integration]] steps, then you must set the DockerConfigPath to be the path to the Docker config.json file.
-
-laala
+    **Note:** 
+    During the Synopsys Operator installation: 
+    * A generic file-based secret will be created using the Docker configuration file (which contains the Red Hat Container registry credentials). 
+    * The above secret will be linked to the ```blackduck-operator``` and ```default``` service accounts. 
+    * The linking of secret to service accounts gives the pod the ability to download the RHCC images.
 
 * Now begin the installation:
 
@@ -61,12 +64,5 @@ laala
   ```
   ./install.sh
   ```
-
-
-  **Note:** 
-  During the Synopsys Operator installation: 
-  * A generic file-based secret will be created using the Docker configuration file (which contains the Red Hat Container registry credentials). 
-  * The above secret will be linked to the ```blackduck-operator``` and ```default``` service accounts. 
-  * The linking of secret to service accounts gives the pod the ability to download the RHCC images.
 
 At this point, Synopsys Operator should be installed and running.  See the [[Usage Guide]] to learn how to use Synopsys Operator.
