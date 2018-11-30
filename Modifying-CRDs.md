@@ -1,10 +1,8 @@
-## Introduction
-
-This page covers advanced Synopsys Operator topics. This page is intended for developers who intend to contribute to the source code of this project; this page is not intended for regular users of the product.
-
 ## Modifying CRDs
 
 This section describes how to make changes to the Custom Resource Definitions that come standard with the Synopsys Operator.
+
+Note: This page is intended for developers who intend to contribute to the source code of this project; this page is not intended for regular users of the product.
 
 #### Standard Method
 
