@@ -32,6 +32,8 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
   ```
   and modify the values as you see fit, using base64 encoding.
 
+* If you are installing from the Red Hat Container catalog rather than Docker Hub (the default is Docker Hub), execute the optional [[Red Hat Container Catalog Special Install Instructions]]. (Most users will not need to do this.)
+ 
 * Next, cd to the directory that corresponds to your cluster type:
   ```
   cd 2018.12.0/synopsys-operator/install/<kube|openshift>
