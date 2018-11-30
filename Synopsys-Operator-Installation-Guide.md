@@ -54,8 +54,8 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
   ```
 
   **Note:** 
-  During the Black Duck Operator installation: 
-  * Generic file-based secret will be created using the Docker configuration file (which contains the Red Hat Container registry credentials). 
+  During the Synopsys Operator installation: 
+  * A generic file-based secret will be created using the Docker configuration file (which contains the Red Hat Container registry credentials). 
   * The above secret will be linked to the ```blackduck-operator``` and ```default``` service accounts. 
   * The linking of secret to service accounts gives the pod the ability to download the RHCC images.
 
