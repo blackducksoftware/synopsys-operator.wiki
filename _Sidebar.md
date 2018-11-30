@@ -8,4 +8,4 @@
 ## Advanced Topics
 
 - [[Red Hat Container Catalog Special Install Instructions]]
-- [[Advanced Topics]]
+- [[Modifying CRDs]]
