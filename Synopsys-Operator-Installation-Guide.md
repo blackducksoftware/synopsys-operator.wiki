@@ -1,6 +1,6 @@
 ## Introduction
 
-This document describes how to install the Synopsys Operator. Once installed in your Kubernetes or OpenShift cluster, it can be used to deploy and manage various Synopsys software offerings, including Black Duck, OpsSight Connector, and Black Duck Alert.
+This document describes how to install the Synopsys Operator. Once installed in your Kubernetes or OpenShift cluster, it can be used to deploy and manage various Synopsys software offerings, including Black Duck, OpsSight Connector, and Black Duck Alert. Synopsys Operator will attempt to detect your cluster type and bootstrap all necessary components as needed.
 
 ## Prerequisites
 
@@ -8,9 +8,7 @@ Synopsys Operator supports Kubernetes and OpenShift. See the [[Release Notes]] f
 
 It is required that either `kubectl` or `oc` be set up and configured properly.
 
-The user running the installation must be able to create service accounts with in-cluster API RBAC capabilities, and launch pods within them.  Specifically, Synopsys Operator assumes access to OADM (for OpenShift users) or the ability to define RBAC objects (for Kubernetes users).  
-
-Synopsys Operator will attempt to detect your cluster type and bootstrap all necessary components as needed.
+The user running the installation must be able to create service accounts with in-cluster API RBAC capabilities, and launch pods within them.  Specifically, Synopsys Operator assumes access to OADM (for OpenShift users) or the ability to define RBAC objects (for Kubernetes users).
 
 ## Pre-installation Steps
 
