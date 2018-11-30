@@ -1,4 +1,4 @@
-## Introduction
+## Synopsys Operator Introduction
 
 Synopsys Operator is a cloud-native administration utility for Synopsys software. Synopsys Operator assists in the deployment and management of Synopsys software in cloud-native environments (i.e., Kubernetes and OpenShift).
 
