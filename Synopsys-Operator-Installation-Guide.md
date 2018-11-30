@@ -28,30 +28,34 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
   tar -xvf 2018.12.0.tar
   ```
 
-* If you would like to change the Black Duck passwords from their default values (optional), go into the secret.yaml file in the following directory:
+* Customize your installation with the following steps:
+
+  * Go into the common directory:
   ```
   cd 2018.12.0/synopsys-operator/install/common
   ```
-  and modify the values as you see fit, using base64 encoding.
- 
-* If you are installing from Docker Hub (this is the default), follow these steps:
+  
+  * If you would like to change the Black Duck passwords from their default values (optional), go into the secret.json file and modify the values as you see fit, using base64 encoding.
+
+  * Add your Black Duck registration key to the default-values.json file.
+
+  * If you intend to pull Synopsys images from a registry other than Docker Hub, you must edit the "Image" field in the default-values.json file. Replace the "docker.io" registry with appropriate name and location of the Synopsys Operator Image. For example, if you are installing from the Red Hat Container Catalog, replace "docker.io" with "registry.connect.redhat.com".
+
+  * If you pulling from a _secure_ registry, you must edit the "DockerConfigPath" to point to the configuration file that contains your Docker authentication configuration information.  If you followed the [[Red Hat Container Catalog Special Install Instructions]], then you must set the DockerConfigPath to be the path to the Docker config.json file.
+
+laala
+
+* Now begin the installation:
+
   * cd to the directory that corresponds to your cluster type:
   ```
-  cd 2018.12.0/synopsys-operator/install/<kube|openshift>
+  cd ../<kube|openshift>
   ```
   * Run the installation script:
   ```
-  ./install.sh <operator namespace name> <black_duck_registration_key>
+  ./install.sh
   ```
-* If you are installing from the Red Hat Container Catalog (not common), follow these steps:
-  * cd to the secured-registry directory
-  ```
-  cd 2018.12.0/synopsys-operator/install/secured-registry
-  ```
-  * Run the installation script:
-  ```
-  ./install.sh --registration-key <black_duck_registration_key> --docker-config <docker_configuration>
-  ```
+
 
   **Note:** 
   During the Synopsys Operator installation: 
