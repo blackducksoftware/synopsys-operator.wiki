@@ -6,7 +6,7 @@ This page describes special steps required to install Synopsys software from the
 
 By default, the Synopsys Operator and OpsSight Connector installation mechanisms will attempt to pull installation images from docker.io ([Docker Hub](https://hub.docker.com/)). 
 
-These Synopsys images are also stored in the [Red Hat Container Catalog](https://access.redhat.com/containers/), and you can optionally instruct the installation mechanism to pull from there instead.
+These Synopsys images are also stored in the [Red Hat Container Catalog](https://access.redhat.com/containers/), and you can optionally instruct the installation mechanisms to pull from there instead.
 
 Reasons for doing this would include:
 * The Red Hat Container Catalog images are independently vetted by Red Hat as being a secure and trusted component of the Red Hat Enterprise Linux ecosystem
