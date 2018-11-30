@@ -34,14 +34,29 @@ Synopsys Operator will attempt to detect your cluster type and bootstrap all nec
   ```
   and modify the values as you see fit, using base64 encoding.
  
-* Next, cd to the directory that corresponds to your cluster type:
-  ```
-  cd 2018.12.0/synopsys-operator/install/<kube|openshift>
-  ```
+* If you are installing from Docker Hub (this is the default), follow these steps:
+    * cd to the directory that corresponds to your cluster type:
+    ```
+    cd 2018.12.0/synopsys-operator/install/<kube|openshift>
+    ```
+    * Run the installation script:
+    ```
+    ./install.sh <operator namespace name> <black_duck_registration_key>
+    ```
+  If you are installing from the Red Hat Container Catalog (not common), follow these steps:
+    * cd to the secured-registry directory
+    ```
+    cd 2018.12.0/synopsys-operator/install/secured-registry
+    ```
+    * Run the installation script:
+    ```
+    ./install.sh --registration-key <black_duck_registration_key> --docker-config <docker_configuration>
+    ```
 
-* Run the installation script:
-  ```
-  ./install.sh <operator namespace name> <black_duck_registration_key>
-  ```
+    **Note:** 
+    During the Black Duck Operator installation: 
+    * Generic file-based secret will be created using the Docker configuration file (which contains the Red Hat Container registry credentials). 
+    * The above secret will be linked to the ```blackduck-operator``` and ```default``` service accounts. 
+    * The linking of secret to service accounts gives the pod the ability to download the RHCC images.
 
 At this point, Synopsys Operator should be installed and running.  See the [[Usage Guide]] to learn how to use Synopsys Operator.
