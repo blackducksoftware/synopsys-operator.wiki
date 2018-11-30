@@ -14,7 +14,7 @@ Reasons for doing this would include:
 
 Follow the instructions below if you'd like to pull the images from the Red Hat Container Catalog.
 
-## Installation Pre Steps
+## Special Installation Steps
 
 The Red Hat Connect Partner Registry (registry.connect.redhat.com) does not accept the auto-generated dockercfg secret type. A generic file-based secret must be created using the generated file from a docker login command.
 
