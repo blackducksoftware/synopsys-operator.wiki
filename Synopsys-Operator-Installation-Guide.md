@@ -80,11 +80,11 @@ _Image Name_
 ```
 This is the name of the image in the secure registry.  By default, the value is:
 ```
-docker.io/blackducksoftware/synopsys-operator:2018.12.0-RC
+docker.io/blackducksoftware/synopsys-operator:2018.12.0
 ```
 At the very least, you would need to replace the "docker.io" registry with appropriate name and location of the Synopsys Operator image. For example, if you are installing from the Red Hat Container Catalog, replace "docker.io" with "registry.connect.redhat.com" to create a value like:
 ```
-registry.connect.redhat.com/blackducksoftware/synopsys-operator:2018.12.0-RC
+registry.connect.redhat.com/blackducksoftware/synopsys-operator:2018.12.0
 ```
 
 _Docker Config_
