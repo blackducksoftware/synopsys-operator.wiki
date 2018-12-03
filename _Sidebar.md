@@ -10,6 +10,7 @@
 - [[Black Duck Installation Guide]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
 #### Configuration
+- [[Common Configuration Tasks]]
 - [[DB Config: Introduction]]
 - [[DB Config: DB Backups]]
 - [[DB Config: External Databases]]
