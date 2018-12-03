@@ -32,13 +32,13 @@ To deploy Synopsys software, you call "kubectl create -f" and pass in a JSON or 
 kubectl create -f ./examples/opssight.json
 ```
 
-To see samples of initial configuration files, go into the Synopsys Operator installation bundle (see [[Installation Guide]] for details) and cd into the "examples" directory.
+To see samples of initial configuration files, go into the Synopsys Operator installation bundle (see [[Synopsys Operator Installation Guide]] for details) and cd into the "examples" directory.
 ```
 cd 2018.12.0/synopsys-operator/examples
 ```
 You can also view these example files in Git Hub [here](https://github.com/blackducksoftware/synopsys-operator/tree/master/examples).  Note that you may wish to change the branch to match the version of Synopsys Operator that you installed.
 
-Important note: The sample files contain placeholders that must be replaced/customized to match your operational environment and your particular needs. For a full discussion of all the possible initial configuration parameters for a particular product, please see that product's Installation Guide (e.g., [OpsSight Connector Installation Guide](https://github.com/blackducksoftware/opssight-connector/wiki/OpsSight-Connector-Installation-Guide), [Black Duck Installation Guide](https://github.com/blackducksoftware/opssight-connector/wiki/Black-Duck-Installation-Guide)).
+Important note: The sample files contain placeholders that must be replaced/customized to match your operational environment and your particular needs. For a full discussion of all the possible initial configuration parameters for a particular product, please see that product's Installation Guide (e.g., [OpsSight Connector Installation Guide](https://github.com/blackducksoftware/opssight-connector/wiki/OpsSight-Connector-Installation-Guide), [[Black Duck Installation Guide]]).
 
 #### Managing Synopsys Software
 
