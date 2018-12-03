@@ -7,7 +7,7 @@
 
 ## Black Duck Installation
 - [[Black Duck Installation Guide]]
-- [[Installing Black Duck in Clusters without the Operator]]
+- [[Installing Black Duck in Clusters not Running the Operator]]
 
 ## Advanced Topics
 
