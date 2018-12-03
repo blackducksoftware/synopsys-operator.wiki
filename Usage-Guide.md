@@ -94,7 +94,7 @@ Note: The console UI will be accessible only from within the cluster. To make th
 
 ![Synopsys Operator Console UI Screenshot](https://github.com/blackducksoftware/synopsys-operator/raw/master/docs/images/operator_console_ui_screenshot.png)
 
-## Better OpsSight Connector / Black Duck Co-ordination
+## Better OpsSight Connector / Black Duck Coordination
 
 When software is deployed using Synopsys Operator, information about each deployment is stored in CRD metadata in the cluster. One advantage of this is that this data can be used to facilitate communication/co-operation across Synopsys products.
 
