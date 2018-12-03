@@ -11,6 +11,7 @@
 - [[Installing Black Duck in Clusters not Running the Operator]]
 #### Configuration
 - [[Common Configuration Tasks]]
+- [[Configuring an Ingress Controller]]
 - [[DB Config: Introduction]]
 - [[DB Config: DB Backups]]
 - [[DB Config: External Databases]]
