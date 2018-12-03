@@ -11,11 +11,18 @@ If you do not already have Synopsys Operator installed, go to the [[Synopsys Ope
 A Black Duck instance requires the following:
 
 * The ability to provision a Linux cloud or compute infrastructure that runs Docker containers and has at least an allocatable 32GB of memory and 16 cores
-* The ability to expose the Hub so that it can be connected to from your OpsSight cluster
+* The ability to expose the Hub so that it can be connected to from outside your cluster
 * The ability to connect to the Black Duck KB (KnowledgeBase) and registration servers (this may require an external internet proxy for air-gapped data centers)
 
 For a full list of Black Duck requirements (supported cluster types and versions, Docker versions, etc.), see the official Black Duck installation documentation [here](https://github.com/blackducksoftware/hub/tree/master/docs/en_US).
 
+## Installation Procedure
+
+There are two ways to install Black Duck using Synopsys Operator:
+* Using the Synopsys Operator Console UI
+* Invoking `kubectl create -f` and passing in a Black Duck installation config file
+
+## Post-installation Steps
 
 ### Ephemeral Black Duck Instance
 
@@ -149,58 +156,6 @@ spec:
   hubType: worker
 ```
 
-## Example 4: Create an OpsSight Installation
-
-```
-apiVersion: synopsys.com/v1
-kind: OpsSight
-metadata:
-  clusterName: ""
-  name: opssight-test # Required, lowercase letters, numbers, and hyphens only. Cannot start or end with hypens.
-spec:
-  namespace: opssight-test # Required, lowercase letters, numbers, and hyphens only. Cannot start or end with hypens.
-
-  internalRegistries: [] # Optional, add entries only if there are secured registries to be scanned. The format for adding the registry auth is
-  #- Url: docker-registry
-  #  User: unused
-  #  Password: $$$$$
-  annotationIntervalSeconds: 30 # Annotation interval in seconds
-  dumpIntervalMinutes: 30 # Dump interval in minutes
-  hubUser: sysadmin # Black Duck user to login as
-  hubPort: 443 # Port to expose for Black Duck service
-  hubClientTimeoutPerceptorMilliseconds: 100000 # Hub client timeout in seconds for opssight-core
-  hubClientTimeoutScannerSeconds: 600 # Hub client timeout in seconds for opssight-scanner
-  concurrentScanLimit: 2 # Max number of concurrent scans per hub
-  totalScanLimit: 1000 # Max total number of scans per hub
-
-  # CONTAINER PULL CONFIG
-  # These are for defining docker registry and image location and versions
-  registry: docker.io # Docker registry to use
-  imagePath: blackducksoftware # Docker repository to use
-  defaultVersion: "2.1.0-RC" # Required, possible values are OpsSight release versions
-
-  imagePerceiver: false # Enable if using OpenShift (not needed in Kubernetes); default false
-  podPerceiver: true  # Enable if there are Pods that need to be scanned; default true
-  metrics: true  # Enable for prometheus metrics; default true
-
-  #namespaceFilter: "" # Add the name of the specific namespace to be scanned. By default it will scan all namespaces
-
-  # CPU and memory configurations
-  # Should be passed like: e.g. "300m"
-  defaultCpu: 300m # CPU configuration for all OpsSight containers
-  # Should be passed like: e.g "1300Mi"
-  defaultMem: 1300Mi # Memory configuration for all OpsSight containers
-
-  # Log level
-  logLevel: info # Log level to use (info, debug, etc.)
-
-  # Environment Variables
-  hubuserPasswordEnvVar: PCP_HUBUSERPASSWORD # Default Black Duck password to use
-
-  # Configuration secret
-  secretName: blackduck-secret # OpsSight configuration secret
-```
-
 
 More data:
 
@@ -210,16 +165,7 @@ More data:
 
 Just do a few simple replacements to the commands below (i.e. swap out "openshift" with "kube" if your running kubernetes, replace the registration key with your hub registration key), and your off to the races with *the blackduck operator* as well as *the opssight connector*.  Note these directions can also be used to run the *blackduck operator* without running the connector product.
  
-```
-git clone -b release-2.1.0 --single-branch https://github.com/blackducksoftware/opssight-connector.git
-cd opssight-connector/install/openshift
-./install.sh blackduck-operator my-blackduck-reg-key 2.1.0
-```
-After the operator is installed, you can create an opssight installation:
-```
-kubectl create -f https://github.com/blackducksoftware/opssight-connector/blob/release-
-2.1.0/examples/opssight_with_min_parameter.yaml
-```
+
 And then, create a blackduck instance:
 ```
 kubectl create -f https://github.com/blackducksoftware/opssight-connector/blob/release-2.1.0/examples/hub_no_backup.yaml
