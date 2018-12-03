@@ -5,6 +5,10 @@
 - [[Usage Guide]]
 - [[Release Notes]]
 
+## Black Duck Installation
+- [[Black Duck Installation Guide]]
+- [[Installing Black Duck in Clusters without the Operator]]
+
 ## Advanced Topics
 
 - [[Red Hat Container Catalog Integration]]
