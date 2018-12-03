@@ -95,6 +95,7 @@ This is the full filename to the configuration file that contains your Docker au
 
 #### Running the Custom Installation
 
+You can now initiate your custom installation with the following command:
 ```
 ./install.sh --blackduck-registration-key <arg> --namespace <arg> --image <arg> --docker-config <arg> 
 ```
