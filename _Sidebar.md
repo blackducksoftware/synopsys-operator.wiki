@@ -5,6 +5,13 @@
 - [[Usage Guide]]
 - [[Release Notes]]
 
+## General Topics
+
+- [[Red Hat Container Catalog Integration]]
+- [[Secure Registry Login]]
+- [[Pushing Operator Images to a Secure Registry]]
+- [[Modifying CRDs]]
+
 ## Black Duck
 #### Installation
 - [[Black Duck Installation Guide]]
@@ -16,10 +23,5 @@
 - [[DB Config: DB Backups]]
 - [[DB Config: External Databases]]
 - [[DB Config: Persistent Storage]]
-
-## Advanced Topics
-
-- [[Red Hat Container Catalog Integration]]
-- [[Secure Registry Login]]
-- [[Pushing Operator Images to a Secure Registry]]
-- [[Modifying CRDs]]
+#### Troubleshooting
+- [[Debugging Scan Failures]]
