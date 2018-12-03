@@ -12,8 +12,8 @@
 ## Black Duck Configuration
 - [[DB Config: Introduction]]
 - [[DB Config: DB Backups]]
-- [[DB Config: ]]
-- [[DB Config: ]]
+- [[DB Config: External Databases]]
+- [[DB Config: Persistent Storage]]
 
 ## Advanced Topics
 
