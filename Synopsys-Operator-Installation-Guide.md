@@ -31,18 +31,36 @@ By default, the Synopsys Operator will attempt to pull installation images from 
   tar -xvf 2018.12.0.tar
   ```
 
-* Customize your installation with the following steps:
-
+* If you would like to change the Black Duck passwords from their default values (optional), do the following:
   * Go into the common directory:
   ```
   cd 2018.12.0/synopsys-operator/install/common
   ```
-  
-  * If you would like to change the Black Duck passwords from their default values (optional), go into the `secret.json` file and modify the values as you see fit, using base64 encoding.
+  * Open the `secret.json` file and modify the values as you see fit, using base64 encoding.
 
-  * Add your Black Duck registration key to the `default-values.json` file.
+* Now begin the installation:
 
-  * If you intend to pull Synopsys images from a registry other than Docker Hub:
+  * cd to the directory that corresponds to your cluster type:
+  ```
+  cd ../<kube|openshift>
+  ```
+* Run the installation script:
+  * If you wish to pull the Synopsys Operator image from Docker Hub (this is the default, and the recommended procedure), then simply run:
+
+    ```
+    ./install.sh --black
+    ```
+
+Usage: ./args.sh [-n|--namespace <arg>] [-d|--docker-config <arg>] [-k|--blackduck-registration-key <arg>] [-i|--image <arg>] [-h|--help]
+        -n,--namespace: namespace where Synopsys operator to be installed (default: 'synopsys-operator')
+        -i,--image: Synopsys Operator image (default: 'docker.io/blackducksoftware/synopsys-operator:2018.12.0-RC')
+        -k,--blackduck-registration-key: Black Duck registration key (default: '')
+        -d,--docker-config: file path to Docker configuration to create the image pull secret (default: '')
+        -h,--help: Prints help
+
+
+
+  * If you wish to pull the Synopsys Operator image from a registry other than Docker Hub:
     * Edit the "Image" field in the `default-values.json` file. Replace the "docker.io" registry with appropriate name and location of the Synopsys Operator Image. For example, if you are installing from the Red Hat Container Catalog, replace "docker.io" with "registry.connect.redhat.com".
     * Edit the "DockerConfigPath" in the `default-values.json` file to point to the configuration file that contains your Docker authentication configuration information.  If you followed the [[Secure Registry Login]] steps, then you must set the DockerConfigPath to be the path to the Docker config.json file.
 
@@ -52,15 +70,6 @@ By default, the Synopsys Operator will attempt to pull installation images from 
     * The above secret will be linked to the ```synopsys-operator``` and ```default``` service accounts. 
     * The linking of secret to service accounts gives the pod the ability to download the secure-registry images.
 
-* Now begin the installation:
 
-  * cd to the directory that corresponds to your cluster type:
-  ```
-  cd ../<kube|openshift>
-  ```
-  * Run the installation script:
-  ```
-  ./install.sh
-  ```
 
 At this point, Synopsys Operator should be installed and running.  See the [[Usage Guide]] to learn how to use Synopsys Operator.
