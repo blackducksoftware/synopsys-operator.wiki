@@ -1,6 +1,12 @@
-# Latest info - more about an ephemeral Hub install... Needs some work.  
+## Introduction
 
-this might need to be moved somewhere
+This page describes how to install a **Black Duck** server instance (formerly called the "Hub") using **[Synopsys Operator](https://github.com/blackducksoftware/synopsys-operator/wiki)**. These instructions cover Black Duck installations on both Kubernetes and Red Hat OpenShift.
+
+## Prerequisites
+
+If you do not already have Synopsys Operator installed, go to the [[Synopsys Operator Installation Guide]] and follow the instructions to install it, then proceed with the Black Duck installation steps.
+
+For a full list of Black Duck requirements (supported cluster types and versions, Docker versions, etc.), see the official Black Duck installation documentation [here](https://github.com/blackducksoftware/hub/tree/master/docs/en_US).
 
 ## Now, install a Black Duck worker instance
 
