@@ -27,3 +27,4 @@
 #### Troubleshooting
 - [[Debugging Scan Failures]]
 - [[Performance Diagnostics and Tuning]]
+- [[Tainting Nodes to Fix Infrastructure Issues]]
