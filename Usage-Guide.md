@@ -34,7 +34,7 @@ kubectl create -f ./examples/opssight.json
 
 To see samples of initial configuration files, go into the Synopsys Operator installation bundle (see [[Synopsys Operator Installation Guide]] for details) and cd into the "examples" directory.
 ```
-cd 2018.12.0/synopsys-operator/examples
+cd synopsys-operator-2018.12.0/examples
 ```
 You can also view these example files in Git Hub [here](https://github.com/blackducksoftware/synopsys-operator/tree/master/examples).  Note that you may wish to change the branch to match the version of Synopsys Operator that you installed.
 
