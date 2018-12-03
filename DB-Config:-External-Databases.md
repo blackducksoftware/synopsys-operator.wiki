@@ -31,7 +31,7 @@ The following provides step-by-step instructions on how to configure Black Duck 
 *  Save the Configuration and double-click the name and connect to the DB
 *  get and extract hub version X.X.X orchestration files from https://github.com/blackducksoftware/hub cd to the openshift directory
 
-## Populate the instance with data
+#### Populate the instance with data
 
 *  On YUM based systems installing psql client is done like so: _yum install -y postgresql_
 *  Run the 'external-postgres-init.pgsql' against your Aurora RDS instance
