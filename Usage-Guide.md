@@ -17,7 +17,7 @@ A number of uses cases are given, below.
 
 Note: In the examples, below, OpenShift users should replace "kubectl" with "oc".
 
-#### Installing Synopsys Software
+## Installing Synopsys Software
 
 You can deploy Synopsys software using kubectl/oc. Currently, the following products are supported:
 * Black Duck
@@ -40,11 +40,11 @@ You can also view these example files in Git Hub [here](https://github.com/black
 
 Important note: The sample files contain placeholders that must be replaced/customized to match your operational environment and your particular needs. For a full discussion of all the possible initial configuration parameters for a particular product, please see that product's Installation Guide (e.g., [OpsSight Connector Installation Guide](https://github.com/blackducksoftware/opssight-connector/wiki/OpsSight-Connector-Installation-Guide), [[Black Duck Installation Guide]]).
 
-#### Managing Synopsys Software
+## Managing Synopsys Software
 
 Synopsys Operator allows you to view and delete software deployments that were made with Synopsys Operator.
 
-**Viewing**
+#### Viewing
 
 To view Black Duck installations, type:
 ``` 
@@ -59,7 +59,7 @@ To view Black Duck Alert installations, type:
 kubectl get alerts
 ```
 
-**Deleting**
+#### Deleting
 
 To delete a Black Duck instance, type:
 ``` 
