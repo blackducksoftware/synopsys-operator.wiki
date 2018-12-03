@@ -9,6 +9,12 @@
 - [[Black Duck Installation Guide]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
 
+## Black Duck Configuration
+- 
+-
+-
+-
+
 ## Advanced Topics
 
 - [[Red Hat Container Catalog Integration]]
