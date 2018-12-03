@@ -5,11 +5,11 @@
 - [[Usage Guide]]
 - [[Release Notes]]
 
-## Black Duck Installation
+## Black Duck
+#### Installation
 - [[Black Duck Installation Guide]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
-
-## Black Duck Configuration
+#### Configuration
 - [[DB Config: Introduction]]
 - [[DB Config: DB Backups]]
 - [[DB Config: External Databases]]
