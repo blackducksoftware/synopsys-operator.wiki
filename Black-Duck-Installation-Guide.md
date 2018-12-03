@@ -4,23 +4,22 @@ This page describes how to install a **Black Duck** server instance (formerly ca
 
 ## Prerequisites
 
+#### Synopsys Operator
 If you do not already have Synopsys Operator installed, go to the [[Synopsys Operator Installation Guide]] and follow the instructions to install it, then proceed with the Black Duck installation steps.
 
+#### Cluster Requirements
+A Black Duck instance requires the following:
+
+* The ability to provision a Linux cloud or compute infrastructure that runs Docker containers and has at least an allocatable 32GB of memory and 16 cores
+* The ability to expose the Hub so that it can be connected to from your OpsSight cluster
+* The ability to connect to the Black Duck KB (KnowledgeBase) and registration servers (this may require an external internet proxy for air-gapped data centers)
+
 For a full list of Black Duck requirements (supported cluster types and versions, Docker versions, etc.), see the official Black Duck installation documentation [here](https://github.com/blackducksoftware/hub/tree/master/docs/en_US).
-
-## Maintenance mode: Installing more Black Duck instances over time.
-
-Your Black Duck instance will run out of capacity (soon if you have a large cluster)!  You'll want to continue monitoring your instance, and spinning new ones up over time.  You can work with Black Duck support to come up with an automation solution or do planning around how often you should create new instances / delete old instances to save cluster resources.
-
-In a typical production data center you may see containers being revved at a fast rate, so oftentimes having lots of instances that are continually 'rolled over' will give you a tight SLA you can rely on for being able to rapidly detect vulnerabilities and triage them.
-
 
 
 ### Ephemeral Black Duck Instance
 
 This page describes how to get up and running quickly with OpsSight. Although these instructions are best suited for creating an evaluation/testing deployment of OpsSight, OpsSight deployed in the manner described below could be modified over time to function in a production environment.
-
-To deploy OpsSight, you must install three components: The Black Duck Operator, the OpsSight Connector, and one or more Black Duck instances (the quick start instructions below will create one Black Duck instance). Once these are are installed, you can customize your OpsSight configuration to suit your needs.
 
 
 Now create a Black Duck instance:
@@ -44,11 +43,6 @@ As your Black Duck instances fill up with data over time, you can continue creat
 
 # Prerequisites
 
-- The ability to provision a Linux cloud or compute infrastructure that runs Docker containers and has at least an allocatable 32GB of memory and 16 cores
-
-- The ability to expose the Hub so that it can be connected to from your OpsSight cluster
-
-- The ability to connect to the Black Duck KB (KnowledgeBase) and registration servers (this may require an external internet proxy for air-gapped data centers)
 
 # Installation of the Hub
 
