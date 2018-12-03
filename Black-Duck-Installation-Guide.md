@@ -8,11 +8,6 @@ If you do not already have Synopsys Operator installed, go to the [[Synopsys Ope
 
 For a full list of Black Duck requirements (supported cluster types and versions, Docker versions, etc.), see the official Black Duck installation documentation [here](https://github.com/blackducksoftware/hub/tree/master/docs/en_US).
 
-## Now, install a Black Duck worker instance
-
-emphemeral hubs:
- Make sure to set `hubType: worker`, so that OpsSight is made aware of this instance as a scanning target.
-
 ## Maintenance mode: Installing more Black Duck instances over time.
 
 Your Black Duck instance will run out of capacity (soon if you have a large cluster)!  You'll want to continue monitoring your instance, and spinning new ones up over time.  You can work with Black Duck support to come up with an automation solution or do planning around how often you should create new instances / delete old instances to save cluster resources.
