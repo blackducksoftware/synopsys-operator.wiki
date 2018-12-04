@@ -28,3 +28,35 @@ If you'd prefer to create a config file and invoke kubectl/oc from the command l
 
 ## Post-installation Steps
 
+Once the Black Duck installation process is complete (it may take several minutes), you can then launch the Black Duck Web UI and make other configuration changes as necessary.
+
+#### Launching the Black Duck Web UI
+
+To launch the Black Duck Web UI, point your web browser to the IP address of the Black Duck webserver. To find the address, use the following command:
+
+kubectl get routes -n <namespace_name>
+(OpenShift users should use "oc" rather than "kubectl".)
+
+#### Exposing Services Outside the Cluster
+
+For Kubernetes users, the web UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. Contact your cluster administrator for guidance.
+
+#### Other Configuration Tasks
+
+For guidance on configuration tasks after the Black Duck installation is complete, see the topics under "Configuration" in the sidebar on the right.
+
+## Deleting and Upgrading Black Duck Servers
+
+#### Deleting a Black Duck Server
+
+To delete a Black Duck server, you can either simply press the "Delete" button on the Synopsys Operator Console UI , or you can issue a `kubectl delete hubs, <hub name>` command from the command line.  See the [[Usage Guide]] for details).
+
+#### Upgrading a Black Duck Server
+
+To upgrade a Black Duck Server there are three steps:
+1) Ensure that the Black Duck Server has database backups enabled
+2) Delete the Black Duck Server
+3) Create a new Black Duck Server with the same name as the old server
+
+By giving the new server the same name as the old one, the Synopsys Operator will ensure that the database from the old server is imported into the new server.
+
