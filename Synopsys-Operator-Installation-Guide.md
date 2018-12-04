@@ -105,6 +105,22 @@ You can now initiate your custom installation with the following command:
   * The above secret will be linked to the ```synopsys-operator``` and ```default``` service accounts. 
   * The linking of secret to the service accounts gives the pod the ability to download images from the secure registry.
 
-## Next Steps
+## Using Synopsys Operator
 
 At this point, Synopsys Operator should be installed and running.  See the [[Usage Guide]] to learn how to use Synopsys Operator.
+
+## Deleting and Upgrading Synopsys Operator
+
+#### Deleting Synopsys Operator
+
+To delete Synopsys Operator, it is best to run the "cleanup.sh" script that is contained in the Synopsys Operator installation bundle you previously downloaded.  To find the script, change directories with the command:
+  ```
+  cd synopsys-operator-2018.12.0/install/<kube|openshift>
+  ```
+You must provide the namespace where Synopsys Operator is installed. This script will delete all the namespace, CRDs, cluster roles, etc, that are associated with Operator.
+
+Note: The Black Duck instances you installed with the Synopsys Operator will **not** be deleted when Operator is deleted.
+
+#### Upgrading Synopsys Operator
+
+To upgrade Synopsys Operator, simply delete the old Operator and install the new Operator.
