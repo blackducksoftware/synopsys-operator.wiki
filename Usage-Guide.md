@@ -80,11 +80,14 @@ The console UI eliminates the need to edit YAML or JSON files to create Black Du
 
 #### Launching the Console UI
 
-The console UI's web service starts automatically when Synopsys Operator is installed. To launch the console UI, all you must do is point your web browser to the IP address of the console UI service. To find the address, use the following command:
+The console UI's web service starts automatically when Synopsys Operator is installed. To launch the console UI, all you must do is point your web browser to the IP address of the console UI service.
+
+_On OpenShift_
+
+To find the Console UI address, use the following command:
 ```
-kubectl get routes -n <namespace_name>
+oc get routes -n synopsys-operator
 ```
-(OpenShift users should use "oc" rather than "kubectl".)
 
 The console UI's address will appear in the returned list. For example, see the **HOST/PORT** field in the following sample output:
 ```
@@ -93,6 +96,16 @@ synopsys-operator   synopsys-operator-myns.192.168.99.100.nip.io             syn
 ```
 
 Note: The console UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. Contact your cluster administrator for guidance.
+
+_On Kubernetes_
+
+If you have a load balancer configured in the cluster, then you can run the following command:
+```
+kubectl get service -n synopsys-operator
+```
+This will give the external IP address of the Console UI.
+
+If you don't have a load balancer configured in the cluster, then you must expose it through a Node Port.
 
 ![Synopsys Operator Console UI Screenshot](https://github.com/blackducksoftware/synopsys-operator/raw/master/docs/images/operator_console_ui_screenshot.png)
 
