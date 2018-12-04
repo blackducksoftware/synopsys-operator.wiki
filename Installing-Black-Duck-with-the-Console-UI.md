@@ -126,8 +126,8 @@ First, edit "IPV4_ONLY" and set the value to "1".  Next, add a "BLACKDUCK_HUB_SE
 
 If you need to configure Black Duck to work with external proxies (i.e., you need to access Black Duck's registration or Knowledge Base services on the external Internet), then work with the proxy server administrator to get the following required information:
 
-* HUB_PROXY_SCHEME:https
-* HUB_PROXY_HOST:proxy.my.company
-* HUB_PROXY_PORT:8080
+  * HUB_PROXY_SCHEME:https
+  * HUB_PROXY_HOST:proxy.my.company
+  * HUB_PROXY_PORT:8080
 
 Once this is done, create these three environment variables with the appropriate values.
