@@ -19,7 +19,7 @@ This is the size of the Black Duck instance.  Options are "Small", "Medium", "La
 * Amount of Memory
 * The number of replicas of certain Black Duck containers (JobRunner, Black Duck Scan, etc.)
 
-A "Small" deployment requests ? CPU Cores and ? Memory. An "X-Large" deployment requests ? CPU Cores and ? Memory. Pick the size that matches your cluster's resources.
+A "Small" deployment requests ??? CPU Cores and ??? Memory. An "X-Large" deployment requests ??? CPU Cores and ??? Memory. Pick the size that matches your cluster's resources.
 
 #### Backup Support
 This field specifies whether your Black Duck database will be periodically backed up. Each new backup overwrites its predecessor.
@@ -72,5 +72,47 @@ If you would like to provide your own custom certificate, select "manual", and t
 
 #### Container Image Tags
 
+The Container Image Tags section lists the images that will be requested to create the Black Duck instance.
+
+The container image tags are editable. There are two main reasons you might wish to edit the tags:
+1. To change the version of the Black Duck instance to install
+2. To change the registry from which Black Duck images are pulled
+
+_Changing Image Versions_
+If you wish to install a version of Black Duck different from the default, please contact Black Duck support to get the proper version value for each container.
+
+_Changing Image Registry_
+By default, Synopsys Operator will pull images from Docker Hub.  If you wish to pull images from a secure registry you must first put the Black Duck images in that registry.  For instructions, see [[Pushing Operator Images to a Secure Registry]].
+
+Once the Black Duck images are in the secure registry, you can edit the Container Image Tags to point to that registry.  The format is:
+```
+<registry>/<project>/<image-name>:<version>
+```
+For example, you might change:
+```
+blackducksoftware/blackduck-cfssl:1.0.0
+```
+to
+```
+registry.connect.redhat.com/blackducksoftware/blackduck-cfssl:1.0.0
+```
+
 #### Environment Variables
+
+The Environment Variables section lists several parameters that are used when installing the Black Duck instance. 
+ Most of the items here will not need to be changed.  
+
+_Adding Environment Variables_
+The Console UI gives the ability to add new environment variables.  To add an environment variable, place the cursor at the end of any environment variable and press Enter. 
+
+_Common Environment Variable Configurations_
+This section describes the few variables you may wish to add or change:
+
+_HUB_VERSION_
+This specifies the version of Black Duck you are installing. It is used by the Black Duck instances to know what version it is and which version of the scan client to use.  If you haven't changed the versions in the Container Image Tags, then you won't need to change HUB_VERSION - you can just take the default. 
+
+_IPV4_ONLY_
+
+
+
 
