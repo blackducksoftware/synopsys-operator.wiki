@@ -2,8 +2,6 @@
 
 This page describes how to leverage Synopsys Operator to install Black Duck from the command line.
 
-test link [[Installing Black Duck from the Command Line#hub_backupjson]]
-
 ## Summary
 
 As stated in the Synopsys Operator [[Usage Guide]], the general command to install Synopsys software with Synopsys Operator is:
