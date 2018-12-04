@@ -79,9 +79,11 @@ The container image tags are editable. There are two main reasons you might wish
 2. To change the registry from which Black Duck images are pulled
 
 _Changing Image Versions_
+
 If you wish to install a version of Black Duck different from the default, please contact Black Duck support to get the proper version value for each container.
 
 _Changing Image Registry_
+
 By default, Synopsys Operator will pull images from Docker Hub.  If you wish to pull images from a secure registry you must first put the Black Duck images in that registry.  For instructions, see [[Pushing Operator Images to a Secure Registry]].
 
 Once the Black Duck images are in the secure registry, you can edit the Container Image Tags to point to that registry.  The format is:
