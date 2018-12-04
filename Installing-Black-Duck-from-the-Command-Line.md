@@ -3,7 +3,7 @@
 This page describes how to leverage Synopsys Operator to install Black Duck from the command line.
 
 
-[create an anchor](#anchors-in-markdown)
+[My Anchor](#advanced-installation-options)
 
 ## Summary
 
