@@ -110,11 +110,15 @@ _Common Environment Variable Configurations_
 
 This section describes the few variables you may wish to add or change:
 
-_HUB_VERSION_
+* Changing the Black Duck Version
 
-This specifies the version of Black Duck you are installing. It is used by the Black Duck instances to know what version it is and which version of the scan client to use.  If you haven't changed the versions in the Container Image Tags, then you won't need to change HUB_VERSION - you can just take the default. 
+The HUB_VERSION variable specifies the version of Black Duck you are installing. It is used by the Black Duck instances to know what version it is and which version of the scan client to use.  If you haven't changed the versions in the Container Image Tags, then you won't need to change HUB_VERSION - you can just take the default. 
 
+* Disabling IPv6
 _IPV4_ONLY_
+
+* Enabling a Proxy
+
 
 
 
