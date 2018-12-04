@@ -103,12 +103,15 @@ The Environment Variables section lists several parameters that are used when in
  Most of the items here will not need to be changed.  
 
 _Adding Environment Variables_
+
 The Console UI gives the ability to add new environment variables.  To add an environment variable, place the cursor at the end of any environment variable and press Enter. 
 
 _Common Environment Variable Configurations_
+
 This section describes the few variables you may wish to add or change:
 
 _HUB_VERSION_
+
 This specifies the version of Black Duck you are installing. It is used by the Black Duck instances to know what version it is and which version of the scan client to use.  If you haven't changed the versions in the Container Image Tags, then you won't need to change HUB_VERSION - you can just take the default. 
 
 _IPV4_ONLY_
