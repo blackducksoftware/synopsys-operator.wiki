@@ -57,7 +57,15 @@ kubectl get service -n synopsys-operator
 ```
 This will give the external IP address of the Console UI.
 
-If you don't have a load balancer configured in the cluster, then you must expose it through a Node Port.
+If you don't have a load balancer configured in the cluster, then you must expose it through a Port Forward.  To do this, first, get the Operator's pod name using the following command:
+```
+kubectl get pods -n synopsys-operator
+```
+
+Once you have the pod name, create the port forward with the following command:
+```
+kubectl port-forward <OPERATOR_POD_NAME> 3001:3000 -n synopsys-operator
+```
 
 #### Exposing Services Outside the Cluster
 
