@@ -95,17 +95,25 @@ NAME                HOST/PORT                                      PATH      SER
 synopsys-operator   synopsys-operator-myns.192.168.99.100.nip.io             synopsys-operator   synopsys-operator-ui                 None
 ```
 
-Note: The console UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. Contact your cluster administrator for guidance.
-
 _On Kubernetes_
 
 If you have a load balancer configured in the cluster, then you can run the following command:
 ```
-kubectl get service -n synopsys-operator
+kubectl get service synopsys-operator-tcp -n synopsys-operator
 ```
 This will give the external IP address of the Console UI.
 
-If you don't have a load balancer configured in the cluster, then you must expose it through a Node Port.
+If you don't have a load balancer configured in the cluster, then you must expose it through a Port Forward.  To do this, first, get the Operator's pod name using the following command:
+```
+kubectl get pods -n synopsys-operator
+```
+
+Once you have the pod name, create the port forward with the following command:
+```
+kubectl port-forward <OPERATOR_POD_NAME> 3001:3000 -n synopsys-operator
+```
+
+The Console UI can then be accessed at "http://localhost:3001".
 
 ![Synopsys Operator Console UI Screenshot](https://github.com/blackducksoftware/synopsys-operator/raw/master/docs/images/operator_console_ui_screenshot.png)
 
