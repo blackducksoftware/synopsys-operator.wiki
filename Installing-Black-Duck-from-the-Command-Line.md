@@ -2,9 +2,6 @@
 
 This page describes how to leverage Synopsys Operator to install Black Duck from the command line.
 
-
-(#advanced-installation-options)
-
 ## Summary
 
 As stated in the Synopsys Operator [[Usage Guide]], the general command to install Synopsys software with Synopsys Operator is:
@@ -30,7 +27,7 @@ This file creates a Black Duck installation with the following characteristics:
 * no pre-populated database
 * IPv6 support required
 
-This is the most basic Black Duck deployment. This would be an excellent choice for a non-production environment. Note that because there are no persistent volumes, the Black Duck database will use "emptyDir" for data storage, which is not guaranteed to persist across node restarts.
+This is the most basic Black Duck deployment. This would be suitable only for a non-production environment. Note that because there are no persistent volumes, the Black Duck database will use "emptyDir" for data storage, which is not guaranteed to persist across node restarts.
 
 #### hub_backup.json
 
@@ -44,7 +41,7 @@ This file creates a Black Duck installation the same as "hub_no_backup.json", ex
 
 ## Advanced Installation Options
 
-
+TBD
 
 
 ## Example 1: Create an ephemeral Black Duck instance for prototyping.
