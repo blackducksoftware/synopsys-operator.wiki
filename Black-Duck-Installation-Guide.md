@@ -22,6 +22,10 @@ There are two ways to install Black Duck using Synopsys Operator:
 * Using the Synopsys Operator Console UI
 * Invoking `kubectl create -f` and passing in a Black Duck installation config file
 
+Using the Console UI is easiest, and is the recommended approach. To learn how to install the Hub using the Console UI, see [[Installing Black Duck with the Console UI]].
+
+If you'd prefer to create a config file and invoke kubectl/oc from the command line, go here.
+
 ## Post-installation Steps
 
 ### Ephemeral Black Duck Instance
