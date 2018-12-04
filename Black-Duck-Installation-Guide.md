@@ -32,10 +32,32 @@ Once the Black Duck installation process is complete (it may take several minute
 
 #### Launching the Black Duck Web UI
 
-To launch the Black Duck Web UI, point your web browser to the IP address of the Black Duck webserver. To find the address, use the following command:
+To launch the Black Duck Web UI, point your web browser to the IP address of the Black Duck webserver.
 
-kubectl get routes -n <namespace_name>
-(OpenShift users should use "oc" rather than "kubectl".)
+_On OpenShift_
+
+To find the Web UI address, use the following command:
+```
+oc get routes -n synopsys-operator
+```
+
+The Web UI's address will appear in the returned list. For example, see the **HOST/PORT** field in the following sample output:
+```
+NAME                HOST/PORT                                      PATH      SERVICES            PORT                   TERMINATION   WILDCARD
+synopsys-operator   synopsys-operator-myns.192.168.99.100.nip.io             synopsys-operator   synopsys-operator-ui                 None
+```
+
+Note: The Web UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. Contact your cluster administrator for guidance.
+
+_On Kubernetes_
+
+If you have a load balancer configured in the cluster, then you can run the following command:
+```
+kubectl get service -n synopsys-operator
+```
+This will give the external IP address of the Console UI.
+
+If you don't have a load balancer configured in the cluster, then you must expose it through a Node Port.
 
 #### Exposing Services Outside the Cluster
 
