@@ -38,34 +38,30 @@ _On OpenShift_
 
 To find the Web UI address, use the following command:
 ```
-oc get routes -n synopsys-operator
+oc get routes -n <BLACK DUCK NAMESPACE>
 ```
 
-The Web UI's address will appear in the returned list. For example, see the **HOST/PORT** field in the following sample output:
-```
-NAME                HOST/PORT                                      PATH      SERVICES            PORT                   TERMINATION   WILDCARD
-synopsys-operator   synopsys-operator-myns.192.168.99.100.nip.io             synopsys-operator   synopsys-operator-ui                 None
-```
-
-Note: The Web UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. Contact your cluster administrator for guidance.
+The Web UI's address will appear in the returned list in the **HOST/PORT** field.
 
 _On Kubernetes_
 
 If you have a load balancer configured in the cluster, then you can run the following command:
 ```
-kubectl get service -n synopsys-operator
+kubectl get service -n <BLACK DUCK NAMESPACE>
 ```
 This will give the external IP address of the Console UI.
 
-If you don't have a load balancer configured in the cluster, then you must expose it through a Port Forward.  To do this, first, get the Operator's pod name using the following command:
+If you don't have a load balancer configured in the cluster, then you must expose it through a Port Forward.  To do this, first, get the webserver's pod name using the following command:
 ```
-kubectl get pods -n synopsys-operator
+kubectl get pods -n <BLACK DUCK NAMESPACE>
 ```
 
 Once you have the pod name, create the port forward with the following command:
 ```
-kubectl port-forward <OPERATOR_POD_NAME> 3001:3000 -n synopsys-operator
+kubectl port-forward <WEBSERVER_POD_NAME> 443:443 -n <BLACK DUCK NAMESPACE>
 ```
+
+The Web UI can then be accessed at "http://localhost:443".
 
 #### Exposing Services Outside the Cluster
 
