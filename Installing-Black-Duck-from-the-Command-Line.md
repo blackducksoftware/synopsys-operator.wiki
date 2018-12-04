@@ -1,30 +1,48 @@
-### Ephemeral Black Duck Instance
+## Introduction
 
-This page describes how to get up and running quickly with OpsSight. Although these instructions are best suited for creating an evaluation/testing deployment of OpsSight, OpsSight deployed in the manner described below could be modified over time to function in a production environment.
+This page describes how to leverage Synopsys Operator to install Black Duck from the command line.
 
+## Summary
 
-Now create a Black Duck instance:
+As stated in the Synopsys Operator [[Usage Guide]], the general command to install Synopsys software with Synopsys Operator is:
 ```
-kubectl create -f https://github.com/blackducksoftware/opssight-connector/blob/release-2.1.x/examples/hub_no_backup.yaml
+kubectl create -f <config_file_name>
 ```
-## Post-installation Configuration
+Where the config_file_name is the name of a JSON or YML file containing the Black Duck Configuration parameters.
 
-### Fine tune the way you deploy Black Duck
+Because the number of configurable parameters is vast, a number of example config files are given in the Synopsys Operator installation bundle to simplify the process. See the "Using Example Files" section for details. To further configure a Black Duck installation, see the "Advanced Installation Options" section.
 
-Black Duck can be deployed [using different proxy or certificate settings](https://github.com/blackducksoftware/opssight-connector/wiki/2.1.0-Post-Installation).  These can easily be set up before or after you install your Black Duck instance, whether or not it has started scanning data.
+## Using Example Files
 
-### Setting up permanent Black Duck instances
+In the Synopsys Operator's "synopsys-operator-2018.12.0/examples" directory (see the [[Synopsys Operator Installation Guide]] to install the Operator if you haven't already), there are three files that can be used to quickly create Black Duck deployments.  These files are especially useful when creating ephemeral installations for demonstrations, evaluations, proof-of-concepts, and testing.
 
-If you prefer to use persistent Black Duck instances for your data, follow the directions at [Making Hubs Persistent](https://github.com/blackducksoftware/opssight-connector/wiki/2.1.0-Making-Black-Duck-Instances-Persistent) page to create new Black Duck instances.  When you're done setting up Black Duck storage support, you can delete your existing ephemeral Black Duck instances and all your data will be rescanned and backed up in a durable fashion.
+#### hub_no_backup.json
 
-As your Black Duck instances fill up with data over time, you can continue creating new ones or delete old ones and recreate them. OpsSight will do the "right thing" and figure out what needs to be rescanned if you lose data.
+This file creates a Black Duck installation with the following characteristics:
+* Black Duck version 2018.11.0
+* images pulled from Docker Hub
+* small deployment
+* no backups configured
+* no persistent volume claims, proxies, or certificates
+* no pre-populated database
+* IPv6 support required
+
+This is the most basic Black Duck deployment. This would be an excellent choice for a non-production environment. Note that because there are no persistent volumes, the Black Duck database will use "emptyDir" for data storage, which is not guaranteed to persist across node restarts.
+
+#### hub_backup.json
+
+This file creates a Black Duck installation the same as "hub_no_backup.json", except that backups are configured.  This means that every 30 minutes, the Black Duck postgress database will be backed up to an NFS server. This provides protection against data loss if the Black Duck database container dies. It also makes it easy to clone this data when deploying a new Black Duck instance.
+
+**IMPORTANT NOTE**: Before using this example config file, you must replace "<<NFS SERVER>>" with the IP address of your NFS server.
+
+#### hub_ipv6_disabled.json
+
+This file creates a Black Duck installation the same as "hub_no_backup.json", except that this Black Duck deployment can operate properly in environments where IPv6 is disabled.
+
+## Advanced Installation Options
 
 
 
-
-# Installing Black Duck
-
-You simply can create a Black Duck instance like any other Kubernetes object in your cluster with kubectl create -f .
 
 ## Example 1: Create an ephemeral Black Duck instance for prototyping.
 
@@ -131,32 +149,6 @@ spec:
 ```
 
 
-More data:
 
 
-#### Option 2) Learn about OpsSight by deploying it right now, and iterate your deployment into production.so you can evaluate the product and how it fits in with your production needs, and how you need to evolve your configuration.
 
-
-Just do a few simple replacements to the commands below (i.e. swap out "openshift" with "kube" if your running kubernetes, replace the registration key with your hub registration key), and your off to the races with *the blackduck operator* as well as *the opssight connector*.  Note these directions can also be used to run the *blackduck operator* without running the connector product.
- 
-
-And then, create a blackduck instance:
-```
-kubectl create -f https://github.com/blackducksoftware/opssight-connector/blob/release-2.1.0/examples/hub_no_backup.yaml
-```
-
-or 
-
-```
-$: oc login https://<your-openshift-cluster>
- 
-$: git clone -b release-2.1.x --single-branch https://github.com/blackducksoftware/opssight-connector.git
- 
-$: cd opssight-connector/install/openshift
- 
-$: install.sh blackduck-operator <your-blackduck-license> 2.1.0
-     
-$: oc create -f ../../examples/hub_no_backup.yaml
- 
-$: oc create -f ../../examples/opssight_with_min_parameter.yaml
-```
