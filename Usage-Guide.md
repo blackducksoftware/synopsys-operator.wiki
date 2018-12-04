@@ -63,7 +63,7 @@ kubectl get alerts
 
 To delete a Black Duck instance, type:
 ``` 
-kubectl get hubs <hub name>
+kubectl delete hubs <hub name>
 ```
 In the above command, "hub name" is the value for the "name" field specified in the YAML/JSON file you used to create the Black Duck instance initially.
 
