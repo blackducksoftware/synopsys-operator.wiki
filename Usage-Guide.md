@@ -78,6 +78,8 @@ With the Synopsys Operator console UI, you can:
 
 The console UI eliminates the need to edit YAML or JSON files to create Black Duck instances.
 
+#### Launching the Console UI
+
 The console UI's web service starts automatically when Synopsys Operator is installed. To launch the console UI, all you must do is point your web browser to the IP address of the console UI service. To find the address, use the following command:
 ```
 kubectl get routes -n <namespace_name>
@@ -93,6 +95,10 @@ synopsys-operator   synopsys-operator-myns.192.168.99.100.nip.io             syn
 Note: The console UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. Contact your cluster administrator for guidance.
 
 ![Synopsys Operator Console UI Screenshot](https://github.com/blackducksoftware/synopsys-operator/raw/master/docs/images/operator_console_ui_screenshot.png)
+
+#### Creating a Black Duck Instance
+
+To create a Black Duck Instance with the Console UI, see [[Installing Black Duck with the Console UI]].
 
 ## Better OpsSight Connector / Black Duck Coordination
 
