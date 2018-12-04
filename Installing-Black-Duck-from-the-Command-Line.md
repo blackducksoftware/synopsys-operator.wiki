@@ -2,7 +2,7 @@
 
 This page describes how to leverage Synopsys Operator to install Black Duck from the command line.
 
-test link [[https://github.com/blackducksoftware/synopsys-operator/wiki/Installing-Black-Duck-from-the-Command-Line#hub_backupjson#hub_backupjson]]
+test link [[Installing Black Duck from the Command Line#hub_backupjson]]
 
 ## Summary
 
