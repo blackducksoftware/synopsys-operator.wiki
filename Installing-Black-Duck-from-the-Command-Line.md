@@ -148,6 +148,32 @@ spec:
   hubType: worker
 ```
 
+## Proxies and other environment variables
+
+If you need to configure Black Duck with external proxies (i.e. you need to access Black Duck's *registration* or *knowledge base* services on the external internet), then you can inject any environment variables by adding them to a CRD before creating a new Black Duck instance.
+
+Example:
+
+```
+apiVersion: synopsys.com/v1
+kind: Hub
+metadata:
+  clusterName: ""
+  name: hub-test
+spec:
+  namespace: hub-test
+  backupSupport: "No" # Required, possible values are 'Yes', 'No'
+  ...
+  flavor: small
+  hubType: worker
+  environs:
+  - key: HUB_PROXY_SCHEME
+    value: http
+  - key: HUB_PROXY_HOST
+    value: my.company.com
+  - key: HUB_PROXY_PORT
+    value: 8080
+```
 
 
 
