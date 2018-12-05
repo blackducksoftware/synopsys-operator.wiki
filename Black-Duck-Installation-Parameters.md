@@ -11,7 +11,16 @@ This is the size of the Black Duck instance.  Options are "Small", "Medium", "La
 * Amount of Memory
 * The number of replicas of certain Black Duck containers (JobRunner, Black Duck Scan, etc.)
 
-A "Small" deployment requests ??? CPU Cores and ??? Memory. An "X-Large" deployment requests ??? CPU Cores and ??? Memory. Pick the size that matches your cluster's resources.
+The table below gives a general idea of how many CPU Cores and how much memory will be needed for a deployment of a given size:
+
+|Size    |CPU Cores |Memory |
++--------+----------+-------+
+|Small   |8         |32G    |
+|Medium  |12        |64G    |
+|Large   |14        |144G   |
+|X-Large |20        |224G   |
+
+Pick the size that matches your cluster's resources.
 
 ## Backup Support
 This field specifies whether your Black Duck database will be periodically backed up. Each new backup overwrites its predecessor.
