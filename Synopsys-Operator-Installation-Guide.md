@@ -107,7 +107,14 @@ You can now initiate your custom installation with the following command:
 
 ## Using Synopsys Operator
 
-At this point, Synopsys Operator should be installed and running.  See the [[Usage Guide]] to learn how to use Synopsys Operator.
+At this point, Synopsys Operator should be installed and running.  To verify that the Synopsys Operator installation completed correctly, you can run the following command:
+
+```
+kubectl get hubs
+```
+If you receive "No resources found", then the installation completed successfully, and you can start using Synopsys Operator to manage Synopsys software in your cluster.
+
+See the [[Usage Guide]] to learn how to use Synopsys Operator.
 
 ## Deleting and Upgrading Synopsys Operator
 
