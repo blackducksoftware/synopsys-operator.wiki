@@ -8,7 +8,7 @@ The Synopsys Operator Console UI is a web-based UI that is integrated into the S
 
 ## Installing Black Duck
 
-Once you have the Console UI up and running, press the "Black Duck Instances" link, then press the "Create" button. A dialog will appear asking for Black Duck customizations.  
+Once you have the Console UI up and running, press the "**Black Duck Instances**" link, then press the "**Create**" button. A dialog will appear asking for Black Duck customizations.  
 
 To create the simplest Black Duck deployment, simply provide a Namespace name of your choice, then set
 * "Backup Support" to "No"
@@ -25,7 +25,7 @@ This will create a Black Duck installation with the following characteristics:
 * no pre-populated database
 * IPv6 support required
 
-While this configuration is fine for a demonstration or evaluation, production environments will need more customization.  See the [[Black Duck Installation Parameters]] page for help creating a custom Black Duck deployment.
+While this configuration is fine for a demonstration or evaluation, production environments will need more customization.  See the [[Black Duck Installation Parameters]] page for help specifying values for a custom Black Duck deployment.
 
 Once you have set the values on the Create screen, press the "Create" button at the bottom.  Your Black Duck instance will be deployed.  It may take several minutes for the Black Duck instance to appear in the list in the Synopsys Operator Console UI.
 
