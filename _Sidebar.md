@@ -21,6 +21,7 @@
 - [[Black Duck Installation Parameters]]
 - [[Pushing Black Duck Images to a Secure Registry]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
+- [[Viewing the Black Duck Web UI]]
 #### Configuration
 - [[Common Configuration Tasks]]
 - [[Configuring an Ingress Controller]]
