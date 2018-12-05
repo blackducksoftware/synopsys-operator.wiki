@@ -4,7 +4,7 @@ The page describes how to view the Black Duck Web UI in your browser once you ha
 
 ## Finding the URL of the Black Duck Web UI
 
-To launch the Black Duck Web UI, point your web browser to the IP address of the Black Duck webserver.
+To launch the Black Duck Web UI, you must point your web browser to the IP address of the Black Duck webserver. The instructions below describe how to find that IP address.
 
 #### On OpenShift
 
