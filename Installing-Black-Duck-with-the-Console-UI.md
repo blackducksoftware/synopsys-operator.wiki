@@ -27,5 +27,5 @@ This will create a Black Duck installation with the following characteristics:
 
 While this configuration is fine for a demonstration or evaluation, production environments will need more customization.  See the [[Black Duck Installation Parameters]] page for help specifying values for a custom Black Duck deployment.
 
-Once you have set the values on the Create screen, press the "Create" button at the bottom.  Your Black Duck instance will be deployed.  It may take several minutes for the Black Duck instance to appear in the list in the Synopsys Operator Console UI.
+Once you have set the values on the Create screen, press the "*Create*" button at the bottom.  Your Black Duck instance will be deployed.  It may take several minutes for the Black Duck instance to appear in the list in the Synopsys Operator Console UI.
 
