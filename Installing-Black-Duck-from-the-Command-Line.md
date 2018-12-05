@@ -10,11 +10,11 @@ kubectl create -f <config_file_name>
 ```
 Where the config_file_name is the name of a JSON or YML file containing the Black Duck Configuration parameters.
 
-Because the number of configurable parameters is vast, a number of example config files are given in the Synopsys Operator installation bundle to simplify the process. See the "Using Example Files" section for details. To further configure a Black Duck installation, see the "Advanced Installation Options" section.
+Because the number of configurable parameters is large, a number of example config files are given in the Synopsys Operator installation bundle to simplify the process. See the "Using Example Files" section for details. To further customize a Black Duck installation, see the "Advanced Installation Options" section.
 
 ## Using Example Files
 
-In the Synopsys Operator's "synopsys-operator-2018.12.0/examples" directory (see the [[Synopsys Operator Installation Guide]] to install the Operator if you haven't already), there are three files that can be used to quickly create Black Duck deployments.  These files are especially useful when creating ephemeral installations for demonstrations, evaluations, proof-of-concepts, and testing.
+In Synopsys Operator's "synopsys-operator-2018.12.0/examples" directory (see the [[Synopsys Operator Installation Guide]] to install Operator if you haven't already), there are three files that can be used to quickly create Black Duck deployments.  These files are especially useful when creating ephemeral installations for demonstrations, evaluations, proof-of-concepts, and testing.
 
 #### hub_no_backup.json
 
