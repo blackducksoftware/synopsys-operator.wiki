@@ -20,6 +20,7 @@
 - [[Installing Black Duck from the Command Line]]
 - [[Black Duck Installation Parameters]]
 - [[Pushing Black Duck Images to a Secure Registry]]
+- [[Deploying Black Duck in Secured Clusters]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
 - [[Viewing the Black Duck Web UI]]
 #### Configuration
