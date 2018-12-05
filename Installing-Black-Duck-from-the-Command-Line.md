@@ -14,7 +14,7 @@ Because the number of configurable parameters is large, a number of example conf
 
 ## Using Example Files
 
-In Synopsys Operator's "synopsys-operator-2018.12.0/examples" directory (see the [[Synopsys Operator Installation Guide]] to install Operator if you haven't already), there are three files that can be used to quickly create Black Duck deployments.  These files are especially useful when creating ephemeral installations for demonstrations, evaluations, proof-of-concepts, and testing.
+In Synopsys Operator's `synopsys-operator-2018.12.0/examples` directory (see the [[Synopsys Operator Installation Guide]] to install Operator if you haven't already), there are three files that can be used to quickly create Black Duck deployments.  These files are especially useful when creating ephemeral installations for demonstrations, evaluations, proof-of-concepts, and testing.
 
 #### hub_no_backup.json
 
