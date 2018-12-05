@@ -1,12 +1,22 @@
 ## Introduction
 
+When using Synopsys Operator to install a Black Duck instance, there are many parameters that can be provided to customize the installation.
 
+This page lists the parameters by task, and gives instructions for configuring them from the Console UI and the command line.
 
-## Namespace
-The name of the namespace you want to install Black Duck in. Generally, you want each Black Duck instance to be in its own namespace.
+Note: Generally, parameter values in the JSON files are case insensitive. For example, in the JSON files, "small", "Small" and "SMALL" are all the same value.
 
-## Size
-This is the size of the Black Duck instance.  Options are "Small", "Medium", "Large", and "X-Large". The option you pick affects:
+## Black Duck Namespace
+
+You can configure the name of the namespace you want to install Black Duck in. Generally, you want each Black Duck instance to be in its own namespace.
+
+In the Console UI, provide the namespace in the "Namespace" field.
+
+In the sample JSON files, change the "namespace" field.  Note: It is recommended that you change the "name" field (in the metadata) to match the namespace field.
+
+## Black Duck Size
+
+You can specify how many resources in the cluster will be allocated to the Black Duck instance. The option you pick affects:
 * Number of CPU cores
 * Amount of Memory
 * The number of replicas of certain Black Duck containers (JobRunner, Black Duck Scan, etc.)
@@ -22,48 +32,61 @@ The table below gives a general idea of how many CPU Cores and how much memory w
 |X-Large |20        |224G   |
 ```
 
-Pick the size that matches your cluster's resources.
+In the Console UI, the "Size" field can be set to "Small", "Medium", "Large", and "X-Large". The same values can be set in the sample JSON file in the "size" field. Pick the size that matches your cluster's resources.
 
-## Backup Support
-This field specifies whether your Black Duck database will be periodically backed up. Each new backup overwrites its predecessor.
+## Automated Database Backups
 
-If you are installing for a demo, proof-of-concept, or other non-production use, it easiest to select "No".  For production use, it is recommended to select "Yes".
+You can configure Black Duck to periodically back up its database. Each new backup overwrites its predecessor.
 
-The following two fields are enabled only if you select "Yes":
+If you are installing for a demo, proof-of-concept, or other non-production use, it is easiest to disable automated database backups. For production use, it is recommended to enable them.
 
-  #### Backup Interval
+In the Console UI, set the "Backup Support" value to "Yes" or "No". The same values can be set in the sample JSON file in the JSON file in the "backupSupport" field.
+
+If you enable backups, then there are two other fields you must set:
+
+  #### "Backup Interval" / "backupInterval"
   An integer value specifying how often the database is backed up, expressed in the units specified in next field.
 
-  #### Backup Unit
+  #### "Backup Unit" / "backupUnit"
   The unit of the Backup Interval.
 
-If you select "Yes", then note that you must specify the PVC Storage Class, Scan Type, and PVC Claim Size, described below.
+If you select "Yes", then note that you must specify the PVC Storage Class, Scan Type, PVC Claim Size, and NFS Server, described below.
 
-## Clone DB
-This drop-down provides a list of Black Duck instances that have periodic backups enabled. The databases from these instances can be cloned to pre-populate the new Black Duck server you are creating.
+## Pre-populating a Cloned Database
 
-Note: If you choose to clone a DB, then in the "NFS Server" field make sure you specify the IP address of the NFS Server that stores the backup you specified so that the DB can be accessed. Cloning is supported from NFS servers only.
+If you have pre-existing Black Duck instances that are configured to periodically back up their databases, then you can select the latest DB backup of one of those Black Duck instances to pre-populate the new Black Duck instance you are creating.
 
-## Persistent volumes
-The following fields relate to persistent volume claims. This is used by both the backup and clone mechanisms to store Black Duck databases.
+In the Console UI, the "Clone DB" drop-down provides a list of Black Duck instances that have periodic backups enabled. Select a Black Duck instance from this list to clone its database backup, or choose "empty" to start with a fresh database.  If using a JSON file from the command line, you must provide the Black Duck name in the "dbPrototype" field (or, specify "empty").
 
-  #### PVC Storage Class
-  This is a list of storage classes configured in your cluster.
+Note: If you choose to clone a DB, then in the "NFS Server" field ("nfsServer in the JSON) you must specify the IP address of the NFS Server that stores the backup. Cloning is supported from NFS servers only.
 
-  #### Scan Type
-  This field exists solely to help populate the PVC Claim Size (described below).
+## Persistent Volumes
+
+If you enable either DB Backups or DB Cloning, then you will need to provide information about persistent volumes. 
+ The following values must be provided:
+
+  #### "PVC Storage Class" / "pvcStorageClass"
+  This specifies the PVC storage class for the backup/clone. If you are using the Console UI, this field will be pre-populated with a list of storage classes configured in your cluster, and you can just select it.  If you are editing the JSON file, you will have to find the storage class name with the following command:
+   ```
+  kubectl get storageclass
+  ```
+ 
+  #### "Scan Type" / "scanType"
+  This field exists solely to help populate the PVC Claim Size (described below) in the Console UI.  If you are using the Console UI, then:
   * If you are using OpsSight to scan containers, then select "Images".  This will request a large database.
   * If you are scanning source code, then select "Artifacts".  This will request a smaller database.
   * Select "Custom" if you intend to fill out the size manually, below.
+  If you are editing the JSON file, you can ignore this field.
 
-  #### PVC Claim Size
-  This field tells the cluster how much storage to request from the underlying persistent storage class.
+  #### "PVC Claim Size" / "pvcClaimSize"
+  This field tells the cluster how much storage to request from the underlying persistent storage class. If you are using the Console UI, this field will be auto-populated for you.  If you are editing the JSON file, specify "20Gi" if you are scanning source files, and "1000Gi" if you are using OpsSight to scan images.
 
-  #### NFS Server
-  This is the IP address of the NFS server.
+  #### "NFS Server" / "nfsServer"
+  This is the IP address of the NFS server. Regardless of whether you are using the Console UI or editing the JSON file, you'll have to provide the IP address manually.
 
-## Certificate Name
-Each Black Duck instances responds to HTTPS requests, and therefore, needs a certificate for authentication. If you choose "default", then Synopsys Operator will create a self-signed certificate that will be made available to the Black Duck server via a Kubernetes secret.
+## Certificates
+
+Each Black Duck instance responds to HTTPS requests, and therefore, needs a certificate for authentication. If you choose "default", then Synopsys Operator will create a self-signed certificate that will be made available to the Black Duck server via a Kubernetes secret.
 
 If you would like to provide your own custom certificate, select "manual", and the two following mandatory fields will appear:
 
