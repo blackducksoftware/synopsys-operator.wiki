@@ -33,7 +33,7 @@ This is the most basic Black Duck deployment. This would be suitable only for a 
 
 This file creates a Black Duck installation the same as "hub_no_backup.json", except that backups are configured.  This means that every 30 minutes, the Black Duck Postgres database will be backed up to an NFS server. This provides protection against data loss if the Black Duck database container dies. It also makes it easy to clone this data when deploying a new Black Duck instance.
 
-**IMPORTANT NOTE**: Before using this example config file, you must replace "<<NFS SERVER>>" with the IP address of your NFS server.
+**IMPORTANT NOTE**: Before using this example config file, you must replace "\<\<NFS SERVER\>\>" with the IP address of your NFS server.
 
 #### hub_ipv6_disabled.json
 
