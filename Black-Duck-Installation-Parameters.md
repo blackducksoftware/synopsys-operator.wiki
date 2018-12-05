@@ -1,7 +1,11 @@
-#### Namespace
+## Introduction
+
+
+
+## Namespace
 The name of the namespace you want to install Black Duck in. Generally, you want each Black Duck instance to be in its own namespace.
 
-#### Size
+## Size
 This is the size of the Black Duck instance.  Options are "Small", "Medium", "Large", and "X-Large". The option you pick affects:
 * Number of CPU cores
 * Amount of Memory
@@ -9,7 +13,7 @@ This is the size of the Black Duck instance.  Options are "Small", "Medium", "La
 
 A "Small" deployment requests ??? CPU Cores and ??? Memory. An "X-Large" deployment requests ??? CPU Cores and ??? Memory. Pick the size that matches your cluster's resources.
 
-#### Backup Support
+## Backup Support
 This field specifies whether your Black Duck database will be periodically backed up. Each new backup overwrites its predecessor.
 
 If you are installing for a demo, proof-of-concept, or other non-production use, it easiest to select "No".  For production use, it is recommended to select "Yes".
@@ -24,12 +28,12 @@ The following two fields are enabled only if you select "Yes":
 
 If you select "Yes", then note that you must specify the PVC Storage Class, Scan Type, and PVC Claim Size, described below.
 
-#### Clone DB
+## Clone DB
 This drop-down provides a list of Black Duck instances that have periodic backups enabled. The databases from these instances can be cloned to pre-populate the new Black Duck server you are creating.
 
 Note: If you choose to clone a DB, then in the "NFS Server" field make sure you specify the IP address of the NFS Server that stores the backup you specified so that the DB can be accessed. Cloning is supported from NFS servers only.
 
-#### Persistent volumes
+## Persistent volumes
 The following fields relate to persistent volume claims. This is used by both the backup and clone mechanisms to store Black Duck databases.
 
   #### PVC Storage Class
@@ -47,7 +51,7 @@ The following fields relate to persistent volume claims. This is used by both th
   #### NFS Server
   This is the IP address of the NFS server.
 
-#### Certificate Name
+## Certificate Name
 Each Black Duck instances responds to HTTPS requests, and therefore, needs a certificate for authentication. If you choose "default", then Synopsys Operator will create a self-signed certificate that will be made available to the Black Duck server via a Kubernetes secret.
 
 If you would like to provide your own custom certificate, select "manual", and the two following mandatory fields will appear:
@@ -58,7 +62,7 @@ If you would like to provide your own custom certificate, select "manual", and t
   #### Certificate Key
   Specify the private key of the certificate.
 
-#### Container Image Tags
+## Container Image Tags
 
 The Container Image Tags section lists the images that will be requested to create the Black Duck instance.
 
