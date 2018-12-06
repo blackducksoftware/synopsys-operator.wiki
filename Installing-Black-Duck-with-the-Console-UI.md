@@ -25,7 +25,12 @@ This will create a Black Duck installation with the following characteristics:
 * no pre-populated database
 * IPv6 support required
 
-While this configuration is fine for a demonstration or evaluation, production environments will need more customization.  See the [[Black Duck Installation Parameters]] page for help specifying values for a custom Black Duck deployment.
+Note: While this configuration is fine for a demonstration or evaluation, production environments will need more customization. See "Custom Deployments" below for details.
 
-Once you have set the values on the Create screen, press the "**Create**" button at the bottom.  Your Black Duck instance will be deployed.  It may take several minutes for the Black Duck instance to appear in the list in the Synopsys Operator Console UI.
+Once you have set the values on the Create screen, press the "**Create**" button at the bottom.  Your Black Duck instance will be deployed. It may take several minutes for the Black Duck instance to appear in the list in the Synopsys Operator Console UI.
 
+## Custom Deployments
+
+See the [[Black Duck Installation Parameters]] page for help specifying values for a custom Black Duck deployment.
+
+Note: For some customizations, you may be instructed to modify either "Container Image Tags" or "Environment Variables". If so, to modify a value, simply edit the value in place. To delete a value, select it and press Backspace (or Delete). To add a new value, place the cursor at the end of a row and press Enter.
