@@ -25,7 +25,7 @@ This will create a Black Duck installation with the following characteristics:
 * no pre-populated database
 * IPv6 support required
 
-Note: While this configuration is fine for a demonstration or evaluation, production environments will need more customization. See "Custom Deployments" below for details.
+Note: While this configuration is fine for a demonstration or evaluation, production environments will need more customization. See [Custom Deployments](#custom-deployments) below for details.
 
 Once you have set the values on the Create screen, press the "**Create**" button at the bottom.  Your Black Duck instance will be deployed. It may take several minutes for the Black Duck instance to appear in the list in the Synopsys Operator Console UI.
 
