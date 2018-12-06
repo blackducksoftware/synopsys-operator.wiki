@@ -58,7 +58,7 @@ If you have pre-existing Black Duck instances that are configured to periodicall
 
 In the Console UI, the "Clone DB" drop-down provides a list of Black Duck instances that have periodic backups enabled. Select a Black Duck instance from this list to clone its database backup, or choose "empty" to start with a fresh database.  If using a JSON file from the command line, you must provide the Black Duck name in the "dbPrototype" field (or, specify "empty").
 
-Note: If you choose to clone a DB, then in the "NFS Server" field ("nfsServer in the JSON) you must specify the IP address of the NFS Server that stores the backup. Cloning is supported from NFS servers only.
+Note: If you choose to clone a DB, then in the "NFS Server" field ("nfsServer" in the JSON) you must specify the IP address of the NFS Server that stores the backup. Cloning is supported from NFS servers only.
 
 ## Persistent Volumes
 
@@ -86,15 +86,17 @@ If you enable either DB Backups or DB Cloning, then you will need to provide inf
 
 ## Certificates
 
-Each Black Duck instance responds to HTTPS requests, and therefore, needs a certificate for authentication. If you choose "default", then Synopsys Operator will create a self-signed certificate that will be made available to the Black Duck server via a Kubernetes secret.
+Each Black Duck instance responds to HTTPS requests, and therefore, needs a certificate for authentication. You can either have Synopsys Operator create a self-signed certificate for you, or, you can provide a certificate of your own. In either case, the certificate will be made available to the Black Duck server via a Kubernetes secret.
 
-If you would like to provide your own custom certificate, select "manual", and the two following mandatory fields will appear:
+To choose a self-signed cert, choose "default" in the "Certificate Name" field of the Console UI. In the JSON file, set the "certificateName" field to "default".
 
-  #### Certificate
-  In this field, place all the X.509 certificate information for your custom cert.
+If you would like to provide your own custom certificate, set the value to "manual" rather than "default".  In this case, you must specify two other field values:
+
+  #### "Certificate" / "certificate"
+  In this field, place all the base64-encoded X.509 certificate information for your custom cert.  (Get this from your PEM file. You can include the "----- Begin" and "----- End" comments.)
 
   #### Certificate Key
-  Specify the private key of the certificate.
+  In this field, place all base64-encoded private key of your custom cert.  (Get this from your PEM file. You can include the "----- Begin" and "----- End" comments.) If using the JSON file, you may wish to delete the JSON file after deploying Black Duck to avoid compromising the private key.
 
 ## Container Image Tags
 
