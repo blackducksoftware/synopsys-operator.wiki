@@ -33,4 +33,4 @@ Once you have set the values on the Create screen, press the "**Create**" button
 
 See the [[Black Duck Installation Parameters]] page for help specifying values for a custom Black Duck deployment.
 
-Note: For some customizations, you may be instructed to modify either "Container Image Tags" or "Environment Variables". If so, to modify a value, simply edit the value in place. To delete a value, select it and press Backspace (or Delete). To add a new value, place the cursor at the end of a row and press Enter.
+Note: For some customizations, you may be instructed to modify either "Container Image Tags" or "Environment Variables". If so, to modify a value, simply place the cursor over the item and click to start editing. To delete a value, select the entire value and press Backspace (or Delete). To add a new value, place the cursor at the end of a value and press Enter.
