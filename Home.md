@@ -26,7 +26,7 @@ Because Synopsys Operator uses CRDs, it makes Synopsys objects "first-class citi
 
 (Replace 'kubectl' with 'oc' if using OpenShift.)
 
-Synopsys Operator runs as a single container in your cluster.
+Synopsys Operator runs as a single container in your cluster.  See the [[Usage Guide]] for details about the features of Synopsys Operator.
 
 ## Versions
 
