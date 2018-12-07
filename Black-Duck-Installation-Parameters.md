@@ -4,6 +4,19 @@ When using Synopsys Operator to install a Black Duck instance, there are many pa
 
 This page lists the parameters by task, and gives instructions for configuring them from the *Console UI* and the *command line*.
 
+The following tasks are covered:
+* [Black Duck Namespace](#black-duck-namespace)
+* [Black Duck Size](#black-duck-size)
+* [Automated Database Backups](#automated-database-backups)
+* [Pre-populating a Cloned Database](#pre-populating-a-cloned-database)
+* [Persistent Volumes](#persistent-volumes)
+* [Certificates](#certificates)
+* [Changing Web Server Ports and Hosts](#changing-web-server-ports-and-hosts)
+* [Disabling IPv6](#disabling-ipv6)
+* [Enabling a Proxy](#enabling-a-proxy)
+* [Installing from a Different Registry](#installing-from-a-different-registry)
+* [Changing the Black Duck Version](#changing-the-black-duck-version)
+
 ## Black Duck Namespace
 
 You can configure the name of the namespace you want to install Black Duck in. Generally, you want each Black Duck instance to be in its own namespace.
