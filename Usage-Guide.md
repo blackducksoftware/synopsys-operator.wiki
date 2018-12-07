@@ -127,3 +127,7 @@ To create a Black Duck Instance with the Console UI, see [[Installing Black Duck
 When software is deployed using Synopsys Operator, information about each deployment is stored in CRD metadata in the cluster. One advantage of this is that this data can be used to facilitate communication/co-operation across Synopsys products.
 
 For example, if you install both OpsSight Connector and Black Duck in the same cluster using Synopsys Operator, then Connector will immediately discover the Black Duck instance and start communicating with it.  Furthermore, if you install multiple instances of Black Duck, Connector will distribute its scanning load across the multiple Black Duck instances.
+
+## Improved Fault Tolerance
+
+As stated above, Kubernetes operators have a desired state of the system and seek to move the system into that state. Likewise, the Synopsys Operator helps maintain Black Duck deployments in a healthy state. For example, while Kubernetes itself will attempt to restart the Postgres database container if it fails, the Synopsys Operator will ensure that the database is properly initialized as well.
