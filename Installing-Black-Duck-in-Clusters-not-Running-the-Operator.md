@@ -2,7 +2,7 @@
 
 Synopsys provides the **Synopsys Operator** to simplify the deployment of Black Duck software in Kubernetes and OpenShift clusters.  In addition to deploying software, the Synopsys Operator also monitors and maintains the state of the software it deploys.
 
-If you would like to install Black Duck software without having the Synopsys Operator installed in your cluster (perhaps because you don't want the Operator monitoring and maintaining state), then there is a process you can follow.  The process is complex, but not impossible.  In short, you can install the Operator in a temporary local environment (for example, minikube or minishift), extract configuration information from it, then use this configuration information to bootstrap software installations in your cluster.
+If you would like to install Black Duck software without having the Synopsys Operator installed in your cluster (perhaps because you don't want the Operator monitoring and maintaining state), then there is a process you can follow. In short, you can install the Operator in a temporary local environment (for example, minikube or minishift), extract configuration information from it, then use this configuration information to bootstrap software installations in your cluster.
 
 The steps below describe this procedure.
 
@@ -10,11 +10,11 @@ The steps below describe this procedure.
 
 1) Pick a temporary sandbox Kubernetes environment.
 
-The first step is installing a local copy of minishift or minikube.  On a Mac this can be as easy as `brew cask install minikube`, or you can run `minishift`.  These products run on any operating system: Windows, Mac, or Linux.  If you need a recommendation on how to set one up, contact Black Duck support,  or simply read kubernetes.io/docs/setup/minikube.
+The first step is installing a local copy of minishift or minikube.  On a Mac this can be as easy as `brew cask install minikube`, or you can run `minishift`.  These products run on any operating system: Windows, macOS, or Linux.  If you need a recommendation on how to set one up, contact Black Duck support, or simply read kubernetes.io/docs/setup/minikube.
 
-2) Run the Synopsys Operator on it.
+2) Run Synopsys Operator on it.
 
-Follow the directions as you normally would to install the Operator, and then install a Black Duck instance.  Make sure your cluster has at least enough memory to provision postgres, and then wait for at least 2 pods to show up, some may be in a state of `Pending`.
+Follow the [[Synopsys Operator Installation Guide]] to install Operator, and then install a Black Duck instance using the [[Black Duck Installation Guide]].  Make sure your cluster has at least enough memory to provision postgres, and then wait for at least 2 pods to show up, some may be in a state of `Pending`.
 
 3) Export your YAML artifacts.
 
@@ -26,7 +26,7 @@ In your sandbox environment, collect your configuration information with the fol
 In your actual production cluster, run the following command:
 `kubectl create -f createme.yaml`
 
-5) Exec into your postgres pod, and run the following SQL create script in your postgres database:
+5) Exec into your postgres pod, and run the following SQL create script in your Postgres database:
 
 ```
 CREATE DATABASE bds_hub owner blackduck ;
