@@ -96,41 +96,6 @@ If you would like to provide your own custom certificate, set the value to "manu
   #### Certificate Key
   In this field, place all base64-encoded private key of your custom cert.  (Get this from your PEM file. You can include the "----- Begin" and "----- End" comments.) If using the JSON file, you may wish to delete the JSON file after deploying Black Duck to avoid compromising the private key.
 
-
-## Changing the Black Duck Version
-
-If you wish to change the version of the Black Duck instance you are installing, you must do two things:
-1. edit the HUB_VERSION environment variable
-2. edit the Image Tags
-
-#### Changing the HUB_VERSION 
-. This variable is used by the Black Duck instances to know what version it is and which version of the scan client to use. If you haven't changed the versions in the Container Image Tags, then you won't need to change HUB_VERSION - you can just take the default. 
-
-#### Changing the Image Tags
-
-If you wish to install a version of Black Duck different from the default, please contact Black Duck support to get the proper version value for each container.
-
-TBD
-
-## Installing from a Different Registry
-
-By default, Synopsys Operator will pull images from Docker Hub.  If you wish to pull images from a secure registry you must first put the Black Duck images in that registry.  For instructions, see [[Pushing Operator Images to a Secure Registry]].
-
-Once the Black Duck images are in the secure registry, you can edit the Container Image Tags to point to that registry.  The format is:
-```
-<registry>/<project>/<image-name>:<version>
-```
-For example, you might change:
-```
-blackducksoftware/blackduck-cfssl:1.0.0
-```
-to
-```
-registry.connect.redhat.com/blackducksoftware/blackduck-cfssl:1.0.0
-```
-
-TBD
-
 ## Changing Web Server Ports and Hosts
 
 By default, the Black Duck's web server is publicly available on localhost port 443, and internal communication is through port 8443.  Keeping the defaults is recommended, but they can be changed via Environment Variables.
@@ -145,7 +110,6 @@ If editing a JSON file, make sure your "spec" stanza has text of the form:
       "HUB_WEBSERVER_PORT:8443"
     ],
 ```
- 
 
 ## Disabling IPv6
 
@@ -181,3 +145,40 @@ If editing a JSON file, make sure your "spec" stanza has text of the form:
       "HUB_PROXY_PORT:8080"
     ],
 ```
+
+## Installing from a Different Registry
+
+By default, Synopsys Operator will pull images from Docker Hub.  If you wish to pull images from a secure registry you must first put the Black Duck images in that registry.  For instructions, see [[Pushing Operator Images to a Secure Registry]].
+
+Once the Black Duck images are in the secure registry, you can edit the Container Image Tags to point to that registry.  The format is:
+```
+<registry>/<project>/<image-name>:<version>
+```
+For example, you might change:
+```
+blackducksoftware/blackduck-cfssl:1.0.0
+```
+to
+```
+registry.connect.redhat.com/blackducksoftware/blackduck-cfssl:1.0.0
+```
+
+TBD
+
+## Changing the Black Duck Version
+
+If you wish to change the version of the Black Duck instance you are installing, you must do two things:
+1. edit the HUB_VERSION environment variable
+2. edit the Image Tags
+
+If you wish to install a version of Black Duck different from the default, please contact Black Duck support to get the proper version value for each container.
+
+#### Changing the HUB_VERSION 
+This variable is used by the Black Duck instances to know what version it is and which version of the scan client to use. If you haven't changed the versions in the Container Image Tags, then you won't need to change HUB_VERSION - you can just take the default. 
+
+#### Changing the Image Tags
+
+
+
+TBD
+
