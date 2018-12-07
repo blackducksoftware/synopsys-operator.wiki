@@ -163,7 +163,9 @@ If editing a JSON file, make sure your "spec" stanza has text of the form:
 
 By default, Synopsys Operator will pull images from Docker Hub.  If you wish to pull images from a secure registry you must first put the Black Duck images in that registry.  For instructions, see [[Pushing Operator Images to a Secure Registry]].
 
-Once the Black Duck images are in the secure registry, you can edit the Container Image Tags to point to that registry.  The format is:
+Once the Black Duck images are in the secure registry, you can edit the image  data to point to that registry.  
+
+If using the Console UI, go to the Container Image Tags section, and edit the values, adhering to the following format:
 ```
 <registry>/<project>/<image-name>:<version>
 ```
@@ -176,22 +178,27 @@ to
 registry.connect.redhat.com/blackducksoftware/blackduck-cfssl:1.0.0
 ```
 
-TBD
-
 ## Changing the Black Duck Version
 
 If you wish to change the version of the Black Duck instance you are installing, you must do two things:
 1. edit the HUB_VERSION environment variable
 2. edit the Image Tags
 
-If you wish to install a version of Black Duck different from the default, please contact Black Duck support to get the proper version value for each container.
+*Note: It is highly recommend that you avoid changing the Hub Version if at all possible.  If you must install a version of Black Duck different from the default, please contact Black Duck support to get the proper version value for each container.*
 
-#### Changing the HUB_VERSION 
-This variable is used by the Black Duck instances to know what version it is and which version of the scan client to use. If you haven't changed the versions in the Container Image Tags, then you won't need to change HUB_VERSION - you can just take the default. 
+#### Changing the HUB_VERSION environment variable
+
+This variable is used by the Black Duck instances to know what version it is and which version of the scan client to use. 
+
+If using the Console UI, then edit the "HUB_VERSION" variable as desired.
+
+If editing a JSON file, make sure your "spec" stanza has text of the form:
+```
+    "environs": [
+      "HUB_VERSION:2018.11.0"
+    ],
+```
 
 #### Changing the Image Tags
 
-
-
-TBD
-
+If using the Console UI, modify each Container Image Tag value to match the version you wish to install. If editing a JSON file, edit the values appropriately  in the "imageRegistries" stanza.
