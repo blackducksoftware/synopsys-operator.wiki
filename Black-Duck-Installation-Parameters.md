@@ -2,9 +2,7 @@
 
 When using Synopsys Operator to install a Black Duck instance, there are many parameters that can be provided to customize the installation.
 
-This page lists the parameters by task, and gives instructions for configuring them from the Console UI and the command line.
-
-Note: Generally, parameter values in the JSON files are case insensitive. For example, in the JSON files, "small", "Small" and "SMALL" are all the same value.
+This page lists the parameters by task, and gives instructions for configuring them from the *Console UI* and the *command line*.
 
 ## Black Duck Namespace
 
@@ -98,19 +96,23 @@ If you would like to provide your own custom certificate, set the value to "manu
   #### Certificate Key
   In this field, place all base64-encoded private key of your custom cert.  (Get this from your PEM file. You can include the "----- Begin" and "----- End" comments.) If using the JSON file, you may wish to delete the JSON file after deploying Black Duck to avoid compromising the private key.
 
-## Container Image Tags
 
-The Container Image Tags section lists the images that will be requested to create the Black Duck instance.
+## Changing the Black Duck Version
 
-The container image tags are editable. There are two main reasons you might wish to edit the tags:
-1. To change the version of the Black Duck instance to install
-2. To change the registry from which Black Duck images are pulled
+If you wish to change the version of the Black Duck instance you are installing, you must do two things:
+1. edit the HUB_VERSION environment variable
+2. edit the Image Tags
 
-_Changing Image Versions_
+#### Changing the HUB_VERSION 
+. This variable is used by the Black Duck instances to know what version it is and which version of the scan client to use. If you haven't changed the versions in the Container Image Tags, then you won't need to change HUB_VERSION - you can just take the default. 
+
+#### Changing the Image Tags
 
 If you wish to install a version of Black Duck different from the default, please contact Black Duck support to get the proper version value for each container.
 
-_Changing Image Registry_
+TBD
+
+## Installing from a Different Registry
 
 By default, Synopsys Operator will pull images from Docker Hub.  If you wish to pull images from a secure registry you must first put the Black Duck images in that registry.  For instructions, see [[Pushing Operator Images to a Secure Registry]].
 
@@ -127,35 +129,55 @@ to
 registry.connect.redhat.com/blackducksoftware/blackduck-cfssl:1.0.0
 ```
 
-#### Environment Variables
+TBD
 
-The Environment Variables section lists several parameters that are used when installing the Black Duck instance. 
- Most of the items here will not need to be changed.  
+## Changing Web Server Ports and Hosts
 
-_Adding Environment Variables_
+By default, the Black Duck's web server is publicly available on localhost port 443, and internal communication is through port 8443.  Keeping the defaults is recommended, but they can be changed via Environment Variables.
 
-The Console UI gives the ability to add new environment variables.  To add an environment variable, place the cursor at the end of any environment variable and press Enter. 
+If using the Console UI, then edit the "PUBLIC_HUB_WEBSERVER_HOST", "PUBLIC_HUB_WEBSERVER_PORT", and "HUB_WEBSERVER_PORT" to the values of your choice.
 
-_Common Environment Variable Configurations_
+If editing a JSON file, make sure your "spec" stanza has text of the form:
+```
+    "environs": [
+      "PUBLIC_HUB_WEBSERVER_HOST:localhost",
+      "PUBLIC_HUB_WEBSERVER_PORT:443",
+      "HUB_WEBSERVER_PORT:8443"
+    ],
+```
+ 
 
-This section describes the few variables you may wish to add or change:
+## Disabling IPv6
 
-* Changing the Black Duck Version
+Black Duck requires IPv6 to be enabled in order to function properly. If you want to install a Black Duck instance in a cluster that has IPv6 disabled, then two Environment Variables must be set.
 
-The HUB_VERSION variable specifies the version of Black Duck you are installing. It is used by the Black Duck instances to know what version it is and which version of the scan client to use.  If you haven't changed the versions in the Container Image Tags, then you won't need to change HUB_VERSION - you can just take the default. 
+If using the Console UI, then:
+1. Edit "IPV4_ONLY" and set the value to "1".
+1. Add a "BLACKDUCK_HUB_SERVER_ADDRESS" variable and set the value to "0.0.0.0".
 
-* Disabling IPv6
+If editing a JSON file, make sure your "spec" stanza has text of the form:
+```
+    "environs": [
+      "IPV4_ONLY:1",
+      "BLACKDUCK_HUB_SERVER_ADDRESS:0.0.0.0"
+    ],
+```
 
-Black Duck requires IPv6 to be enabled in order to function properly. If you want to install a Black Duck instance in a cluster that has IPv6 disabled, then two environment variables must be set:
+## Enabling a Proxy
 
-First, edit "IPV4_ONLY" and set the value to "1".  Next, add a "BLACKDUCK_HUB_SERVER_ADDRESS" variable and set the value to "0.0.0.0".
+If you need to configure Black Duck to work with external proxies (i.e., you need to access Black Duck's registration or Knowledge Base services on the external Internet), then work with your proxy server administrator to help set the environment variables discussed, below.
 
-* Enabling a Proxy
+If using the Console UI, then add the following three Environment Variables:
+* "HUB_PROXY_SCHEME"
+* "HUB_PROXY_HOST"
+* "HUB_PROXY_PORT"
+with the values of your choice.
 
-If you need to configure Black Duck to work with external proxies (i.e., you need to access Black Duck's registration or Knowledge Base services on the external Internet), then work with the proxy server administrator to get the following required information:
-
-  * HUB_PROXY_SCHEME:https
-  * HUB_PROXY_HOST:proxy.my.company
-  * HUB_PROXY_PORT:8080
-
-Once this is done, create these three environment variables with the appropriate values.
+If editing a JSON file, make sure your "spec" stanza has text of the form:
+```
+    "environs": [
+      "HUB_PROXY_SCHEME:https",
+      "HUB_PROXY_HOST:proxy.my.company",
+      "HUB_PROXY_PORT:8080"
+    ],
+```
