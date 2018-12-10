@@ -1,5 +1,7 @@
 ## Replacing emptyDir with Persistent Storage
 
+Note: The following is provided only for Black Duck instances **not** deployed with Synopsys Operator. See [[Installing Black Duck in Clusters not Running the Operator]] for details.
+
 By default, the Black Duck installation will create containers that use "[emptyDir](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir)" for storage.  emptyDir persists for a pod as long as it runs on a node, but if the pod is removed from node, then the data in emptyDir is deleted.
 
 You can replace emptyDir with persistentVolumeClaim, HostPath, or other Volume types to provide your Black Duck instance with persistent storage.  The following containers would need to be modified to give them persistent storage:
