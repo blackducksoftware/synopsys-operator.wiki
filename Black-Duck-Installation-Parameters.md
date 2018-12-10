@@ -51,7 +51,7 @@ In the Console UI, the "Size" field can be set to "Small", "Medium", "Large", an
 
 You can configure Black Duck to periodically back up its database. Each new backup overwrites its predecessor.
 
-If you are installing for a demo, proof-of-concept, or other non-production use, it is easiest to disable automated database backups. For production use, it is recommended to enable them.
+If you are installing for a demo, proof-of-concept, or other non-production use, it is easiest to disable automated database backups. For production use, it is recommended to enable them.  (Note: Much more information on database configuration can be found on the [[DB Config:Introduction]] page.)
 
 In the Console UI, set the "Backup Support" value to "Yes" or "No". The same values can be set in the sample JSON file in the JSON file in the "backupSupport" field.
 
