@@ -14,7 +14,7 @@ The easiest way to deploy Black Duck configured with database backups is to use 
 
 ## Manual Configuration
 
-Note: The following is provided only for Black Duck instances **not** deployed with Synopsys Operator.  See [[Installing Black in Clusters not Running the Operator]] for details.
+Note: The following is provided only for Black Duck instances **not** deployed with Synopsys Operator.  See [[Installing Black Duck in Clusters not Running the Operator]] for details.
 
 For database backups, you can either use NFS or Storage Classes, both of which are described below. Pick whether you want to use an NFS path (this allows you to clone arbitrary Black Duck instances from the same backups) or use PVCs.
 
