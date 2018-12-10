@@ -6,7 +6,7 @@ For temporary installations, evaluations, proof-of-concepts, and non-production 
 
 For efficiency, it's best to start using Black Duck, prototype your workflow, and learn how it works before diving into persistence issues.
 
-## Persistent storage
+## Data Persistence
 
 To avoid loss of data when the DB container restarts, you can do one of three things:
 * configure periodic database backups to a persistent volume
