@@ -2,7 +2,7 @@
 
 Your Black Duck instance stores data in a PostgreSQL database. By default, this database data is stored in an underlying cluster "emptyDir." In this case, data could be lost if the PostgreSQL container is stopped and restarted.
 
-To avoid loss of data when the DB container restarts, you can do one of two things:
+To avoid loss of data when the DB container restarts, you can do one of three things:
 * configure periodic database backups to a persistent volume
 * configure persistent storage (persistent volume claim) for the PostgreSQL container
 * use an external database (e.g., Amazon RDS)
