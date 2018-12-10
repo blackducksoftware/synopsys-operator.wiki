@@ -1,25 +1,22 @@
 ## Introduction
 
-Your Black Duck instance stores data in a PostgreSQL database. By default, this database data is stored in an underlying cluster "emptyDir." In this case, data could be lost if the PostgreSQL container is stopped and restarted.
+This document describes using emptyDir with Postgres, but backing up data regularly to a persistent volume. 
 
-To avoid loss of data when the DB container restarts, you can do one of three things:
-* configure periodic database backups to a persistent volume
-* configure persistent storage (persistent volume claim) for the PostgreSQL container
-* use an external database (e.g., Amazon RDS)
-
-There are advantages and disadvantages of each approach. The advantage of the former approach is that it is very fast and reliable - emptyDir is ensures excellent Black Duck database performance, while minimizing the likelihood that the Black Duck server fails because a persistent volume failed. The advantage of the latter two approaches is that you are not required to restore a backup in the event of a failure.  
-
-This document describes only the former approach - using emptyDir, but backing up data regularly to a persistent volume. It is the recommended approach for environments like OpsSight, for two reasons:
+It is the recommended approach for environments like OpsSight, for the following reasons:
 * Black Duck's Postgres database can be fragile if run on unpredictable filesystems, such as GlusterFS or even a slow NFS device. 
-* the OpsSight Connector has a high rate of scanning, so high-performance is a priority
+* The OpsSight Connector has a high rate of scanning, so high-performance is a priority
+* The backup option protects against data loss
+* It can be configured using Synopsys Operator
 
-## Before You Begin
+## Using Synopsys Operator
 
-For proof-of-concepts or general non-production use, it should not be necessary to configure periodic backups. For efficiency, it's best to start using Black Duck, prototype your workflow, and learn how it works before diving into persistence issues.
+The easiest way to deploy Black Duck configured with database backups is to use the Synopsys Operator. See [[Black Duck Installation Parameters]] for details.
 
-## Database backups
+## Manual Configuration
 
-If you want your Black Duck instances to be durable such that you never lose data, you can either use NFS or Storage Classes, both of which are described below. Pick whether you want to use an NFS path (this allows you to clone arbitrary Black Duck instances from the same backups) or use PVCs (this allows you to backup an existing Black Duck instance, but doesn't support cloning and is in experimental support for the 2.1.0 release).
+Note: The following is provided only for Black Duck instances **not** deployed with Synopsys Operator.  See [[Installing Black in Clusters not Running the Operator]] for details.
+
+For database backups, you can either use NFS or Storage Classes, both of which are described below. Pick whether you want to use an NFS path (this allows you to clone arbitrary Black Duck instances from the same backups) or use PVCs.
 
 To configure periodic DB backups, set the following parameters in your Black Duck CRD on creation. This consists of editing 2 sets of parameters, which we'll walk through step by step.
 
@@ -50,7 +47,7 @@ _Example 2_: Specify a storage class for dynamically created persistent backups.
   pvcStorageClass: my-slow-class # since there is no NFS server, we need a storage class name.
 ```
 
-## Putting it all together
+### Final Configuration
 
 An example CRD for a Black Duck instance that uses an NFS server to do periodic backups is provided below.
 
