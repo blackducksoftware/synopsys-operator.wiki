@@ -17,6 +17,8 @@ The following tasks are covered:
 * [Installing from a Different Registry](#installing-from-a-different-registry)
 * [Changing the Black Duck Version](#changing-the-black-duck-version)
 
+Note: There are some Black Duck configurations that can only be made manually (and not with Synopsys Operator). See [Other Black Duck Configuration](#other-black-duck-configuration) for details.
+
 ## Black Duck Namespace
 
 You can configure the name of the namespace you want to install Black Duck in. Generally, you want each Black Duck instance to be in its own namespace.
@@ -202,3 +204,7 @@ If editing a JSON file, make sure your "spec" stanza has text of the form:
 #### Changing the Image Tags
 
 If using the Console UI, modify each Container Image Tag value to match the version you wish to install. If editing a JSON file, edit the values appropriately  in the "imageRegistries" stanza.
+
+## Other Black Duck Configuration
+
+There are some Black Duck configurations that can only be made manually (and not with Synopsys Operator). These configurations include persistent volumes for Postgres, and using an external database. To learn how to install Black Duck without using Operator, see [[Installing Black Duck in Clusters not Running the Operator]].
