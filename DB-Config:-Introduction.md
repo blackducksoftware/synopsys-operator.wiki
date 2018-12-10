@@ -13,3 +13,5 @@ Periodic database backups provide the same high performance as the previous opti
 Using a persistent volume provides immediate recovery in the event the database container is lost.  The cost is potentially reduced performance, and also, the need to properly configure and maintain the persistent volume claim. This option is discussed in the topic [[DB Config: Persistent Storage]].
 
 Configuration of an external database is discussed in the topic [[DB Config: External Databases]].
+
+Note: Deploying Black Duck instances with persistent volumes for Postgres or with external databases is not supported by Synopsys Operator.  See the [[Installing Black Duck in Clusters not Running the Operator]] page for details.
