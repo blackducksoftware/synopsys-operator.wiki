@@ -10,7 +10,7 @@ In these cases, there is a process you can follow to install Black Duck manually
 
 ## Summary
 
-The procedure to install Black Duck manually is to install Synopsys Operator in a _temporary_ local environment (for example, minikube or minishift), extract configuration information from the Black Duck deployment, then use this configuration information to bootstrap software installations in your production cluster.
+The procedure to install Black Duck manually is to install Synopsys Operator in a _temporary_ local environment (for example, minikube or minishift), deploy a Black Duck instance in that environment, extract configuration information from the Black Duck deployment, then use this configuration information to bootstrap software installations in your production cluster.
 
 ## Procedure
 
