@@ -1,6 +1,8 @@
 ## Introduction
 
-Heavy database loads (for example, OpsSight installations) can be hard to manage with a containerized database.  As load increases over time, there are a lot of database parameters that are tricky to manage and monitor from inside a container.  Although containers themselves are easily tuned in the same way that any postgres instance is managed, many users wanting maximum performance prefer to use RDS, Cloud SQL, or an internal VM administered by their IT department for Black Duck's postgres database. It is also easier to manage database backups for externally managed databases.
+Note: The following is provided only for Black Duck instances **not** deployed with Synopsys Operator. See [[Installing Black Duck in Clusters not Running the Operator]] for details.
+
+Heavy database loads (for example, OpsSight installations) can be hard to manage with a containerized database.  As load increases over time, there are a lot of database parameters that are tricky to manage and monitor from inside a container.  Although containers themselves are easily tuned in the same way that any Postgres instance is managed, many users wanting maximum performance prefer to use RDS, Cloud SQL, or an internal VM administered by their IT department for Black Duck's Postgres database. It is also easier to manage database backups for externally managed databases.
 
 ## Instructions
 
