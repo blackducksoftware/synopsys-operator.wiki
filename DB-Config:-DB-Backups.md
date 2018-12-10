@@ -15,7 +15,7 @@ This document describes only the former approach - using emptyDir, but backing u
 
 ## Before You Begin
 
-For proof-of-concepts or general non-production use, it should not be necessary to configure periodic backups. For efficiency, it's best to start using Black Duck, prototype your workflow, and learn how it works before diving into hypothetical, eventual persistence and backup needs.
+For proof-of-concepts or general non-production use, it should not be necessary to configure periodic backups. For efficiency, it's best to start using Black Duck, prototype your workflow, and learn how it works before diving into persistence issues.
 
 ## Database backups
 
