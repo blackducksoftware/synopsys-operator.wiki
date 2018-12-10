@@ -61,7 +61,7 @@ If you enable backups, then there are two other fields you must set:
   #### "Backup Unit" / "backupUnit"
   The unit of the Backup Interval.
 
-If you select "Yes", then note that you must specify the PVC Storage Class, Scan Type, PVC Claim Size, and NFS Server, described below.
+If you select "Yes", then note that you must specify the PVC Storage Class, Scan Type, PVC Claim Size, and NFS Server, described in the [Persistent Volumes](#persistent-volumes) section, below.
 
 ## Pre-populating a Cloned Database
 
