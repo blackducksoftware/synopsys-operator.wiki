@@ -35,7 +35,7 @@ The primary use case here is to create a Black Duck configuration that is not cu
 * Using an External Database
 * Configuring Persistent Storage for Postgres
 
-For help with the former, see [[DB Config: External Databases].  For the latter, see [[DB Config: Persistent Storage]].
+For help with the former, see [[DB Config: External Databases]].  For the latter, see [[DB Config: Persistent Storage]].
 
 5) Import this configuration into your production cluster.
 
