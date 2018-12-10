@@ -2,7 +2,7 @@
 
 Synopsys provides the **Synopsys Operator** to simplify the deployment of Black Duck software in Kubernetes and OpenShift clusters.  In addition to deploying software, the Synopsys Operator also monitors and maintains the state of the software it deploys.
 
-There are some circumstances in which you might want to install Black Duck in Kubernetes/OpenShift without Synopsys Operator.  These circumstances include:
+Despite these benefits of Synopsys Operator, there are some circumstances in which you might want to install Black Duck in Kubernetes/OpenShift **without** Synopsys Operator.  These circumstances include:
 * Needing to configure options not supported by Synopsys Operator, like Persistent Storage for Postgres, or using an external database
 * Not wanting Synopsys Operator monitoring and maintaining state
 
