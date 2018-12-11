@@ -1,6 +1,6 @@
-The secure registries do not accept the auto-generated dockercfg secret type. A generic file-based secret must be created using the generated file from a "docker login" command.
+Secure registries (e.g., the Red Hat Customer Portal) do not accept the auto-generated dockercfg secret type. A generic file-based secret must be created using the generated file from a "docker login" command.
 
-* Docker login to the Red Hat Customer Portal (Container Registry)
+* Docker login to the Container Registry
   ```
   docker login -u <customer_id> <secure_registry>
   ```
