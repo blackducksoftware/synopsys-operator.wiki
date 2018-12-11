@@ -68,7 +68,9 @@ kubectl delete hub <hub name>
 ```
 In the above command, "hub name" is the value for the "name" field specified in the YAML/JSON file you used to create the Black Duck instance initially.
 
-Note: Don't worry if the web UI takes awhile to update. It may take several minutes.
+Important Note: Deleting the Black Duck instance this way will also delete the namespace that was created for that Black Duck instance.
+
+Note: It may take the Console UI several minute to reflect the change.
 
 ## Synopsys Operator Console UI
 
