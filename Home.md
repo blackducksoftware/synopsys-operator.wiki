@@ -38,14 +38,14 @@ Unless otherwise specified, this wiki describes version **2018.12.0** of Synopsy
 
 Check out the topics in the sidebar on the right for more information. Specifically, to install Synopsys Operator, go to the [[Synopsys Operator Installation Guide]].
 
-## Getting Started
+#### Getting Started
 
 - **[[Home]]**
 - [[Synopsys Operator Installation Guide]]
 - [[Usage Guide]]
 - [[Release Notes]]
 
-## General Topics
+#### General Topics
 
 - [[Helpful Cluster Commands]]
 - [[Red Hat Container Catalog Integration]]
@@ -53,8 +53,8 @@ Check out the topics in the sidebar on the right for more information. Specifica
 - [[Pushing Operator Images to a Secure Registry]]
 - [[Modifying CRDs]]
 
-## Black Duck
-#### Installation
+#### Black Duck
+_Installation_
 - [[Black Duck Installation Guide]]
 - [[Installing Black Duck with the Console UI]]
 - [[Installing Black Duck from the Command Line]]
@@ -62,7 +62,7 @@ Check out the topics in the sidebar on the right for more information. Specifica
 - [[Pushing Black Duck Images to a Secure Registry]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
 - [[Viewing the Black Duck Web UI]]
-#### Configuration
+_Configuration_
 - [[Common Configuration Tasks]]
 - [[Configuring an Ingress Controller]]
 - [[DB Config: Introduction]]
