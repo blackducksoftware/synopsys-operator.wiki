@@ -10,13 +10,7 @@ This page contains a number of commands that you mind find useful when working w
 
 **To show why a container won't schedule:**
 
-`kubectl get pods -o yaml -n <namespace>` 
-
-**To delete a Black Duck instance:**
-
-`kubectl delete hub <namespace> ; kubectl delete ns <namespace>`
-
-Note: Don't worry if the web UI takes awhile to update. It may take several minutes.
+`kubectl get pods -o yaml -n <namespace>`
 
 
 
