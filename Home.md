@@ -62,6 +62,7 @@ _Installation_
 - [[Pushing Black Duck Images to a Secure Registry]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
 - [[Viewing the Black Duck Web UI]]
+
 _Configuration_
 - [[Common Configuration Tasks]]
 - [[Configuring an Ingress Controller]]
