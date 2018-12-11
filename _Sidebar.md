@@ -11,7 +11,6 @@
 - [[Red Hat Container Catalog Integration]]
 - [[Secure Registry Login]]
 - [[Pushing Operator Images to a Secure Registry]]
-- [[Modifying CRDs]]
 
 ## Black Duck
 #### Installation
@@ -34,3 +33,6 @@
 - [[Deploying Black Duck in Secured Clusters]]
 - [[Performance Diagnostics and Tuning]]
 - [[Tainting Nodes to Fix Infrastructure Issues]]
+
+## Development
+- [[Modifying CRDs]]
