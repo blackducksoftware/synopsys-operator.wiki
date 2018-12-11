@@ -64,9 +64,11 @@ _Deleting_
 
 To delete a Black Duck instance, type:
 ``` 
-kubectl delete hubs <hub name>
+kubectl delete hub <hub name>
 ```
 In the above command, "hub name" is the value for the "name" field specified in the YAML/JSON file you used to create the Black Duck instance initially.
+
+Note: Don't worry if the web UI takes awhile to update. It may take several minutes.
 
 ## Synopsys Operator Console UI
 
