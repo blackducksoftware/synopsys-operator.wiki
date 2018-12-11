@@ -10,7 +10,7 @@ The Synopsys Operator Console UI is a web-based UI that is integrated into the S
 
 Once you have the Console UI up and running, press the "**Black Duck Instances**" link, then press the "**Create**" button. A dialog will appear asking for Black Duck customizations.  
 
-To create the simplest Black Duck deployment, simply provide a Namespace name of your choice, then set
+To create the simplest Black Duck deployment, simply provide a Namespace name of your choice, then set:
 * "Backup Support" to "No"
 * "Clone DB" to "empty"
 * "Certificate Name" to "default"
