@@ -1,8 +1,6 @@
-## Introduction
-
 This page describes how to grab Black Duck images and push them into a secure registry.
 
-First, clone the synopsys-operator repo:
+First, clone the synopsys-operator repository:
 ```
 git clone https://github.com/blackducksoftware/synopsys-operator
 ```
@@ -13,7 +11,7 @@ cd download/blackduck
 ./blackduck-images.sh --push -r <DOCKER_REGISTRY> -p <DOCKER_PROJECT> -u <DOCKER_USER>
 ```
 
-Now, the images will be in this directory:
+The images will now be in this directory:
 ```
 download/blackduck/blackduck-images
 ```
