@@ -70,7 +70,7 @@ In the above command, "hub name" is the value for the "name" field specified in 
 
 Important Note: Deleting the Black Duck instance this way will also delete the namespace that was created for that Black Duck instance.
 
-Note: It may take the Console UI several minute to reflect the change.
+Note: It may take the Console UI several minutes to reflect the change.
 
 ## Synopsys Operator Console UI
 
