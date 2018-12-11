@@ -16,7 +16,7 @@ This page contains a number of commands that you mind find useful when working w
 
 `kubectl delete hub <namespace> ; kubectl delete ns <namespace>`
 
-Note: Don't worry if the web UI takes a while to update. It may take several minutes.
+Note: Don't worry if the web UI takes awhile to update. It may take several minutes.
 
 
 
