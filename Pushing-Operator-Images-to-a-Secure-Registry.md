@@ -1,5 +1,3 @@
-## Introduction
-
 This page describes how to grab the Synopsys Operator image and push it into a secure registry.
 
 First, clone the synopsys-operator repo:
