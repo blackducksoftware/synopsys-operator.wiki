@@ -51,7 +51,6 @@ Check out the topics in the sidebar on the right for more information. Specifica
 - [[Red Hat Container Catalog Integration]]
 - [[Secure Registry Login]]
 - [[Pushing Operator Images to a Secure Registry]]
-- [[Modifying CRDs]]
 
 #### Black Duck
 _Installation_
