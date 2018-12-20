@@ -36,3 +36,4 @@
 
 ## Development
 - [[Modifying CRDs]]
+- [[Adding a new Component to the Synopsys Operator]]
