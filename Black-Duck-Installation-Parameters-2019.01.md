@@ -8,7 +8,7 @@ The following tasks are covered:
 * [Black Duck Namespace](#black-duck-namespace)
 * [Black Duck Size](#black-duck-size)
 * [Persistent Storage](#persistent-storage)
-* [Pre-populating a Cloned Database](#pre-populating-a-cloned-database)
+* [Pre-populating Database from Another Black Duck Instance](#pre-populating-a-cloned-database)
 * [Persistent Volumes](#persistent-volumes)
 * [Certificates](#certificates)
 * [Changing Web Server Ports and Hosts](#changing-web-server-ports-and-hosts)
