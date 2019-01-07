@@ -14,6 +14,7 @@ The following tasks are covered:
 * [Changing Web Server Ports and Hosts](#changing-web-server-ports-and-hosts)
 * [Disabling IPv6](#disabling-ipv6)
 * [Enabling a Proxy](#enabling-a-proxy)
+* [Liveness Probes](#Liveness Probes)
 * [Installing from a Different Registry](#installing-from-a-different-registry)
 * [Changing the Black Duck Version](#changing-the-black-duck-version)
 
@@ -152,6 +153,12 @@ If editing a JSON file, make sure your "spec" stanza has text of the form:
       "HUB_PROXY_PORT:8080"
     ],
 ```
+
+## Liveness Probes
+
+You can configure Synopsys Operator to enable liveness probes, which are like a health check. If enabled, Kubernetes/OpenShift itself will be configured to verify that all Black Duck containers are running properly and will restart them if they fail. (By default, Kubernetes will detect when a container or pod has **exited** (and attempt to restart the container in that case), but these Liveness Probes actually detect whether the application running inside each container is healthy, and will restart it if not.)
+
+By default, Liveness Probes are disabled. To enable the Liveness Probes, either check the "Liveness Probes" checkbox in the Console UI, or if using a JSON file, set "livenessProbes" to "true".
 
 ## Installing from a Different Registry
 
