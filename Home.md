@@ -63,8 +63,6 @@ _Installation_
 - [[Viewing the Black Duck Web UI]]
 
 _Configuration_
-- [[Common Configuration Tasks]]
-- [[Configuring an Ingress Controller]]
 - [[DB Config: Introduction]]
 - [[DB Config: DB Backups]]
 - [[DB Config: External Databases]]
