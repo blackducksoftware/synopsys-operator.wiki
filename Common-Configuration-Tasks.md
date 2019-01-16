@@ -7,7 +7,7 @@ There are several tasks you might want to complete to maintain your Black Duck i
 All secrets and passwords are created for you by the Synopsys Operator.  You can view them by running
 `kubectl get secrets -n <black-duck-namespace>`
 on any Black Duck instance that you have created and modify one with
-'kubectl edit secret <name-of-secret> -n <black-duck-namespace>'
+`kubectl edit secret <name-of-secret> -n <black-duck-namespace>`
 
 The only secrets that you typically want to modify will be the webserver certificate and key, if you want to use custom certs for accessing Black Duck.
 
