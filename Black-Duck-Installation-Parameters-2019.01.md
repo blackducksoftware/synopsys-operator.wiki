@@ -38,12 +38,12 @@ You can specify how many resources in the cluster will be allocated to the Black
 The table below gives a general idea of how many CPU Cores and how much memory will be needed for a deployment of a given size:
 
 ```
-|Size    |CPU Cores |Memory |
-+--------+----------+-------+
-|Small   |8         |32G    |
-|Medium  |12        |64G    |
-|Large   |14        |144G   |
-|X-Large |20        |224G   |
+|Size    |CPU Cores |Memory |Num JobRunners |Num Scans |
++--------+----------+-------+---------------+----------+
+|Small   |8         |32G    |1              |1         |
+|Medium  |12        |64G    |4              |2         |
+|Large   |14        |144G   |6              |3         |
+|X-Large |20        |224G   |10             |5         |
 ```
 
 In the Console UI, the "Size" field can be set to "Small", "Medium", "Large", and "X-Large". The same values can be set in the sample JSON file in the "size" field. Pick the size that matches your cluster's resources.
