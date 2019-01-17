@@ -26,6 +26,7 @@
 - [[DB Config: DB Backups]]
 - [[DB Config: External Databases]]
 - [[DB Config: Persistent Storage]]
+- [[DB Config: Black Duck Reporting Database]]
 #### Troubleshooting
 - [[Deploying Black Duck in Secured Clusters]]
 
