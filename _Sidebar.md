@@ -27,6 +27,7 @@
 - [[DB Config: External Databases]]
 - [[DB Config: Persistent Storage]]
 #### Troubleshooting
+- [[Debugging a Black Duck Deployment]]
 - [[Deploying Black Duck in Secured Clusters]]
 
 ## Development
