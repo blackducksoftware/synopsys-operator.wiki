@@ -14,7 +14,7 @@ The following tasks are covered:
 * [Changing Web Server Ports and Hosts](#changing-web-server-ports-and-hosts)
 * [Disabling IPv6](#disabling-ipv6)
 * [Enabling a Proxy](#enabling-a-proxy)
-* [Liveness Probes](#Liveness Probes)
+* [Liveness Probes](#liveness-probes)
 * [Installing from a Different Registry](#installing-from-a-different-registry)
 * [Changing the Black Duck Version](#changing-the-black-duck-version)
 
