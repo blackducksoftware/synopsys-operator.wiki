@@ -106,7 +106,7 @@ If you would like to provide your own custom certificate, set the value to "manu
 
 ## Changing Web Server Ports and Hosts
 
-By default, the Black Duck's web server is publicly available on localhost port 443, and internal communication is through port 8443.  Keeping the defaults is recommended, but they can be changed via Environment Variables.
+By default, Black Duck's web server is publicly available on localhost port 443, and internal communication is through port 8443.  Keeping the defaults is recommended, but they can be changed via Environment Variables.
 
 If using the Console UI, then edit the "PUBLIC_HUB_WEBSERVER_HOST", "PUBLIC_HUB_WEBSERVER_PORT", and "HUB_WEBSERVER_PORT" to the values of your choice.
 
