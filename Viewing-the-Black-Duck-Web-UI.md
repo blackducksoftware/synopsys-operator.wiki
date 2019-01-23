@@ -37,4 +37,4 @@ The Web UI can then be accessed at "http://localhost:443".
 
 ## Exposing Services Outside the Cluster
 
-For Kubernetes users, the web UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. Contact your cluster administrator for guidance.
+For Kubernetes users, the web UI will be accessible only from within the cluster. To make the UI accessible outside the cluster, you can use a cluster operation like port forwarding or exposing a service. See the [Exposing Black Duck Services](https://github.com/blackducksoftware/hub/wiki/Exposing-Black-Duck-Services) page for more information.  Alternatively, contact your cluster administrator for guidance.
