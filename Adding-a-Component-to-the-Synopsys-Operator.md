@@ -13,16 +13,17 @@ This guide will walk you through creating your own Controller and CRD for the Sy
 **Step 1 - Create a CRD Directory in the Synopsys-Operator Repository**
 
 Create a directory for your CRD at /pkg/api/<crd_name>
+Create a directory for your CRD at /pkg/api/<crd_name>/v1/
 
 **Step 2 - Create Configuration Files for the CRD**
 
 Copy these files into your CRD Directory
 
-* /pkg/api/sample-component/register.go
-* /pkg/api/sample-component/doc.go
-* /pkg/api/sample-component/types.go
+* /pkg/api/template/v1/register.go
+* /pkg/api/template/v1/doc.go
+* /pkg/api/template/v1/types.go
 
-Edit these files by replacing "sample-component" with the name of your new crd.
+Edit these files by replacing "template" with the name of your new crd.
 
 **Step 3 - Generate the CRD**
 
@@ -40,9 +41,9 @@ This will create:
 
 Copy these files into /pkg/<your_component>
 
-* /pkg/sample-component/installer.go - 
-* /pkg/sample-component/crdcontroller.go - 
-* /pkg/sample-component/crdhandler.go -  
+* /pkg/template/installer.go - 
+* /pkg/template/crdcontroller.go - 
+* /pkg/template/crdhandler.go -  
 
 Edit installer.go
 
@@ -65,7 +66,7 @@ This template has boilerplate code that can be modified to provide the functiona
 
 Copy these files into /pkg/<your_component>
 
-* /pkg/sample-component/deployer.go
-* /pkg/sample-component/creater.go
+* /pkg/template/deployer.go
+* /pkg/template/creater.go
 
 Make your CRD have a container that runs an image...
