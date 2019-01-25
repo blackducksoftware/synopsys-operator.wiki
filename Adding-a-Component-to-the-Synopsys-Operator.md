@@ -27,7 +27,10 @@ Edit these files by replacing "template" and "Template" with the name of your ne
 
 **Step 3 - Generate the CRD**
 
-Update the /hack/update-crds.sh to include the name of your new resource. 
+Update the /hack/update-crds.sh to include the name and version of your new resource.  
+e.g.: We added "template" and "v1" to each array:
+`crds=( hub opssight alert template )
+`crdVersions=( v2 v1 v1 v1 )`
 
 Run ./update-crds.sh
 
