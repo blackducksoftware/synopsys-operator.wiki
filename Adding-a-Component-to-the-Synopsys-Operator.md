@@ -39,7 +39,7 @@ This will create:
 
 * /pkg/api/<your_component>/v1/zz_generate.deepcopy.go - file that copies functions
 * /pkg/<your_component> - directory with boilerplate kubernetes code for developing a CRD 
-* The /pkg/<your_component>/client directory contains a client for developing a controller
+* The /pkg/<your_component>/client - more boilerplate
 
 **Step 4 - Create a Controller for the CRD**
 
