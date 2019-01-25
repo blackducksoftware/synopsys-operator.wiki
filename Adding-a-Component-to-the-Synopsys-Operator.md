@@ -20,6 +20,7 @@ Create a directory for your CRD at /pkg/api/<crd_name>/v1/
 Copy these files into your CRD Directory
 
 * /pkg/api/template/v1/register.go
+* /pkg/api/template/register.go
 * /pkg/api/template/v1/doc.go
 * /pkg/api/template/v1/types.go
 
@@ -49,18 +50,7 @@ Copy these files from /pkg/template/ into /pkg/<your_component>
 * crdcontroller.go - keeps commands queued, manages logging, etc.
 * crdhandler.go -  interfaces with kube
 
-Edit installer.go
-
-1. Change the package name to the name of your resource
-2. Make some changes
-
-Edit crdcontroller.go
-
-1. Make some changes
-
-Edit crdcontroller.go
-
-1. Make some changes
+Edit these files by replacing "template" and "Template" with the name of your new crd.
 
 Congratulations! You now have a basic template for a Synopsys-Operator CRD.
 
@@ -70,7 +60,9 @@ This template has boilerplate code that can be modified to provide the functiona
 
 Copy these files into /pkg/<your_component>
 
-* /pkg/template/deployer.go
+* /pkg/template/deployer.go - 
 * /pkg/template/creater.go
+
+Edit these files by replacing "template" and "Template" with the name of your new crd.
 
 Make your CRD have a container that runs an image...
