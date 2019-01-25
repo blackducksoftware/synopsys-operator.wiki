@@ -72,5 +72,3 @@ Add controller to protoform:
 
     templateController := template.NewCRDInstaller(deployer.Config, deployer.KubeConfig, deployer.KubeClientSet, bdutil.GetTemplateDefaultValue(), stopCh)
     deployer.AddController(templateController)
-
-
