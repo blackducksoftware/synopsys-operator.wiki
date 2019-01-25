@@ -23,7 +23,7 @@ Copy these files into your CRD Directory
 * /pkg/api/template/v1/doc.go
 * /pkg/api/template/v1/types.go
 
-Edit these files by replacing "template" with the name of your new crd.
+Edit these files by replacing "template" and "Template" with the name of your new crd.
 
 **Step 3 - Generate the CRD**
 
