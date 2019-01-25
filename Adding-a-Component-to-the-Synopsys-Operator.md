@@ -43,11 +43,11 @@ This will create:
 
 **Step 4 - Create a Controller for the CRD**
 
-Copy these files into /pkg/<your_component>
+Copy these files from /pkg/template/ into /pkg/<your_component>
 
-* /pkg/template/installer.go - 
-* /pkg/template/crdcontroller.go - 
-* /pkg/template/crdhandler.go -  
+* crdinstaller.go - defines the spec
+* crdcontroller.go - keeps commands queued, manages logging, etc.
+* crdhandler.go -  interfaces with kube
 
 Edit installer.go
 
