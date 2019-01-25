@@ -65,4 +65,10 @@ Copy these files into /pkg/<your_component>
 
 Edit these files by replacing "template" and "Template" with the name of your new crd.
 
-Make your CRD have a container that runs an image...
+Go to cmd/operaotr/run.go .
+IMport path - "github.com/blackducksoftware/synopsys-operator/pkg/template"
+Add controller to protoform
+	templateController := template.NewCRDInstaller(deployer.Config, deployer.KubeConfig, deployer.KubeClientSet, bdutil.GetTemplateDefaultValue(), stopCh)
+	deployer.AddController(templateController)
+
+
