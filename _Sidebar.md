@@ -23,8 +23,6 @@
 - [[Pushing Black Duck Images to a Secure Registry]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
 - [[Viewing the Black Duck Web UI]]
-#### Troubleshooting
-- [[Deploying Black Duck in Secured Clusters]]
 
 ## Development
 - [[Modifying CRDs]]
