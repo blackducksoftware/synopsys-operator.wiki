@@ -124,7 +124,7 @@ The Console UI can then be accessed at "http://localhost:3001".
 
 #### Creating a Black Duck Instance
 
-To create a Black Duck Instance with the Console UI, see [[Installing Black Duck with the Console UI]].
+To create a Black Duck Instance with the Console UI, see [Installing Black Duck with the Console UI](https://github.com/blackducksoftware/hub/wiki/Installing-Black-Duck-with-the-Console-UI).
 
 ## Better OpsSight Connector / Black Duck Coordination
 
