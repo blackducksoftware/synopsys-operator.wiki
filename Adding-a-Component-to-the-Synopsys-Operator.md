@@ -1,6 +1,4 @@
-# WORK IN PROGRESS (To Do...)
-
-# Overview
+## Overview
 A Custom Resource Definition (CRD) allows you to create resources that kubernetes can recognize.
 
 A Controller allows you to define custom functionality for when a CRD is created. For example, a Hub controller will create various pods when it sees a Hub CRD.
@@ -9,7 +7,7 @@ The Synopsys-Operator allows you to manage the Controllers for various CRDs.
 
 This guide will walk you through creating your own Controller and CRD for the Synopsys-Operator. 
 
-# Guide
+## Guide
 **Step 1 - Create a CRD Directory in the Synopsys-Operator Repository**
 
 Create a directory for your CRD at /pkg/api/<crd_name>
