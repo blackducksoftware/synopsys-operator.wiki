@@ -4,7 +4,7 @@ Before you install Black Duck, it is recommended that you take a moment to consi
 
 ## Background
 
-Your Black Duck instance stores data in a PostgreSQL database. In the simplest Black Duck configuration, this database data is stored in an underlying cluster "emptyDir." In this configuration, data could be lost if the PostgreSQL container is stopped and restarted.
+Your Black Duck instance stores data in a PostgreSQL database. In the simplest Black Duck configuration, this database data is stored in an underlying "emptyDir" in the cluster. In this configuration, data could be lost if the PostgreSQL container is stopped and restarted.
 
 For temporary installations, evaluations, proof-of-concepts, and non-production deployments, having no persistent DB storage ("emptyDir") should suffice. It is easy to configure and has good performance. This configuration also minimizes the likelihood that the Black Duck server fails because a persistent volume failed.
 
