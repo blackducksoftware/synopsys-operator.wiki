@@ -19,11 +19,11 @@
 - [[Installing Black Duck with the Console UI]]
 - [[Installing Black Duck from the Command Line]]
 - [[Black Duck Installation Parameters]]
+- [[Database Considerations]]
 - [[Pushing Black Duck Images to a Secure Registry]]
 - [[Installing Black Duck in Clusters not Running the Operator]]
 - [[Viewing the Black Duck Web UI]]
 #### Configuration
-- [[DB Config: Introduction]]
 - [[DB Config: DB Backups]]
 - [[DB Config: External Databases]]
 - [[DB Config: Persistent Storage]]
