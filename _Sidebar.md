@@ -24,7 +24,6 @@
 - [[Installing Black Duck in Clusters not Running the Operator]]
 - [[Viewing the Black Duck Web UI]]
 #### Troubleshooting
-- [[Debugging a Black Duck Deployment]]
 - [[Deploying Black Duck in Secured Clusters]]
 
 ## Development
