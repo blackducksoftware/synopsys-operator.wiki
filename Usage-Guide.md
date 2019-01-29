@@ -49,7 +49,7 @@ _Viewing_
 
 To view Black Duck installations, type:
 ``` 
-kubectl get hubs
+kubectl get blackducks
 ```
 To view OpsSight Connector installations, type:
 ``` 
@@ -64,9 +64,9 @@ _Deleting_
 
 To delete a Black Duck instance, type:
 ``` 
-kubectl delete hub <hub name>
+kubectl delete blackduck <Black Duck instance name>
 ```
-In the above command, "hub name" is the value for the "name" field specified in the YAML/JSON file you used to create the Black Duck instance initially.
+In the above command, "Black Duck instance name" is the value for the "name" field specified in the YAML/JSON file you used to create the Black Duck instance initially.
 
 Important Note: Deleting the Black Duck instance this way will also delete the namespace that was created for that Black Duck instance.
 
