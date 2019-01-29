@@ -24,7 +24,6 @@
 - [[Installing Black Duck in Clusters not Running the Operator]]
 - [[Viewing the Black Duck Web UI]]
 #### Configuration
-- [[DB Config: DB Backups]]
 - [[DB Config: External Databases]]
 - [[DB Config: Persistent Storage]]
 #### Troubleshooting
