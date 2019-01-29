@@ -14,19 +14,19 @@ The user running the installation must be able to create service accounts with i
 
 * Download the release artifacts:
   ```
-  wget https://github.com/blackducksoftware/synopsys-operator/archive/2018.12.0.tar.gz
+  wget https://github.com/blackducksoftware/synopsys-operator/archive/2019.01.0.tar.gz
   ```
   If you would like to download a different version, substitute the appropriate version in the filename, above.
 
 * Uncompress and un-tar the downloaded file:
   ```
-  gunzip 2018.12.0.tar.gz
-  tar -xvf 2018.12.0.tar
+  gunzip 2019.01.0.tar.gz
+  tar -xvf 2019.01.0.tar
   ```
 
 * cd to the directory that corresponds to your cluster type:
   ```
-  cd synopsys-operator-2018.12.0/install/<kube|openshift>
+  cd synopsys-operator-2019.01.0/install/<kube|openshift>
   ```
 
 You are now ready to begin the installation. To run a quick install with the default values, go to the **Quick Install** section. To customize your installation, go to the **Custom Installation** section. Note that regardless of which installation method you choose, you must provide your Black Duck registration key.
@@ -37,7 +37,7 @@ This installs the Synopsys Operator with all the default values. It pulls its im
 
 Run the install command with the following syntax:
   ```
-  ./install.sh --blackduck-registration-key <registration key filename>
+  ./install.sh --blackduck-registration-key <registration key>
   ```
 You can now proceed to the "Next Steps" section.
 
@@ -80,11 +80,11 @@ _Image Name_
 ```
 This is the name of the image in the secure registry.  By default, the value is:
 ```
-docker.io/blackducksoftware/synopsys-operator:2018.12.0
+docker.io/blackducksoftware/synopsys-operator:2019.01.0
 ```
 At the very least, you would need to replace the "docker.io" registry with appropriate name and location of the Synopsys Operator image. For example, if you are installing from the Red Hat Container Catalog, use an image name of the form:
 ```
-registry.connect.redhat.com/blackducksoftware/blackduck-operator:2018.12.0
+registry.connect.redhat.com/blackducksoftware/blackduck-operator:2019.01.0
 ```
 
 _Docker Config_
@@ -122,7 +122,7 @@ See the [[Usage Guide]] to learn how to use Synopsys Operator.
 
 To delete Synopsys Operator, it is best to run the "cleanup.sh" script that is contained in the Synopsys Operator installation bundle you previously downloaded.  To find the script, change directories with the command:
   ```
-  cd synopsys-operator-2018.12.0/install/<kube|openshift>
+  cd synopsys-operator-2019.01./install/<kube|openshift>
   ```
 You must provide the namespace where Synopsys Operator is installed. This script will delete all the namespace, CRDs, cluster roles, etc, that are associated with Operator.
 
@@ -130,4 +130,9 @@ Note: The Black Duck instances you installed with the Synopsys Operator will **n
 
 #### Upgrading Synopsys Operator
 
-To upgrade Synopsys Operator, simply delete the old Operator and install the new Operator.
+To upgrade Synopsys Operator, it is best to run the "upgrade.sh" script that is contained in the Synopsys Operator installation bundle you previously downloaded.  To find the script, change directories with the command:
+  ```
+  cd synopsys-operator-2019.01.0/install/<kube|openshift>
+  ```
+
+**Note: If you are upgrading from 2018.12.0 Synopsys Operator, please contact customer support (opssight-info@synopsys.com). An upgrade of Black Duck itself will also be required, and special steps will be required to ensure proper migration of the Black Duck database.**
