@@ -37,9 +37,9 @@ This installs the Synopsys Operator with all the default values. It pulls its im
 
 Run the install command with the following syntax:
   ```
-  ./install.sh --blackduck-registration-key <registration key>
+  ./install.sh
   ```
-You can now proceed to the "Next Steps" section.
+You can now proceed to the [Using Synopsys Operator](#using-synopsys-operator) section.
 
 ## Custom Installation
 
@@ -97,7 +97,7 @@ This is the full filename to the configuration file that contains your Docker au
 
 You can now initiate your custom installation with the following command:
 ```
-./install.sh --blackduck-registration-key <arg> --namespace <arg> --image <arg> --docker-config <arg> 
+./install.sh --namespace <arg> --image <arg> --docker-config <arg> 
 ```
 
 **Note:** During the Synopsys Operator installation: 
@@ -110,11 +110,11 @@ You can now initiate your custom installation with the following command:
 At this point, Synopsys Operator should be installed and running.  To verify that the Synopsys Operator installation completed correctly, you can run the following command:
 
 ```
-kubectl get hubs
+kubectl get blackducks
 ```
 If you receive "No resources found", then the installation completed successfully, and you can start using Synopsys Operator to manage Synopsys software in your cluster.
 
-See the [[Usage Guide]] to learn how to use Synopsys Operator.
+See the [[Usage Guide]] to learn more about how to use Synopsys Operator.
 
 ## Deleting and Upgrading Synopsys Operator
 
