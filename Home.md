@@ -19,7 +19,7 @@ Operators are designed to bring a cluster into a desired state; Synopsys Operato
 Because Synopsys Operator uses CRDs, it makes Synopsys objects "first-class citizens" in your cluster. After installing Synopsys Operator, you can access Synopsys objects in your cluster with the same commands you would to access other cluster primitives, for example:
 
   ```
-  kubectl get hubs
+  kubectl get blackducks
   kubectl get opssights
   kubectl get alerts
   ```
@@ -32,7 +32,7 @@ Synopsys Operator runs as a single container in your cluster.  See the [[Usage G
 
 This wiki contains the latest technical information on Synopsys Operator, and may describe versions that are not yet released.
 
-Unless otherwise specified, this wiki describes version **2018.12.0** of Synopsys Operator, which is the latest stable and released version. See the [[Release Notes]] page for the latest information on Synopsys Operator releases.
+Unless otherwise specified, this wiki describes version **2019.1.0** of Synopsys Operator, which is the latest stable and released version. See the [[Release Notes]] page for the latest information on Synopsys Operator releases.
 
 ## Where to Go Next
 
