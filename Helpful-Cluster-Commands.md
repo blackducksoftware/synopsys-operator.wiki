@@ -2,7 +2,7 @@ This page contains a number of commands that you mind find useful when working w
 
 **To print images in a namespace:**
 
-`kubectl get pods -n <namespace> -o yaml | grep image | grep -v Pull`
+`kubectl get pods -n <namespace> -o yaml | grep image | grep -v Pull | grep -v imageID`
 
 **To show if any containers are pending:**
 
