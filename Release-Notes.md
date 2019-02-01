@@ -1,4 +1,4 @@
-## Version 2018.1.0
+## Version 2019.1.0
 * Deploys Black Duck 2018.12.2 by default
 * Adds support for Persistent Volume Claims
 * Adds support for external databases
