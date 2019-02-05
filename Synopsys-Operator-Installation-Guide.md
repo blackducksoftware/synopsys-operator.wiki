@@ -29,7 +29,7 @@ The user running the installation must be able to create service accounts with i
   cd synopsys-operator-2019.1.0/install/<kube|openshift>
   ```
 
-You are now ready to begin the installation. To run a quick install with the default values, go to the **Quick Install** section. To customize your installation, go to the **Custom Installation** section. Note that regardless of which installation method you choose, you must provide your Black Duck registration key.
+You are now ready to begin the installation. To run a quick install with the default values, go to the **Quick Install** section. To customize your installation, go to the **Custom Installation** section.
 
 ## Quick Install
 
