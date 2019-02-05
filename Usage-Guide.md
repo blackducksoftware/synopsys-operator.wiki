@@ -3,14 +3,14 @@
 Synopsys Operator makes it easy to deploy and manage Synopsys software like Black Duck, OpsSight Connector, and Black Duck Alert.
 
 These are the major functions provided by Synopsys Operator:
-* Software deployment/management using kubectl/oc
-* Black Duck deployment/management using the Synopsys Operator Console UI
-* Better OpsSight Connector / Black Duck Coordination
-* Improved Fault Tolerance
+* [Software Deployment and Management Using kubectl and oc](#software-deployment-and-management-using-kubectl-and-oc)
+* [Synopsys Operator Console UI](#synopsys-operator-console-ui)
+* [Better Coordination Between Black Duck and OpsSight Connector](#better-coordination-between Black Duck and OpsSight Connector)
+* [Improved Fault Tolerance](#improved-fault-tolerance)
 
 Each is described, below.
 
-## Software Deployment/Management Using kubectl/oc
+## Software Deployment and Management Using kubectl and oc
 
 Kubernetes and OpenShift provide utilities called kubectl and oc, respectively, that allow for manipulation of cluster objects like nodes, pods, and namespaces. Synopsys Operator uses [Custom Resource Definitions](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) to create Synopsys-specific extensions to these utilities. For example, once Synopsys Operator is installed, you can use these utilities to create Black Duck instances, or, to check on their status.
 
@@ -126,7 +126,7 @@ The Console UI can then be accessed at "http://localhost:3001".
 
 To create a Black Duck Instance with the Console UI, see [Installing Black Duck with the Console UI](https://github.com/blackducksoftware/hub/wiki/Installing-Black-Duck-with-the-Console-UI).
 
-## Better OpsSight Connector / Black Duck Coordination
+## Better Coordination Between Black Duck and OpsSight Connector
 
 When software is deployed using Synopsys Operator, information about each deployment is stored in CRD metadata in the cluster. One advantage of this is that this data can be used to facilitate communication/co-operation across Synopsys products.
 
