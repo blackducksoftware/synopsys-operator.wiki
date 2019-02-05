@@ -5,7 +5,7 @@ Synopsys Operator makes it easy to deploy and manage Synopsys software like Blac
 These are the major functions provided by Synopsys Operator:
 * [Software Deployment and Management Using kubectl and oc](#software-deployment-and-management-using-kubectl-and-oc)
 * [Synopsys Operator Console UI](#synopsys-operator-console-ui)
-* [Better Coordination Between Black Duck and OpsSight Connector](#better-coordination-between Black Duck and OpsSight Connector)
+* [Better Coordination Between Black Duck and OpsSight Connector](#better-coordination-between-black-duck-and-opssight-connector)
 * [Improved Fault Tolerance](#improved-fault-tolerance)
 
 Each is described, below.
