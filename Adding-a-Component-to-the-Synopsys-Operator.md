@@ -11,16 +11,17 @@ This guide will walk you through creating your own Controller and CRD for the Sy
 **Step 1 - Create a CRD Directory in the Synopsys-Operator Repository**
 
 Create a directory for your CRD at /pkg/api/<crd_name>
+
 Create a directory for your CRD at /pkg/api/<crd_name>/v1/
 
 **Step 2 - Create Configuration Files for the CRD**
 
 Copy these files into your CRD Directory
 
-* /pkg/api/template/v1/register.go
-* /pkg/api/template/register.go
 * /pkg/api/template/v1/doc.go
+* /pkg/api/template/v1/register.go
 * /pkg/api/template/v1/types.go
+* /pkg/api/template/register.go
 
 Edit these files by replacing "template" and "Template" with the name of your new crd.
 
