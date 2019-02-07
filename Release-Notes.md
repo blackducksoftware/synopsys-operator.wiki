@@ -2,6 +2,7 @@
 * Deploys Black Duck 2018.12.2 by default
 * Adds support for Persistent Volume Claims
 * Adds support for external databases
+* Adds support for custom certificate authorities (CAs) for client certificate auth
 * Adds support for installation of Black Duck Binary Analysis (BDBA)
 * Adds ability to enable Liveness Probes in Black Duck containers
 * Improved flexibility in specifying Black Duck registration keys (licenses)
