@@ -8,61 +8,70 @@ The Synopsys-Operator allows you to manage the Controllers for various CRDs.
 This guide will walk you through creating your own Controller and CRD for the Synopsys-Operator. 
 
 ## Guide
-**Step 1 - Create a CRD Directory in the Synopsys-Operator Repository**
 
-Create a directory for your CRD at /pkg/api/<crd_name>
+### Create a CRD and CRD Client
 
-Create a directory for your CRD at /pkg/api/<crd_name>/v1/
+**Step 1 - Create CRD Directories in the Synopsys-Operator Repository**
+
+Create the directory /pkg/api/<crd_name>
+
+Create the directory /pkg/api/<crd_name>/v1/
 
 **Step 2 - Create Configuration Files for the CRD**
 
 Copy these files into your CRD Directory
 
-* /pkg/api/template/v1/doc.go
-* /pkg/api/template/v1/register.go
-* /pkg/api/template/v1/types.go
-* /pkg/api/template/register.go
+* /pkg/api/sample/v1/doc.go
+* /pkg/api/sample/v1/register.go
+* /pkg/api/sample/v1/types.go
+* /pkg/api/sample/register.go
 
-Edit these files by replacing "template" and "Template" with the name of your new crd.
+Edit these files by replacing "sample" with the lowercase CRD name. 
 
-**Step 3 - Generate the CRD**
+Edit these files by replacing "Sample" with the Capitalized CRD name.
+
+**Step 3 - Generate the CRD and CRD Client**
 
 Update the /hack/update-crds.sh to include the name and version of your new resource.  
 e.g.: We added "template" and "v1" to each array:
 
-    crds=( hub opssight alert template )
-    crdVersions=( v2 v1 v1 v1 )
+    crds=( hub opssight alert sample <crd_name> )
+    crdVersions=( v2 v1 v1 v1 v1 )
 
-Run ./update-crds.sh
+Run the command $ ./update-crds.sh
 
-This will create:
+This script will create:
 
 * /pkg/api/<your_component>/v1/zz_generate.deepcopy.go - file that copies functions
 * /pkg/<your_component> - directory with boilerplate kubernetes code for developing a CRD 
 * The /pkg/<your_component>/client - more boilerplate
 
-**Step 4 - Create a Controller for the CRD**
+### Create a Controller for your CRD
 
-Copy these files from /pkg/template/ into /pkg/<your_component>
+The Synopsys-Operator will use this Controller to create your CRD's resources.
+
+**Step 1 - Create a Controller**
+
+Copy these files from /pkg/template/ into /pkg/<crd_name>
 
 * crdinstaller.go - defines the spec
 * crdcontroller.go - keeps commands queued, manages logging, etc.
 * crdhandler.go -  interfaces with kube
 
-Edit these files by replacing "template" and "Template" with the name of your new crd.
+Edit these files by replacing "sample" and "Sample" with the name of your new crd.
 
-Congratulations! You now have a basic template for a Synopsys-Operator CRD.
+**Step 2 - Use Horizon to create resources to deploy**
 
-This template has boilerplate code that can be modified to provide the functionality you need. 
-
-**Step 5 - Customizing the functionality of your Controller**
+Edit the Deploy() function...
 
 Copy these files into /pkg/<your_component>
 
 * /pkg/template/deployer.go - 
 * /pkg/template/creater.go
 
-Edit these files by replacing "template" and "Template" with the name of your new crd.
+### Add your Controller to the Synopsys-Operator
+
+**Step 1 - Add your controller to the Synopsys-Operator**
 
 Edit /cmd/operator/run.go :
 
@@ -71,3 +80,11 @@ Add controller to protoform:
 
     templateController := template.NewCRDInstaller(deployer.Config, deployer.KubeConfig, deployer.KubeClientSet, bdutil.GetTemplateDefaultValue(), stopCh)
     deployer.AddController(templateController)
+
+**Step 2 - Test with Synopsys-Operator**
+
+Push your changes to Github. This will cause a new master image of the Synopsys-Operator to be created with your CRD and Controller. 
+
+Create a Synopsys-Operator in your cluster with the new image.
+
+Wait for the pods to be 'Running'. Then, try the command $ kubectl get <crd_name> . You should see that the cluster appears to recognize the name of your resource. Since you have not created any yet, there should be no resources found. 
