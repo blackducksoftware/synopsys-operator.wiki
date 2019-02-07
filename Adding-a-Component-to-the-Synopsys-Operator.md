@@ -100,17 +100,27 @@ This file will contain a ProtoformControllerInterface.
         PostRun()
     }
 
-**Step 3 - Create a CRD Controller for your CRD**
-
-Create a file called crdcontroller.go
-
-Create function Run(), HasSynced(), runWorker(), and processNextItem().
-
 **Step 3 - Create a CRD Handler for your CRD**
 
 Create a file called crdhandler.go
 
-**Step 4 - Add your controller to the Synopsys-Operator**
+Create a HandlerInterface in this file.  
+
+    type HandlerInterface interface {
+        ObjectCreated(obj interface{})
+        ObjectDeleted(obj string)
+        ObjectUpdated(objOld, objNew interface{})
+    }
+
+**Step 4 - Create a CRD Controller for your CRD**
+
+Copy the file crdcontroller.go from /pkg/sample/crdcontroller.go into /<crd_name>/crdcontroller.go
+
+Edit the file to import <crd_name> instead of 'sample'.
+
+This file has a Kubernetes Controller with functions Run(), HasSynced(), runWorker(), and processNextItem().
+
+**Step 5 - Add your controller to the Synopsys-Operator**
 
 Edit /cmd/operator/run.go :
 
@@ -127,7 +137,7 @@ Add your Controller to protoform:
 
 The function Deploy(), from the protoform 'deployer', will call the Deploy() function of each Controller. The Controller's Deploy() function uses Horizon to add your Custom Resource Definition into the cluster.
 
-**Step 5 - Test with Synopsys-Operator**
+**Step 6 - Test with Synopsys-Operator**
 
 Push your changes to Github. This will cause a new master image of the Synopsys-Operator to be created with your CRD and Controller. 
 
