@@ -71,17 +71,32 @@ Copy these files into /pkg/<your_component>
 
 ### Add your Controller to the Synopsys-Operator
 
-**Step 1 - Add your controller to the Synopsys-Operator**
+**Step 1 - Create Kubernetes Resources**
+
+Create a file for each Kubernetes Resource that you want created from your CRD.
+
+**Step 2 - Create the Controller for your CRD**
+
+Create a crdcontroller, crdhandler, and crdinstaller using Horizon and other controller building libraries.
+
+**Step 3 - Add your controller to the Synopsys-Operator**
 
 Edit /cmd/operator/run.go :
 
-Add to imports: "github.com/blackducksoftware/synopsys-operator/pkg/<your component>"  
-Add controller to protoform:
+Add to imports: "github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>"  
 
-    templateController := template.NewCRDInstaller(deployer.Config, deployer.KubeConfig, deployer.KubeClientSet, bdutil.GetTemplateDefaultValue(), stopCh)
+Add your Controller to protoform:
+
+    deployer, err := protoform.NewController(configPath)
+    ...
+    sampleController := sample.NewCRDInstaller(deployer.Config, deployer.KubeConfig, deployer.KubeClientSet, bdutil.GetTemplateDefaultValue(), stopCh)
     deployer.AddController(templateController)
+    ...
+    err = deployer.Deploy()
 
-**Step 2 - Test with Synopsys-Operator**
+The function Deploy(), from the protoform 'deployer', will call the Deploy() function of each Controller. The Controller's Deploy() function uses Horizon to add your Custom Resource Definition into the cluster.
+
+**Step 4 - Test with Synopsys-Operator**
 
 Push your changes to Github. This will cause a new master image of the Synopsys-Operator to be created with your CRD and Controller. 
 
