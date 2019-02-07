@@ -71,15 +71,46 @@ Copy these files into /pkg/<your_component>
 
 ### Add your Controller to the Synopsys-Operator
 
-**Step 1 - Create Kubernetes Resources**
+**Step 1 - Create Kubernetes Resources using Horizon**
 
-Create a file for each Kubernetes Resource that you want created from your CRD.
+Update the SampleSpec for your resource at /api/<crd_name>/v1/types.go. This Spec can be populated with Yaml files and the values can be used to create your resources.
 
-**Step 2 - Create the Controller for your CRD**
+Create a file for each Kubernetes Resource.  
+Example: <crd_name>Pod.go for a Pod for your CRD. Look at pkg/sample/samplePod.go.
 
-Create a crdcontroller, crdhandler, and crdinstaller using Horizon and other controller building libraries.
+Within each file use the Horizon API to define the resources. 
 
-**Step 3 - Add your controller to the Synopsys-Operator**
+**Step 2 - Create a CRD Installer for your CRD**
+
+Create the file crdinstaller.go
+
+This file will contain a ProtoformControllerInterface.  
+/pkg/crds/controllers.go
+
+    type ProtoformControllerInterface interface {
+        CreateClientSet() error
+        Deploy() error
+        PostDeploy()
+        CreateInformer()
+        CreateQueue()
+        AddInformerEventHandler()
+        CreateHandler()
+        CreateController()
+        Run()
+        PostRun()
+    }
+
+**Step 3 - Create a CRD Controller for your CRD**
+
+Create a file called crdcontroller.go
+
+Create function Run(), HasSynced(), runWorker(), and processNextItem().
+
+**Step 3 - Create a CRD Handler for your CRD**
+
+Create a file called crdhandler.go
+
+**Step 4 - Add your controller to the Synopsys-Operator**
 
 Edit /cmd/operator/run.go :
 
@@ -96,7 +127,7 @@ Add your Controller to protoform:
 
 The function Deploy(), from the protoform 'deployer', will call the Deploy() function of each Controller. The Controller's Deploy() function uses Horizon to add your Custom Resource Definition into the cluster.
 
-**Step 4 - Test with Synopsys-Operator**
+**Step 5 - Test with Synopsys-Operator**
 
 Push your changes to Github. This will cause a new master image of the Synopsys-Operator to be created with your CRD and Controller. 
 
