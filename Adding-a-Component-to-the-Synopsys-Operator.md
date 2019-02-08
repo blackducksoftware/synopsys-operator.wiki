@@ -40,11 +40,19 @@ e.g.: We added "template" and "v1" to each array:
 
 Run the command $ ./update-crds.sh
 
+    ...
+    Generating deepcopy funcs
+    Generating clientset for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/clientset
+    Generating listers for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/listers
+    Generating informers for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/informers
+
 This script will create:
 
 * /pkg/api/<your_component>/v1/zz_generate.deepcopy.go - file that copies functions
 * /pkg/<your_component> - directory with boilerplate kubernetes code for developing a CRD 
 * The /pkg/<your_component>/client - more boilerplate
+
+The script uses the k8s.io code-generator to create a client set for your CRD in the /pkg/<crd_name>/client directory.
 
 ### Create a Controller for your CRD
 
