@@ -56,29 +56,6 @@ The script uses the k8s.io code-generator to create a client set for your CRD in
 
 ### Create a Controller for your CRD
 
-The Synopsys-Operator will use this Controller to create your CRD's resources.
-
-**Step 1 - Create a Controller**
-
-Copy these files from /pkg/template/ into /pkg/<crd_name>
-
-* crdinstaller.go - defines the spec
-* crdcontroller.go - keeps commands queued, manages logging, etc.
-* crdhandler.go -  interfaces with kube
-
-Edit these files by replacing "sample" and "Sample" with the name of your new crd.
-
-**Step 2 - Use Horizon to create resources to deploy**
-
-Edit the Deploy() function...
-
-Copy these files into /pkg/<your_component>
-
-* /pkg/template/deployer.go - 
-* /pkg/template/creater.go
-
-### Add your Controller to the Synopsys-Operator
-
 **Step 1 - Create Kubernetes Resources using Horizon**
 
 Update the SampleSpec for your resource at /api/<crd_name>/v1/types.go. This Spec can be populated with Yaml files and the values can be used to create your resources.
@@ -138,7 +115,9 @@ Edit the file to import <crd_name> instead of 'sample'.
 
 This file has a Kubernetes Controller with functions Run(), HasSynced(), runWorker(), and processNextItem().
 
-**Step 6 - Add your controller to the Synopsys-Operator**
+### Add your Controller to the Synopsys-Operator
+
+**Step 1 - Add your controller to Protoform**
 
 Edit /cmd/operator/run.go :
 
@@ -155,7 +134,7 @@ Add your Controller to protoform:
 
 The function Deploy(), from the protoform 'deployer', will call the Deploy() function of each Controller. The Controller's Deploy() function uses Horizon to add your Custom Resource Definition into the cluster.
 
-**Step 7 - Test with Synopsys-Operator**
+**Step 2 - Test with Synopsys-Operator**
 
 Push your changes to Github. This will cause a new master image of the Synopsys-Operator to be created with your CRD and Controller. 
 
