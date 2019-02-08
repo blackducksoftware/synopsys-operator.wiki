@@ -75,6 +75,8 @@ Copy these files into /pkg/<your_component>
 
 Update the SampleSpec for your resource at /api/<crd_name>/v1/types.go. This Spec can be populated with Yaml files and the values can be used to create your resources.
 
+Run /hack/update_crds.sh again.
+
 Create a file for each Kubernetes Resource.  
 Example: <crd_name>Pod.go for a Pod for your CRD. Look at pkg/sample/samplePod.go.
 
@@ -82,19 +84,21 @@ Within each file use the Horizon API to define the resources.
 
 **Step 2 - Create a CRD Installer for your CRD**
 
-Create the file crdinstaller.go
+Copy the file pkg/sample/crdinstaller.go into pkg/<crd_name>/crdinstaller.go
+
+Change sample to lowercase <crd_name> and Sample to capitalized <crd_name>.
 
 This file will contain a ProtoformControllerInterface.  
 /pkg/crds/controllers.go
 
     type ProtoformControllerInterface interface {
         CreateClientSet() error
-        Deploy() error
+        Deploy() error // Adds CRD to the Cluster
         PostDeploy()
-        CreateInformer()
+        CreateInformer() // Notifies your controller of an event to your CRD
         CreateQueue()
         AddInformerEventHandler()
-        CreateHandler()
+        CreateHandler() // Creates, Updates, and Deletes your CRD
         CreateController()
         Run()
         PostRun()
@@ -106,9 +110,11 @@ The Handler (see next step) calls functions in this file to Create, Delete, and 
 
 **Step 4 - Create a CRD Handler for your CRD**
 
-Create a file called crdhandler.go
+Copy the file pkg/sample/crdhandler.go into pkg/<crd_name>/crdhandler.go
 
-Create a HandlerInterface in this file.  
+Change sample to lowercase <crd_name> and Sample to capitalized <crd_name>.
+
+This file will container a HandlerInterface.  
 
     type HandlerInterface interface {
         ObjectCreated(obj interface{})
