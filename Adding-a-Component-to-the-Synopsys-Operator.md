@@ -137,7 +137,7 @@ This file defines a type (<crd_name>SpecConfig) that represents the Kubernetes R
 
 The components for your CRD will be added to the components list in the GetComponents() function.
 
-**Step 6 - Create components for your CRD's kubernetes resources **
+**Step 6 - Create components for your CRD's kubernetes resources**
 
 Update the Spec with data that you would like to use when creating your resource:  
 Update the <crd_name>Spec for your resource at /api/<crd_name>/v1/types.go.
