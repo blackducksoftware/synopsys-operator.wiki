@@ -56,18 +56,7 @@ The script uses the k8s.io code-generator to create a client set for your CRD in
 
 ### Create a Controller for your CRD
 
-**Step 1 - Create Kubernetes Resources using Horizon**
-
-Update the SampleSpec for your resource at /api/<crd_name>/v1/types.go. This Spec can be populated with Yaml files and the values can be used to create your resources.
-
-Run /hack/update_crds.sh again.
-
-Create a file for each Kubernetes Resource.  
-Example: <crd_name>Pod.go for a Pod for your CRD. Look at pkg/sample/samplePod.go.
-
-Within each file use the Horizon API to define the resources. 
-
-**Step 2 - Create a CRD Installer for your CRD**
+**Step 1 - Create a CRD Installer for your CRD**
 
 Copy the file pkg/sample/crdinstaller.go into pkg/<crd_name>/crdinstaller.go
 
@@ -89,7 +78,7 @@ This file will contain a ProtoformControllerInterface.
         PostRun()
     }
 
-**Step 3 - Create a CRD Controller for your CRD**
+**Step 2 - Create a CRD Controller for your CRD**
 
 Copy the file crdcontroller.go from /pkg/sample/crdcontroller.go into /<crd_name>/crdcontroller.go
 
@@ -97,7 +86,7 @@ Edit the file to import <crd_name> instead of 'sample'.
 
 This file has a Kubernetes Controller with functions Run(), HasSynced(), runWorker(), and processNextItem().
 
-**Step 4 - Create a CRD Handler for your CRD**
+**Step 3 - Create a CRD Handler for your CRD**
 
 Copy the file pkg/sample/crdhandler.go into pkg/<crd_name>/crdhandler.go
 
@@ -111,11 +100,40 @@ This file will container a HandlerInterface.
         ObjectUpdated(objOld, objNew interface{})
     }
 
-**Step 5 - Create a CRD Creater for your CRD**
+**Step 4 - Create a Creater for your CRD**
 
-The Handler calls functions in this file to Create, Delete, and Update your CRD resource.
+Copy /pkg/sample/samplecreater.go into /pkg/<crd_name>/<crd_name>creater.go
 
-Do this using Horizon. 
+Change sample to lowercase <crd_name> and Sample to capitalized <crd_name>.
+
+The Handler calls functions in this file to Create and Delete your CRD Resources.  
+This file will contain the following functions.
+
+    func New<crd_name>Creater()
+    func Create<crd_name>()
+    func Delete<crd_name>()
+
+Modify these functions to create your resources. We recommend using the Horizon API outlined in the next few steps.
+
+**Step 5 - Create a Creater for your CRD Resource**
+
+Copy /pkg/sample/sample.go into /pkg/<crd_name>/<crd_name>.go
+
+Change sample to lowercase <crd_name> and Sample to capitalized <crd_name>.
+
+The components for your CRD will be added to the components list in the GetComponents() function.
+
+**Step 6 - Create components for your CRD's kubernetes resources **
+
+Update the Spec with data you would like to use when creating your resource:  
+Update the <crd_name>Spec for your resource at /api/<crd_name>/v1/types.go. This Spec can be populated with Yaml files and the values can be used to create your resources.
+
+Run /hack/update_crds.sh again.
+
+Create a file for each Kubernetes Resource.  
+Example: <crd_name>deployment.go for a deployment for your CRD. Look at pkg/sample/sampledeployment.go.
+
+Add your components to GetComponents() in /pkg/<crd_name>/<crd_name>.go .
 
 ### Add your Controller to the Synopsys-Operator
 
