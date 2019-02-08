@@ -28,12 +28,12 @@ Copy these files into your CRD Directory
 
 Tree:  
     |-- <crd_name>  
-    |   |-- register.go  
-    |   |-- v1  
-    |       |-- doc.go  
-    |       |-- register.go  
-    |       |-- types.go  
-    |       |-- zz_generated.deepcopy.go  
+    |   |-- register.go  
+    |   |-- v1  
+    |       |-- doc.go  
+    |       |-- register.go  
+    |       |-- types.go  
+    |       |-- zz_generated.deepcopy.go  
 
 Edit each of these files by replacing "sample" with your lowercase CRD name and "Sample" with your Capitalized CRD name.
 
