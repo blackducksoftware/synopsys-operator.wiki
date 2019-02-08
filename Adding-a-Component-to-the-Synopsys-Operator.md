@@ -1,7 +1,7 @@
 ## Overview
-A Custom Resource Definition (CRD) allows you to create resources that kubernetes can recognize.
+A Custom Resource Definition (CRD) extends the Kubernetes API by allowing you to create your own resources that it will recognize.
 
-A Controller allows you to define custom functionality for when a CRD is created. For example, a Hub controller will create various pods when it sees a Hub CRD.
+A Controller allows you to define custom functionality for a CRD. For example, a Controller can create a deployment when a Custom Resource is created in the cluster.
 
 The Synopsys-Operator allows you to manage the Controllers for various CRDs. 
 
@@ -11,7 +11,7 @@ This guide will walk you through creating your own Controller and CRD for the Sy
 
 ### Create a CRD and CRD Client
 
-**Step 1 - Create CRD Directories in the Synopsys-Operator Repository**
+**Step 1 - Create a CRD Directory in the Synopsys-Operator Repository**
 
 Create the directory /pkg/api/<crd_name>
 
@@ -26,45 +26,54 @@ Copy these files into your CRD Directory
 * /pkg/api/sample/v1/types.go
 * /pkg/api/sample/register.go
 
-Edit these files by replacing "sample" with the lowercase CRD name. 
+    ├── <crd_name>
+    │   ├── register.go
+    │   └── v1
+    │       ├── doc.go
+    │       ├── register.go
+    │       ├── types.go
+    │       └── zz_generated.deepcopy.go
 
-Edit these files by replacing "Sample" with the Capitalized CRD name.
+Edit each of these files by replacing "sample" with your lowercase CRD name and "Sample" with your Capitalized CRD name.
 
 **Step 3 - Generate the CRD and CRD Client**
 
-Update the /hack/update-crds.sh to include the name and version of your new resource.  
-e.g.: We added "template" and "v1" to each array:
+Update the /hack/update-crds.sh to include the name and version of your CRD.  
+e.g.: We added "sample" and "v1":
 
     crds=( hub opssight alert sample <crd_name> )
-    crdVersions=( v2 v1 v1 v1 v1 )
+    crdVersions=( v2 v1 v1 v1 <crd_version> )
 
-Run the command $ ./update-crds.sh
+Run the command:  
+    $ ./update-crds.sh
 
+You should see the following output:  
     ...
     Generating deepcopy funcs
     Generating clientset for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/clientset
     Generating listers for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/listers
     Generating informers for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/informers
 
-This script will create:
+This update-crds.sh script will create:
 
-* /pkg/api/<your_component>/v1/zz_generate.deepcopy.go - file that copies functions
-* /pkg/<your_component> - directory with boilerplate kubernetes code for developing a CRD 
-* The /pkg/<your_component>/client - more boilerplate
+* /pkg/api/<crd_name>/v1/zz_generate.deepcopy.go
+* /pkg/<crd_name> 
+* The /pkg/<crd_name>/client
 
-The script uses the k8s.io code-generator to create a client set for your CRD in the /pkg/<crd_name>/client directory.
+The script uses the k8s.io code-generator to create a client set for your CRD in the /pkg/<crd_name>/client directory. The client set allows us to interact with the CRD.
+
+Congratulations! You now have your own Custom Resource Definition.
 
 ### Create a Controller for your CRD
 
-**Step 1 - Create a CRD Installer for your CRD**
+**Step 1 - Create a CRD Installer**
 
 Copy the file pkg/sample/crdinstaller.go into pkg/<crd_name>/crdinstaller.go
 
-Change sample to lowercase <crd_name> and Sample to capitalized <crd_name>.
+Edit the file by changing "sample" to lowercase <crd_name> and "Sample" to capitalized <crd_name>.
 
-This file will contain a ProtoformControllerInterface.  
-/pkg/crds/controllers.go
-
+This file contains a ProtoformControllerInterface.  
+/pkg/crds/controllers.go  
     type ProtoformControllerInterface interface {
         CreateClientSet() error
         Deploy() error // Adds CRD to the Cluster
@@ -78,19 +87,26 @@ This file will contain a ProtoformControllerInterface.
         PostRun()
     }
 
-**Step 2 - Create a CRD Controller for your CRD**
+This is what the Synopsys-Operator uses to manage the Controller and the CRD.
+
+**Step 2 - Create a CRD Controller**
 
 Copy the file crdcontroller.go from /pkg/sample/crdcontroller.go into /<crd_name>/crdcontroller.go
 
-Edit the file to import <crd_name> instead of 'sample'.
+Edit the file to import <crd_name> instead of "sample".
 
-This file has a Kubernetes Controller with functions Run(), HasSynced(), runWorker(), and processNextItem().
+This file has a Kubernetes Controller with following functions. It will use our Handler to manage events for your CRD.   
+Functions: 
+* Run() - creates informers to notify our controller of CRD events
+* HasSynced() - Checks if informers have synced
+* runWorker() - loop to process new events (items)
+* processNextItem() - processes an event by calling the Handler
 
-**Step 3 - Create a CRD Handler for your CRD**
+**Step 3 - Create a CRD Handler**
 
 Copy the file pkg/sample/crdhandler.go into pkg/<crd_name>/crdhandler.go
 
-Change sample to lowercase <crd_name> and Sample to capitalized <crd_name>.
+Edit the file by changing "sample" to lowercase <crd_name> and "Sample" to capitalized <crd_name>.
 
 This file will container a HandlerInterface.  
 
@@ -100,35 +116,41 @@ This file will container a HandlerInterface.
         ObjectUpdated(objOld, objNew interface{})
     }
 
-**Step 4 - Create a Creater for your CRD**
+The HandlerInterface defines what to do when your CRD is Created, Deleted, or Updated such as creating/deleting kubernetes resources and changing the state of those resources.
+
+We will use the Handler's functions to create/delete resources using a Creater type (see next step). 
+
+**Step 4 - Create a Creater**
 
 Copy /pkg/sample/samplecreater.go into /pkg/<crd_name>/<crd_name>creater.go
 
-Change sample to lowercase <crd_name> and Sample to capitalized <crd_name>.
+Change "sample" to lowercase <crd_name> and "Sample" to capitalized <crd_name>.
 
-The Handler calls functions in this file to Create and Delete your CRD Resources.  
 This file will contain the following functions.
 
     func New<crd_name>Creater()
     func Create<crd_name>()
     func Delete<crd_name>()
 
-Modify these functions to create your resources. We recommend using the Horizon API outlined in the next few steps.
+Create<crd_name>() deploys resources into the cluster.  
+Delete<crd_name>() deletes resources from the cluster. 
 
-**Step 5 - Create a Creater for your CRD Resource**
+**Step 5 - Create a Type for your CRD**
 
 Copy /pkg/sample/sample.go into /pkg/<crd_name>/<crd_name>.go
 
 Change sample to lowercase <crd_name> and Sample to capitalized <crd_name>.
 
+This file defines a type (<crd_name>SpecConfig) that represents the Kubernetes Resources of your CRD.
+
 The components for your CRD will be added to the components list in the GetComponents() function.
 
 **Step 6 - Create components for your CRD's kubernetes resources **
 
-Update the Spec with data you would like to use when creating your resource:  
-Update the <crd_name>Spec for your resource at /api/<crd_name>/v1/types.go. This Spec can be populated with Yaml files and the values can be used to create your resources.
+Update the Spec with data that you would like to use when creating your resource:  
+Update the <crd_name>Spec for your resource at /api/<crd_name>/v1/types.go.
 
-Run /hack/update_crds.sh again.
+Run /hack/update_crds.sh again to update your CRD client with the changes.
 
 Create a file for each Kubernetes Resource.  
 Example: <crd_name>deployment.go for a deployment for your CRD. Look at pkg/sample/sampledeployment.go.
