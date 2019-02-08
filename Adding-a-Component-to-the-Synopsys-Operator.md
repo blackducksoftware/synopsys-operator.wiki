@@ -26,15 +26,6 @@ Copy these files into your CRD Directory
 * /pkg/api/sample/v1/types.go
 * /pkg/api/sample/register.go
 
-Tree:  
-    |-- <crd_name>  
-    |   |-- register.go  
-    |   |-- v1  
-    |       |-- doc.go  
-    |       |-- register.go  
-    |       |-- types.go  
-    |       |-- zz_generated.deepcopy.go  
-
 Edit each of these files by replacing "sample" with your lowercase CRD name and "Sample" with your Capitalized CRD name.
 
 **Step 3 - Generate the CRD and CRD Client**
