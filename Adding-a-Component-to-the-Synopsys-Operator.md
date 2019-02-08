@@ -89,9 +89,13 @@ This file will contain a ProtoformControllerInterface.
         PostRun()
     }
 
-**Step 3 - Create a CRD Creater for your CRD**
+**Step 3 - Create a CRD Controller for your CRD**
 
-The Handler (see next step) calls functions in this file to Create, Delete, and Update your CRD resource.
+Copy the file crdcontroller.go from /pkg/sample/crdcontroller.go into /<crd_name>/crdcontroller.go
+
+Edit the file to import <crd_name> instead of 'sample'.
+
+This file has a Kubernetes Controller with functions Run(), HasSynced(), runWorker(), and processNextItem().
 
 **Step 4 - Create a CRD Handler for your CRD**
 
@@ -107,13 +111,11 @@ This file will container a HandlerInterface.
         ObjectUpdated(objOld, objNew interface{})
     }
 
-**Step 5 - Create a CRD Controller for your CRD**
+**Step 5 - Create a CRD Creater for your CRD**
 
-Copy the file crdcontroller.go from /pkg/sample/crdcontroller.go into /<crd_name>/crdcontroller.go
+The Handler calls functions in this file to Create, Delete, and Update your CRD resource.
 
-Edit the file to import <crd_name> instead of 'sample'.
-
-This file has a Kubernetes Controller with functions Run(), HasSynced(), runWorker(), and processNextItem().
+Do this using Horizon. 
 
 ### Add your Controller to the Synopsys-Operator
 
