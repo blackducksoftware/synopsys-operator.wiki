@@ -97,7 +97,7 @@ This is the full filename to the configuration file that contains your Docker au
 
 You can now initiate your custom installation with the following command:
 ```
-./install.sh --namespace <arg> --image <arg> --docker-config <arg> 
+./install.sh --namespace <arg> --synopsys-operator-image <arg> --docker-config <arg> 
 ```
 
 **Note:** During the Synopsys Operator installation: 
