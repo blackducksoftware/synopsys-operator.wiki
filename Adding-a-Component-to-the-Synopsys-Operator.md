@@ -7,17 +7,28 @@ The Synopsys-Operator allows you to manage the Controllers for various CRDs.
 
 This guide will walk you through creating your own Controller and CRD for the Synopsys-Operator. 
 
-## Quick Start
+## Quick Guide
 
 Run the generate-crd.sh script
 
-    ./generate-crd.sh <crd_name>
+    ./generate-crd.sh <crd_name> <crd_version>
 
-Modify <crd_name>deployment.go to create your own horizon components. 
+Modify cmd/operator/run.go to add your CRD's controller to the Synopsys-Operator. Add the following code snippet:   
 
-Modify <crd_name>.go to add your components to the ComponentsList. 
+    ...
+    <crd_name>Controller := sample.NewCRDInstaller(deployer.Config, deployer.KubeConfig, deployer.KubeClientSet, bdutil.Get<Crd_name>DefaultValue(), stopCh)
+    deployer.AddController(<crd_name>Controller)
+    ...
 
-## Guide
+Create new files and/or modify <crd_name>deployment.go to create your own horizon components. 
+
+Modify GetComponents() in <crd_name>.go to add your horizon components to the ComponentList. 
+
+Create a new image for the Synopsys-Operator (pushing to Github will generate one).
+
+Modify the "Image" field in /install/common/default-values.json to point to the new image.
+
+## Complete Guide
 
 ### Create a CRD and CRD Client
 
