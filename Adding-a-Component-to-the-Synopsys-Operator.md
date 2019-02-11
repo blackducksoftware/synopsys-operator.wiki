@@ -7,6 +7,16 @@ The Synopsys-Operator allows you to manage the Controllers for various CRDs.
 
 This guide will walk you through creating your own Controller and CRD for the Synopsys-Operator. 
 
+## Quick Start
+
+Run the generate-crd.sh script
+
+    ./generate-crd.sh <crd_name>
+
+Modify <crd_name>deployment.go to create your own horizon components. 
+
+Modify <crd_name>.go to add your components to the ComponentsList. 
+
 ## Guide
 
 ### Create a CRD and CRD Client
