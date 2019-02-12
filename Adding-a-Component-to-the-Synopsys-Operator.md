@@ -28,6 +28,8 @@ Create a new image for the Synopsys-Operator (pushing to Github will generate on
 
 Modify the "Image" field in /install/common/default-values.json to point to the new image.
 
+Add removing your CRD to the Synopsys-Operator cleanup scripts. Add 'oc delete crd samples.synopsys.com' to install/openshift/cleanup.sh and 'kubectl delete crd samples.synopsys.com' to install/kube/cleanup.sh.
+
 ## Complete Guide
 
 ### Create a CRD and CRD Client
@@ -211,8 +213,15 @@ The spec field is based on your CRD's spec that you created earlier. Go to pkg/a
 
 **Step 5 - Create Your CRD with the Synopsys-Operator**
 
-
 Execute $oc/kubectl create -f <crd_name>.json
 
 After executing $oc/kubectl get <crd_name>  you should see your CRD in the list of resources.
+
+**Step 6 - Let the Synopsys-Operator Clean Up**
+
+Make sure you allow the Synopsys-Operator to clean up after itself. 
+
+Add removing your CRD to the Synopsys-Operator cleanup scripts:  
+* Add 'oc delete crd samples.synopsys.com' to install/openshift/cleanup.sh
+* Add 'kubectl delete crd samples.synopsys.com' to install/kube/cleanup.sh  
  
