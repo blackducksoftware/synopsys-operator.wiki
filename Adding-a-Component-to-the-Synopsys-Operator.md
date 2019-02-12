@@ -189,10 +189,30 @@ Add your Controller to protoform:
 
 The function Deploy(), from the protoform 'deployer', will call the Deploy() function of each Controller. The Controller's Deploy() function uses Horizon to add your Custom Resource Definition into the cluster.
 
-**Step 2 - Test with Synopsys-Operator**
+**Step 2 - Create a New Build of the Synopsys-Operator**
 
 Push your changes to Github. This will cause a new master image of the Synopsys-Operator to be created with your CRD and Controller. 
 
-Create a Synopsys-Operator in your cluster with the new image.
+Modify the "Image" field in /install/common/default-values.json to point to the new image.
+
+**Step 3 - Deploy the Synopsys-Operator into your cluster**
+
+Run the script /install/(kube/openshift)/install.sh
 
 Wait for the pods to be 'Running'. Then, try the command $ kubectl get <crd_name> . You should see that the cluster appears to recognize the name of your resource. Since you have not created any yet, there should be no resources found. 
+
+**Step 4 - Create a Yaml/Json for Your CRD**
+
+Copy /examples/sample.json
+
+Fill out the kubernetes parameters: apiVersion, kind, metadata.
+
+The spec field is based on your CRD's spec that you created earlier. Go to pkg/api/<crd_name>/v1/types.go. Model the format of the struct <Crd_name>Spec. 
+
+**Step 5 - Create Your CRD with the Synopsys-Operator**
+
+
+Execute $oc/kubectl create -f <crd_name>.json
+
+After executing $oc/kubectl get <crd_name>  you should see your CRD in the list of resources.
+ 
