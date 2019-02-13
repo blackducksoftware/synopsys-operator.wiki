@@ -63,11 +63,12 @@ Run the command:
     $ ./update-crds.sh
 
 You should see the following output:  
-    ...
-    Generating deepcopy funcs
-    Generating clientset for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/clientset
-    Generating listers for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/listers
-    Generating informers for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/informers
+
+    ...  
+    Generating deepcopy funcs  
+    Generating clientset for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/clientset  
+    Generating listers for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/listers  
+    Generating informers for <crd_name>:v1 at github.com/blackducksoftware/synopsys-operator/pkg/<crd_name>/client/informers  
 
 This update-crds.sh script will create:
 
