@@ -4,7 +4,9 @@ This document describes how to install the Synopsys Operator. Once installed in 
 
 ## Prerequisites
 
-Synopsys Operator supports Kubernetes and OpenShift. See the [[Release Notes]] for which versions are supported.
+Synopsys Operator supports Kubernetes and OpenShift. The following versions are supported:
+* Kubernetes 1.9.1 - 1.13
+* OpenShift 3.6 - 3.10
 
 It is required that either `kubectl` or `oc` be set up and configured properly.
 
