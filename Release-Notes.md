@@ -8,6 +8,7 @@
 * Improved flexibility in specifying Black Duck registration keys (licenses)
 * Allows OpsSight Connector to communicate with Black Duck instances outside the cluster
 * Adds support for Kubernetes 1.13
+* Allows installing OpsSight in CRI-O environments
 
 ## Version 2018.12.0
 * Initial version of Synopsys Operator
