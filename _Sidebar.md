@@ -15,4 +15,4 @@
 
 ## Development
 - [[Modifying CRDs]]
-- [[Adding a Component to the Synopsys Operator]]
+- [[Adding a Component to Synopsys Operator]]
