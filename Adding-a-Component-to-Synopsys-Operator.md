@@ -1,6 +1,6 @@
 ## Overview
 
-This guide will walk you through creating your own Controller and Custom Resource Definition (CRD) for the Synopsys-Operator. 
+This guide will walk you through creating your own Controller and Custom Resource Definition (CRD) for Synopsys Operator. 
 
 A CRD extends the Kubernetes API by allowing you to create your own resources. The CRD can contain custom metadata.
 
@@ -13,7 +13,7 @@ A Controller allows you to define custom functionality for a CRD. The Controller
 Run the Command:  
 `./hack/generate-crd.sh <crd_name> <crd_version>`
 
-**Step 2 - Add Your Controller to the Synopsys-Operator**
+**Step 2 - Add Your Controller to Synopsys Operator**
 
 Open cmd/operator/run.go and add the following code snippet:   
 
@@ -28,13 +28,13 @@ Create new files and/or modify <crd_name>deployment.go to create your own horizo
 
 Modify GetComponents() in <crd_name>.go to add your horizon components to the ComponentList. 
 
-**Step 4 - Deploy the Synopsys-Operator to Your Cluster**
+**Step 4 - Deploy Synopsys Operator to Your Cluster**
 
-Create a new image for the Synopsys-Operator (pushing to Github will generate one).
+Create a new image for Synopsys Operator (pushing to Github will generate one).
 
 Modify the "Image" field in /install/common/default-values.json to point to the new image.
 
-Add removing your CRD to the Synopsys-Operator cleanup scripts   
+Add removing your CRD to Synopsys Operator cleanup scripts   
 * Add 'oc delete crd samples.synopsys.com' to install/openshift/cleanup.sh 
 * Add 'kubectl delete crd samples.synopsys.com' to install/kube/cleanup.sh
 
@@ -45,7 +45,7 @@ Run the command:
 
 ### Step 1 - Create a CRD and CRD Client
 
-**Step 1.1 - Create a Directory for the CRD in the Synopsys-Operator Repository**
+**Step 1.1 - Create a Directory for the CRD in Synopsys Operator Repository**
 
 Create the directory /pkg/api/<crd_name>
 
@@ -106,7 +106,7 @@ This file contains a ProtoformControllerInterface.
         PostRun()
     }
 
-This is what the Synopsys-Operator uses to manage it's Controller.
+This is what Synopsys Operator uses to manage its Controller.
 
 **Step 2.2 - Create a CRD Controller**
 
@@ -173,7 +173,7 @@ Example: <crd_name>deployment.go for a deployment.
 
 Add each component to GetComponents() in /pkg/<crd_name>/<crd_name>.go .
 
-### Step 3 - Add your Controller to the Synopsys-Operator
+### Step 3 - Add your Controller to Synopsys Operator
 
 **Step 3.1 - Add your controller to Protoform**
 
@@ -193,13 +193,13 @@ Add your Controller to runProtoform():
 Note:  
 The function deployer.Deploy() at the bottom of runProtoform() is a protoform 'deployer'. It will call the Deploy() function of each Controller which uses Horizon to add your CRD (not its Kubernetes Resources) into the cluster.
 
-**Step 3.2 - Create a New Build of the Synopsys-Operator**
+**Step 3.2 - Create a New Build of Synopsys Operator**
 
-Push your changes to Github. This will cause a new branch-image of the Synopsys-Operator to be created with your CRD and Controller. 
+Push your changes to Github. This will cause a new branch-image of Synopsys Operator to be created with your CRD and Controller. 
 
 Modify the "Image" field in /install/common/default-values.json to point to the new image.
 
-**Step 3.3 - Deploy the Synopsys-Operator into your cluster**
+**Step 3.3 - Deploy Synopsys Operator into your cluster**
 
 Run the Command:  
 `$ ./install/(kube/openshift)/install.sh`
@@ -207,26 +207,26 @@ Run the Command:
 Try the command: `$ kubectl get <crd_name>`  
 You should see that the cluster recognizes the name of your CRD. Since you have not created any yet, there should be no resources found. 
 
-**Step 3.4 - Create a Yaml/Json for Your CRD**
+**Step 3.4 - Create a YAML/JSON for Your CRD**
 
 Copy /examples/sample.json
 
-Fill out the kubernetes parameters: apiVersion, kind, metadata.
+Fill out the Kubernetes parameters: apiVersion, kind, metadata.
 
 The spec field is based on your CRD's spec that you created earlier. Go to pkg/api/<crd_name>/v1/types.go. Model the format of the struct <Crd_name>Spec. 
 
-**Step 3.5 - Create Your CRD with the Synopsys-Operator**
+**Step 3.5 - Create Your CRD with Synopsys Operator**
 
 Run the Command:  
 `$ oc/kubectl create -f <crd_name>.json`
 
 After executing '$ $oc/kubectl get <crd_name>`  you should see your CRD in the list of resources.
 
-**Step 3.6 - Let the Synopsys-Operator Clean Up**
+**Step 3.6 - Let Synopsys Operator Clean Up**
 
-Make sure you allow the Synopsys-Operator to clean up after itself. 
+Make sure you allow Synopsys Operator to clean up after itself. 
 
-Add the ability to remove your CRD to the Synopsys-Operator cleanup scripts:  
+Add the ability to remove your CRD to Synopsys Operator cleanup scripts:  
 * Add 'oc delete crd samples.synopsys.com' to install/openshift/cleanup.sh
 * Add 'kubectl delete crd samples.synopsys.com' to install/kube/cleanup.sh  
  
