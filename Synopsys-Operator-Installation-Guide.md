@@ -124,7 +124,7 @@ See the [[Usage Guide]] to learn more about how to use Synopsys Operator.
 
 To delete Synopsys Operator, it is best to run the "cleanup.sh" script that is contained in the Synopsys Operator installation bundle you previously downloaded.  To find the script, change directories with the command:
   ```
-  cd synopsys-operator-2019.1./install/<kube|openshift>
+  cd synopsys-operator-2019.1.0/install/<kube|openshift>
   ```
 You must provide the namespace where Synopsys Operator is installed. This script will delete all the namespace, CRDs, cluster roles, etc, that are associated with Operator.
 
