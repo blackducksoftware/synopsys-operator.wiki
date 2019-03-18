@@ -22,8 +22,7 @@ The user running the installation must be able to create service accounts with i
 
 * Uncompress and un-tar the downloaded file:
   ```
-  gunzip 2019.1.0.tar.gz
-  tar -xvf 2019.1.0.tar
+  tar -xvf 2019.1.0.tar.gz
   ```
 
 * cd to the directory that corresponds to your cluster type:
