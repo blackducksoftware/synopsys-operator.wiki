@@ -1,0 +1,156 @@
+# Overview
+
+Synopsysctl is a command line tool for interacting with Synopsys Resources in Kubernetes/Openshift.
+
+Main Functionality
+* Deploy the Synosys-Operator into your cluster
+* Destroy the Synopsys-Operator from your cluster
+* Create Synopsys Resource
+* Update Synopsys Resources and the Operator itself
+
+Contents
+* [Basic Syntax](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#basic-syntax)
+* [Downloading the Synopsysctl Binary](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#downloading-the-synopsysctl-binary)
+* [Quick Start](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#quick-start)
+* [Examples: Common Operations](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#examples-common-operations)
+
+***
+
+# Basic Syntax
+
+    $ ./synopsysctl [COMMAND] [RESOURCE] [sub_command] [NAMESPACE] [flags]
+
+* `COMMAND` : The main command you want synopsysctl to execute
+* `RESOURCE` : The type of Synopsys Resource to apply the command ot
+* `sub_command` : Additional commands specific to a Synopsys Resource
+* `NAMESPACE` : The Namespace of the Synopsys Resource
+* `flags` : Optional flags to configure a command
+
+***
+
+# Downloading the Synopsysctl Binary
+
+To Do...
+
+***
+
+# Quick Start
+
+### 1. Download the Synopsysctl Binary
+
+Refer to the documentation above. 
+
+### 2. Log Into Your Cluster
+
+Make sure your kubeconfig is pointing to your cluster by logging in. 
+
+`$ minikube start` will automatically do this for you.
+
+### 3. Deploy the Synopsys-Operator
+
+`$ ./synopsysctl deploy`
+
+### 4. Create a Resource
+
+`$ ./synopsysctl create blackduck myBlackDuck`
+
+***
+
+# Examples: Common Operations 
+
+## Useful Commands for the Synospys-Operator
+
+```
+# Deploying the Synopsys-Operator
+$ ./synopsysctl deploy
+
+# Removing the Synopsys-Operator
+$ ./synopsysctl destroy
+
+# Updating the Synopsys-Operator
+$ ./synopsysctl update operator --synopsys-operator-image=NEW_IMAGE
+```
+
+## Useful Commands for BlackDuck
+
+```
+# Creating a BlackDuck
+$ ./synopsysctl create blackduck myBlackDuck
+
+# Dry Run Creation of BlackDuck - Prints Config to Terminal (Doesn't Deploy)
+$ ./synopsysctl create blackduck myBlackDuck --mock
+
+# Configuring BlackDuck When Deploying
+$ ./synopsysctl create blackduck myBlackDuck --version="2019.2.2"
+
+# Removing a BlackDuck
+$ ./synopsysctl delete blackduck myBlackDuck
+
+# Listing BlackDucks in Your Cluster
+$ ./syopsysctl get blackducks
+
+# Updating a BlackDuck
+$ ./synopsysctl update blackduck myBlackDuck --size="large"
+
+# Editing a BlackDuck (Caution: Similar to root privileges, can harm your resource)
+$ ./synopsysctl edit blackduck myBlackDuck --external-postgres-admin="admin"
+
+# Get Information About a BlackDuck
+$ ./synopsysctl describe blackduck myBlackDuck
+```
+
+## Useful Commands for OpsSight
+
+```
+# Creating an OpsSight
+$ ./synopsysctl create opssight myOpsSight
+
+# Dry Run Creation of OpsSight - Prints Config to Terminal (Doesn't Deploy)
+$ ./synopsysctl create opssight myOpsSight --mock
+
+# Configuring OpsSight When Deploying
+$ ./synopsysctl create opssight myOpsSight --blackduck-max-count=1
+
+# Removing an OpsSight
+$ ./synopsysctl delete opssight myOpsSight
+
+# Listing OpsSights in Your Cluster
+$ ./syopsysctl get opssights
+
+# Updating an OpsSight
+$ ./synopsysctl update opssight myOpsSight --defaultcpu="5M"
+
+# Editing an OpsSight (Caution: Similar to root privileges, can harm your resource)
+$ ./synopsysctl edit opssight myOpsSight --perceptor-name="myPerceptor"
+
+# Get Information About an OpsSight
+$ ./synopsysctl describe opssight myOpsSight
+```
+
+## Useful Commands for Alert
+
+```
+# Creating an Alert
+$ ./synopsysctl create alert myAlert
+
+# Dry Run Creation of Alert - Prints Config to Terminal (Doesn't Deploy)
+$ ./synopsysctl create alert myAlert --mock
+
+# Configuring Alert When Deploying
+$ ./synopsysctl create alert myAlert --port=8443
+
+# Removing an Alert
+$ ./synopsysctl delete alert myAlert
+
+# Listing Alerts in Your Cluster
+$ ./syopsysctl get alerts
+
+# Updating an Alert
+$ ./synopsysctl update alert myAlert --persistent-storage=true
+
+# Editing a Alert (Caution: Similar to root privileges, can harm your resource)
+$ ./synopsysctl edit alert myAlert --expose-service="OPENSHIFT"
+
+# Get Information About a Alert
+$ ./synopsysctl describe alert myAlert
+```
