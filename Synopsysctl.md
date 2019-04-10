@@ -10,10 +10,10 @@ Synopsysctl is a command line tool that leverages the Synopsys-Operator to manag
 * Get information about Synopsys Resources
 
 **Contents**
-* [Basic Syntax](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#basic-syntax)
-* [Downloading the Synopsysctl Binary](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#downloading-the-synopsysctl-binary)
-* [Quick Start](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#quick-start)
-* [Examples: Common Operations](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#examples-common-operations)
+* [Basic Syntax](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#basic-syntax)
+* [Downloading the Synopsysctl Binary](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#downloading-the-synopsysctl-binary)
+* [Quick Start](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#quick-start)
+* [Examples: Common Operations](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#examples-common-operations)
 
 ***
 
@@ -39,7 +39,7 @@ To Do...
 
 ### 1. Download the Synopsysctl Binary
 
-Refer to the documentation [above](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl/_edit#downloading-the-synopsysctl-binary). 
+Refer to the documentation [above](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#downloading-the-synopsysctl-binary). 
 
 ### 2. Log Into Your Cluster
 
