@@ -1,14 +1,15 @@
 # Overview
 
-Synopsysctl is a command line tool for interacting with Synopsys Resources in Kubernetes/Openshift.
+Synopsysctl is a command line tool that leverages the Synopsys-Operator to manage Synopsys Resources in Kubernetes/Openshift.
 
-Main Functionality
-* Deploy the Synosys-Operator into your cluster
-* Destroy the Synopsys-Operator from your cluster
-* Create Synopsys Resource
-* Update Synopsys Resources and the Operator itself
+**Main Functionality**
+* Deploy and destroy the Synosys-Operator in your cluster
+* Update the Synopsys-Operator
+* Create and delete Synopsys Resources
+* Update Synopsys Resources
+* Get information about Synopsys Resources
 
-Contents
+**Contents**
 * [Basic Syntax](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#basic-syntax)
 * [Downloading the Synopsysctl Binary](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#downloading-the-synopsysctl-binary)
 * [Quick Start](https://github.com/blackducksoftware/synopsys-operator/wiki/_new#quick-start)
@@ -38,7 +39,7 @@ To Do...
 
 ### 1. Download the Synopsysctl Binary
 
-Refer to the documentation above. 
+Refer to the documentation [above](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl/_edit#downloading-the-synopsysctl-binary). 
 
 ### 2. Log Into Your Cluster
 
@@ -148,9 +149,9 @@ $ ./syopsysctl get alerts
 # Updating an Alert
 $ ./synopsysctl update alert myAlert --persistent-storage=true
 
-# Editing a Alert (Caution: Similar to root privileges, can harm your resource)
+# Editing an Alert (Caution: Similar to root privileges, can harm your resource)
 $ ./synopsysctl edit alert myAlert --expose-service="OPENSHIFT"
 
-# Get Information About a Alert
+# Get Information About an Alert
 $ ./synopsysctl describe alert myAlert
 ```
