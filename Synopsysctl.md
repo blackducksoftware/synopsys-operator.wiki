@@ -49,7 +49,15 @@ Make sure your kubeconfig is pointing to your cluster by logging in.
 
 ### 3. Deploy the Synopsys-Operator
 
+#### Exposing UI:
+`$ ./synopsysctl deploy -e=LOADBALANCER`
+
+#### Without exposing UI
 `$ ./synopsysctl deploy`
+
+#### Other options
+`$ ./synopsysctl deploy --help` will show all the flags you can deploy with.
+
 
 ### 4. Create a Resource
 
