@@ -77,7 +77,7 @@ $ ./synopsysctl deploy
 $ ./synopsysctl destroy
 
 # Updating the Synopsys-Operator
-$ ./synopsysctl update operator --synopsys-operator-image=NEW_IMAGE
+$ ./synopsysctl update operator -i=NEW_IMAGE
 ```
 
 ## Useful Commands for BlackDuck
