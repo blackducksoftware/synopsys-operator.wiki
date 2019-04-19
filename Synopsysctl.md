@@ -1,20 +1,22 @@
 # Overview
 
-Synopsysctl is a command line tool that leverages the Synopsys-Operator to manage Synopsys Resources in Kubernetes/Openshift.
+Synopsysctl is a command line tool that leverages the `synopsys-operator` to manage Synopsys Resources in Kubernetes and/or Openshift.
+
+Most users will work with the `synopsys-operator` using the `synopsysctl` CLI tool. That tool is downloaded from the GitHub Releases page for the `synopsys-operator` (https://github.com/blackducksoftware/synopsys-operator/releases).
 
 **Main Functionality**
-* Deploy and destroy the Synosys-Operator in your cluster
-* Update the Synopsys-Operator
+* Deploy and destroy the `synosys-operator` in your cluster
+* Update the `synosys-operator`
 * Create and delete Synopsys Resources
 * Update Synopsys Resources
 * Get information about Synopsys Resources
 
 **Contents**
 * [Basic Syntax](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#basic-syntax)
-* [Downloading the Synopsysctl Binary](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#downloading-the-synopsysctl-binary)
+* [Downloading the `synopsysctl` Binary](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#downloading-the-synopsysctl-binary)
 * [Quick Start](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#quick-start)
 * [Examples: Common Operations](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#examples-common-operations)
-* [Trouble Shooting](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#trouble-shooting)
+* [Troubleshooting](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#troubleshooting)
 
 ***
 
@@ -167,7 +169,7 @@ $ ./synopsysctl describe alert myAlert
 
 ***
 
-# Trouble Shooting
+# Troubleshooting
 
 ## Wrong Kubectl Version
 
