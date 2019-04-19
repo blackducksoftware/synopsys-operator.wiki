@@ -14,6 +14,7 @@ Synopsysctl is a command line tool that leverages the Synopsys-Operator to manag
 * [Downloading the Synopsysctl Binary](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#downloading-the-synopsysctl-binary)
 * [Quick Start](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#quick-start)
 * [Examples: Common Operations](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#examples-common-operations)
+* [Trouble Shooting](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#trouble-shooting)
 
 ***
 
@@ -163,3 +164,16 @@ $ ./synopsysctl edit alert myAlert --expose-service="OPENSHIFT"
 # Get Information About an Alert
 $ ./synopsysctl describe alert myAlert
 ```
+
+***
+
+# Trouble Shooting
+
+## Wrong Kubectl Version
+
+Error Message: fork/exec /usr/local/bin/kubectl: exec format error
+
+Synopsysctl uses `kubectl` or `oc` for some functionality. If the wrong version of `kubectl` or `oc` is being used then this can lead to issues executing commands. A common situation that this occurs is when using kipp's `kubectl`.
+
+
+
