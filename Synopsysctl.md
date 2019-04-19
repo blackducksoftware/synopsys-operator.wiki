@@ -36,7 +36,7 @@ Use the following syntax to run **`synopsysctl`** commands from your terminal wi
 
 ***
 
-# Downloading the Synopsysctl Binary
+# Downloading the **`synopsysctl`** Binary
 
 Get the latest release from this repo's [GitHub Releases](https://github.com/blackducksoftware/synopsys-operator/releases)
 
@@ -44,17 +44,17 @@ Get the latest release from this repo's [GitHub Releases](https://github.com/bla
 
 # Quick Start
 
-### 1. Download the Synopsysctl Binary
+### 1. Download the **`synopsysctl`** binary
 
 Refer to the documentation [above](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#downloading-the-synopsysctl-binary). 
 
-### 2. Log Into Your Cluster
+### 2. Log into your cluster
 
 Make sure your kubeconfig is pointing to your cluster by logging in. 
 
-`$ minikube start` will automatically do this for you.
+`$ minikube start` will automatically do this for you for your local cluster.
 
-### 3. Deploy the Synopsys-Operator
+### 3. Deploy the synopsys-operator
 
 #### Exposing UI:
 `$ ./synopsysctl deploy -e=LOADBALANCER`
@@ -74,16 +74,16 @@ Make sure your kubeconfig is pointing to your cluster by logging in.
 
 # Examples: Common Operations 
 
-## Useful Commands for the Synospys-Operator
+## Useful Commands for the synospys-operator
 
 ```
-# Deploying the Synopsys-Operator
+# Deploying the synopsys-operator
 $ ./synopsysctl deploy
 
-# Removing the Synopsys-Operator
+# Removing the synopsys-operator
 $ ./synopsysctl destroy
 
-# Updating the Synopsys-Operator
+# Updating the synopsys-operator
 $ ./synopsysctl update operator -i=NEW_IMAGE
 ```
 
@@ -93,16 +93,16 @@ $ ./synopsysctl update operator -i=NEW_IMAGE
 # Creating a BlackDuck
 $ ./synopsysctl create blackduck myBlackDuck
 
-# Dry Run Creation of BlackDuck - Prints Config to Terminal (Doesn't Deploy)
+# Mock creation of BlackDuck - prints config to terminal (doesn't deploy)
 $ ./synopsysctl create blackduck myBlackDuck --mock
 
-# Configuring BlackDuck When Deploying
+# Configuring BlackDuck when deploying
 $ ./synopsysctl create blackduck myBlackDuck --version="2019.2.2"
 
 # Removing a BlackDuck
 $ ./synopsysctl delete blackduck myBlackDuck
 
-# Listing BlackDucks in Your Cluster
+# Listing BlackDucks in your cluster
 $ ./syopsysctl get blackducks
 
 # Updating a BlackDuck
@@ -111,7 +111,7 @@ $ ./synopsysctl update blackduck myBlackDuck --size="large"
 # Editing a BlackDuck (Caution: Similar to root privileges, can harm your resource)
 $ ./synopsysctl edit blackduck myBlackDuck --external-postgres-admin="admin"
 
-# Get Information About a BlackDuck
+# Get information about a BlackDuck
 $ ./synopsysctl describe blackduck myBlackDuck
 ```
 
@@ -121,25 +121,25 @@ $ ./synopsysctl describe blackduck myBlackDuck
 # Creating an OpsSight
 $ ./synopsysctl create opssight myOpsSight
 
-# Dry Run Creation of OpsSight - Prints Config to Terminal (Doesn't Deploy)
+# Mock creation of OpsSight - prints config to terminal (doesn't deploy)
 $ ./synopsysctl create opssight myOpsSight --mock
 
-# Configuring OpsSight When Deploying
+# Configuring OpsSight when deploying
 $ ./synopsysctl create opssight myOpsSight --blackduck-max-count=1
 
 # Removing an OpsSight
 $ ./synopsysctl delete opssight myOpsSight
 
-# Listing OpsSights in Your Cluster
+# Listing OpsSights in your cluster
 $ ./syopsysctl get opssights
 
 # Updating an OpsSight
 $ ./synopsysctl update opssight myOpsSight --defaultcpu="5M"
 
-# Editing an OpsSight (Caution: Similar to root privileges, can harm your resource)
+# Editing an OpsSight (Caution: similar to root privileges, can harm your resource)
 $ ./synopsysctl edit opssight myOpsSight --perceptor-name="myPerceptor"
 
-# Get Information About an OpsSight
+# Get information about an OpsSight
 $ ./synopsysctl describe opssight myOpsSight
 ```
 
@@ -149,25 +149,25 @@ $ ./synopsysctl describe opssight myOpsSight
 # Creating an Alert
 $ ./synopsysctl create alert myAlert
 
-# Dry Run Creation of Alert - Prints Config to Terminal (Doesn't Deploy)
+# Mock creation of Alert - prints config to terminal (doesn't deploy)
 $ ./synopsysctl create alert myAlert --mock
 
-# Configuring Alert When Deploying
+# Configuring Alert when deploying
 $ ./synopsysctl create alert myAlert --port=8443
 
 # Removing an Alert
 $ ./synopsysctl delete alert myAlert
 
-# Listing Alerts in Your Cluster
+# Listing alerts in Your cluster
 $ ./syopsysctl get alerts
 
 # Updating an Alert
 $ ./synopsysctl update alert myAlert --persistent-storage=true
 
-# Editing an Alert (Caution: Similar to root privileges, can harm your resource)
+# Editing an Alert (Caution: similar to root privileges, can harm your resource)
 $ ./synopsysctl edit alert myAlert --expose-service="OPENSHIFT"
 
-# Get Information About an Alert
+# Get information about an Alert
 $ ./synopsysctl describe alert myAlert
 ```
 
@@ -180,6 +180,3 @@ $ ./synopsysctl describe alert myAlert
 Error Message: fork/exec /usr/local/bin/kubectl: exec format error
 
 Synopsysctl uses `kubectl` or `oc` for some functionality. If the wrong version of `kubectl` or `oc` is being used then this can lead to issues executing commands. A common situation that this occurs is when using kipp's `kubectl`.
-
-
-
