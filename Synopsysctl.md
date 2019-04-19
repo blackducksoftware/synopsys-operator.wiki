@@ -29,7 +29,9 @@ Use the following syntax to run **`synopsysctl`** commands from your terminal wi
     $ ./synopsysctl [COMMAND] [RESOURCE] [sub_command] [NAMESPACE] [flags]
 
 * `COMMAND` : main command you want **`synopsysctl`** to execute
+  * commands: `create`, `delete`, `deploy`, `describe`, `destroy`, `edit`, `get`, `help`, `update` 
 * `RESOURCE` : type of Synopsys Resource to apply the command to
+  * resources: `blackduck`, `alert`, `opssight`
 * `sub_command` : additional commands specific to a Synopsys Resource
 * `NAMESPACE` : namespace of the Synopsys Resource
 * `flags` : optional flags to configure a command
