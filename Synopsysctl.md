@@ -42,7 +42,7 @@ To get detailed help information and command flag descriptions on each **`synops
 
 ***
 
-# Downloading the **`synopsysctl`** Binary
+# Downloading the **`synopsysctl`** binary
 
 Get the latest release from this repo's [GitHub Releases](https://github.com/blackducksoftware/synopsys-operator/releases)
 
