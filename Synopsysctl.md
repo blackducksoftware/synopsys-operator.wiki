@@ -1,14 +1,14 @@
 # Overview
 
-**`synopsysctl`** is a command line tool that leverages the `synopsys-operator` to manage Synopsys Resources in Kubernetes and/or Openshift.
+**`synopsysctl`** is a command line tool that leverages the synopsys-operator to manage Synopsys Resources in Kubernetes and/or Openshift.
 
-Most users will work with the `synopsys-operator` using the **`synopsysctl`** CLI tool. That tool is downloaded from the [GitHub Releases](https://github.com/blackducksoftware/synopsys-operator/releases) page for the `synopsys-operator`.
+Most users will work with the synopsys-operator using the **`synopsysctl`** CLI tool. That tool is downloaded from the [GitHub Releases](https://github.com/blackducksoftware/synopsys-operator/releases) page for the synopsys-operator.
 
 The **`synopsysctl`** client is provided in Mac, Windows, and Linux binary formats, download the appropriate client to your local laptop or workstation to work with a remote Operator.
 
 **Main Functionality**
-* Deploy and destroy the `synosys-operator` in your cluster
-* Update the `synosys-operator`
+* Deploy and destroy the synosys-operator in your cluster
+* Update the synosys-operator
 * Create and delete Synopsys Resources
 * Update Synopsys Resources
 * Get information about Synopsys Resources
