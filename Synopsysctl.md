@@ -28,11 +28,11 @@ Use the following syntax to run **`synopsysctl`** commands from your terminal wi
 
     $ ./synopsysctl [COMMAND] [RESOURCE] [sub_command] [NAMESPACE] [flags]
 
-* `COMMAND` : The main command you want **`synopsysctl`** to execute
-* `RESOURCE` : The type of Synopsys Resource to apply the command to
-* `sub_command` : Additional commands specific to a Synopsys Resource
-* `NAMESPACE` : The Namespace of the Synopsys Resource
-* `flags` : Optional flags to configure a command
+* `COMMAND` : main command you want **`synopsysctl`** to execute
+* `RESOURCE` : type of Synopsys Resource to apply the command to
+* `sub_command` : additional commands specific to a Synopsys Resource
+* `NAMESPACE` : namespace of the Synopsys Resource
+* `flags` : optional flags to configure a command
 
 ***
 
