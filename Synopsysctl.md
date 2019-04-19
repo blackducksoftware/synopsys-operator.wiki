@@ -1,8 +1,10 @@
 # Overview
 
-Synopsysctl is a command line tool that leverages the `synopsys-operator` to manage Synopsys Resources in Kubernetes and/or Openshift.
+**`synopsysctl`** is a command line tool that leverages the `synopsys-operator` to manage Synopsys Resources in Kubernetes and/or Openshift.
 
-Most users will work with the `synopsys-operator` using the `synopsysctl` CLI tool. That tool is downloaded from the GitHub Releases page for the `synopsys-operator` (https://github.com/blackducksoftware/synopsys-operator/releases).
+Most users will work with the `synopsys-operator` using the **`synopsysctl`** CLI tool. That tool is downloaded from the [GitHub Releases](https://github.com/blackducksoftware/synopsys-operator/releases) page for the `synopsys-operator`.
+
+The **`synopsysctl`** client is provided in Mac, Windows, and Linux binary formats, download the appropriate client to your local laptop or workstation to work with a remote Operator.
 
 **Main Functionality**
 * Deploy and destroy the `synosys-operator` in your cluster
@@ -13,7 +15,7 @@ Most users will work with the `synopsys-operator` using the `synopsysctl` CLI to
 
 **Contents**
 * [Basic Syntax](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#basic-syntax)
-* [Downloading the `synopsysctl` Binary](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#downloading-the-synopsysctl-binary)
+* [Downloading the **`synopsysctl`** binary](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#downloading-the-synopsysctl-binary)
 * [Quick Start](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#quick-start)
 * [Examples: Common Operations](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#examples-common-operations)
 * [Troubleshooting](https://github.com/blackducksoftware/synopsys-operator/wiki/Synopsysctl#troubleshooting)
@@ -22,10 +24,12 @@ Most users will work with the `synopsys-operator` using the `synopsysctl` CLI to
 
 # Basic Syntax
 
+Use the following syntax to run **`synopsysctl`** commands from your terminal window:
+
     $ ./synopsysctl [COMMAND] [RESOURCE] [sub_command] [NAMESPACE] [flags]
 
-* `COMMAND` : The main command you want synopsysctl to execute
-* `RESOURCE` : The type of Synopsys Resource to apply the command ot
+* `COMMAND` : The main command you want **`synopsysctl`** to execute
+* `RESOURCE` : The type of Synopsys Resource to apply the command to
 * `sub_command` : Additional commands specific to a Synopsys Resource
 * `NAMESPACE` : The Namespace of the Synopsys Resource
 * `flags` : Optional flags to configure a command
@@ -34,7 +38,7 @@ Most users will work with the `synopsys-operator` using the `synopsysctl` CLI to
 
 # Downloading the Synopsysctl Binary
 
-To Do...
+Get the latest release from this repo's [GitHub Releases](https://github.com/blackducksoftware/synopsys-operator/releases)
 
 ***
 
