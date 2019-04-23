@@ -56,10 +56,7 @@ Refer to the documentation [above](https://github.com/blackducksoftware/synopsys
 
 ### 2. Log into your cluster
 
-Make sure your kubeconfig is pointing to your cluster by logging in. 
-
-	# This will automatically do this for your local cluster.
-	minikube start 
+Make sure your kubeconfig is pointing to your cluster by logging in. (by default, located at: `~/.kube/config`)
 
 ### 3. Deploy the synopsys-operator
 
