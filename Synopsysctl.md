@@ -95,7 +95,7 @@ Make sure your kubeconfig is pointing to your cluster by logging in. (by default
 	./synopsysctl create blackduck myBlackDuck
 
 	# Mock creation of BlackDuck - prints config to terminal (doesn't deploy)
-	./synopsysctl create blackduck myBlackDuck --mock
+	./synopsysctl create blackduck myBlackDuck --mock=json
 
 	# Configuring BlackDuck when deploying
 	./synopsysctl create blackduck myBlackDuck --version="2019.2.2"
@@ -121,7 +121,7 @@ Make sure your kubeconfig is pointing to your cluster by logging in. (by default
 	./synopsysctl create opssight myOpsSight
 
 	# Mock creation of OpsSight - prints config to terminal (doesn't deploy)
-	./synopsysctl create opssight myOpsSight --mock
+	./synopsysctl create opssight myOpsSight --mock=json
 
 	# Configuring OpsSight when deploying
 	./synopsysctl create opssight myOpsSight --blackduck-max-count=1
@@ -147,7 +147,7 @@ Make sure your kubeconfig is pointing to your cluster by logging in. (by default
 	./synopsysctl create alert myAlert
 
 	# Mock creation of Alert - prints config to terminal (doesn't deploy)
-	./synopsysctl create alert myAlert --mock
+	./synopsysctl create alert myAlert --mock=json
 
 	# Configuring Alert when deploying
 	./synopsysctl create alert myAlert --port=8443
