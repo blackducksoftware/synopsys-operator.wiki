@@ -1,0 +1,1 @@
+For information on using Synopsys Operator, please see the official Synopsys Operator documentation [here](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/65798280/Synopsys+Operator+Usage+Guide).
