@@ -1,7 +1,7 @@
 ## Getting Started
 
 - **[[Home]]**
-- [[Synopsys Operator Installation Guide]]
+- [[Installation Guide]]
 - [[Usage Guide]]
 - [[Release Notes]]
 - [Official Customer Docs](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34373652/Synopsys+Operator)
