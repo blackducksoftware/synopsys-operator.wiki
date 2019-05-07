@@ -1,0 +1,1 @@
+For information on installing Synopsys Operator, please see the official Synopsys OpsSight documentation [here](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/65732764/Synopsys+Operator+Installation+Guide).
