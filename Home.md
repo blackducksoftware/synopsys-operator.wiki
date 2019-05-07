@@ -1,4 +1,4 @@
-## Synopsys Operator Introduction
+## Introduction
 
 Synopsys Operator is a cloud-native administration utility for Synopsys software. Synopsys Operator assists in the deployment and management of Synopsys software in cloud-native environments (i.e., Kubernetes and OpenShift).
 
@@ -8,25 +8,7 @@ Synopsys Operator leverages [Custom Resource Definitions](https://kubernetes.io/
 
 ## Overview
 
-Synopsys Operator was originally developed in conjunction with [OpsSight Connector](https://github.com/blackducksoftware/opssight-connector/wiki) v2.2.0 and released in December 2018.
-
-Synopsys Operator is a [Kubernetes Operator](https://coreos.com/blog/introducing-operators.html), which is an application-specific controller that extends the Kubernetes API to create, configure, and manage instances of complex stateful applications on behalf of a Kubernetes user.
-
-Synopsys Operator leverages CRDs, or [Custom Resource Definitions](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/). A CRD is an extension of the Kubernetes API, and defines a set of **custom objects** that allows you to access and manipulate structured data via the Kubernetes API. Synopsys Operator listens for events triggered by changes to these custom objects, and then modifies the cluster accordingly.
-
-Operators are designed to bring a cluster into a desired state; Synopsys Operator is designed to ensure that a deployment of Synopsys software in a cluster is healthy and operational.  Synopsys Operator can be used to deploy Black Duck servers, OpsSight Connector, and other components - like Black Duck Alert.  It schedules the above components, and organizes their volume mounts and their security context constraints.
-
-Because Synopsys Operator uses CRDs, it makes Synopsys objects "first-class citizens" in your cluster. After installing Synopsys Operator, you can access Synopsys objects in your cluster with the same commands you would to access other cluster primitives, for example:
-
-  ```
-  kubectl get blackducks
-  kubectl get opssights
-  kubectl get alerts
-  ```
-
-(Replace 'kubectl' with 'oc' if using OpenShift.)
-
-Synopsys Operator runs as a single container in your cluster.  See the [[Usage Guide]] for details about the features of Synopsys Operator.
+See the [official documentation](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34373652/Synopsys+Operator) for an overview of Synopsys Operator.
 
 ## Versions
 
