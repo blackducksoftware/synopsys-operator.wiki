@@ -14,8 +14,8 @@ See the [official documentation](https://synopsys.atlassian.net/wiki/spaces/BDLM
 
 This wiki contains the latest technical information on Synopsys Operator, and may describe versions that are not yet released.
 
-Unless otherwise specified, this wiki describes version **2019.4.0** of Synopsys Operator, which is the latest stable and released version. See the [Release Notes](https://github.com/blackducksoftware/synopsys-operator/releases) page for the latest information on Synopsys Operator releases.
+Unless otherwise specified, this wiki describes the latest version of Synopsys Operator. See the [Release Notes](https://github.com/blackducksoftware/synopsys-operator/releases) page for the latest information on Synopsys Operator releases.
 
 ## Where to Go Next
 
-Check out the topics in the sidebar on the right for more information. Specifically, to install Synopsys Operator, go to the [[Synopsys Operator Installation Guide]].
+Check out the topics in the sidebar on the right for more information. Specifically, to install Synopsys Operator, go to the [official documentation](https://synopsys.atlassian.net/wiki/spaces/BDLM/pages/34373652/Synopsys+Operator).
